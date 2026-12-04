@@ -178,17 +178,6 @@ namespace UniversalSoundboard.Pages
             SentrySdk.CaptureMessage("AccountPage-Logout");
         }
 
-        private async void SignupButton_Click(object sender, RoutedEventArgs e)
-        {
-            bool result = await ShowLoginPage(true);
-            UpdateUserLayout();
-
-            SentrySdk.CaptureMessage("AccountPage-SignupButtonClick", scope =>
-            {
-                scope.SetTag("Result", result.ToString());
-            });
-        }
-
         private async void ManageSubscriptionButton_Click(object sender, RoutedEventArgs e)
         {
             await Launcher.LaunchUriAsync(new Uri($"{Constants.WebsiteBaseUrl}/user#plans"));

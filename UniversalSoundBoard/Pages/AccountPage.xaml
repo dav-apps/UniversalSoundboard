@@ -356,25 +356,13 @@
                                 PointerExited="Image_PointerExited"
                                 Tapped="DavLogoImage_Tapped" />
 
-                            <StackPanel
-                                Orientation="Horizontal"
+                            <Button
+                                Name="LoginButton"
+                                x:Uid="Account-GetStartedButton"
+                                Content="Get started"
                                 HorizontalAlignment="Center"
-                                Margin="0,15,0,0">
-
-                                <Button
-                                    Name="LoginButton"
-                                    x:Uid="LoginButton"
-                                    Content="Log in"
-                                    Margin="0,20,10,0"
-                                    Click="LoginButton_Click" />
-
-                                <Button
-                                    Name="SignupButton"
-                                    x:Uid="SignupButton"
-                                    Content="Sign up"
-                                    Margin="10,20,0,0"
-                                    Click="SignupButton_Click" />
-                            </StackPanel>
+                                Margin="0,35,0,0"
+                                Click="LoginButton_Click" />
                         </StackPanel>
                     </Grid>
                 </StackPanel>

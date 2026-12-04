@@ -364,6 +364,9 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="LoginButton.Content" xml:space="preserve">
     <value>Anmelden</value>
   </data>
+  <data name="Account-GetStartedButton.Content" xml:space="preserve">
+    <value>Jetzt starten</value>
+  </data>
   <data name="Account-UsedStorage" xml:space="preserve">
     <value>{0} von {1} verwendet</value>
   </data>
@@ -384,9 +387,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   </data>
   <data name="Account-LandingText-Header.Text" xml:space="preserve">
     <value>Sichere dein Soundboard und greife von überall darauf zu</value>
-  </data>
-  <data name="SignupButton.Content" xml:space="preserve">
-    <value>Registrieren</value>
   </data>
   <data name="DownloadFileErrorDialog-Message" xml:space="preserve">
     <value>Bitte überprüfe deine Internetverbindung und versuche es erneut.</value>
