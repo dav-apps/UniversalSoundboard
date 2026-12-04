@@ -31,6 +31,8 @@ namespace UniversalSoundboard.Pages
         Visibility liveTileSettingVisibility = Visibility.Visible;
         ObservableCollection<Sound> SoundsWithHotkeysList = new ObservableCollection<Sound>();
 
+        private Uri PrivacyPolicyUri => new Uri($"{Constants.WebsiteBaseUrl}/privacy");
+
         public SettingsPage()
         {
             InitializeComponent();

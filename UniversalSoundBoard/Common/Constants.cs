@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using UniversalSoundboard.DataAccess;
 using Windows.UI;
 
 namespace UniversalSoundboard.Common
@@ -25,7 +26,9 @@ namespace UniversalSoundboard.Common
         #endregion
 
         #region URLs
-        public const string WebsiteBaseUrl = "https://dav-apps.tech";
+        public static string WebsiteBaseUrl => FileManager.Environment == davClassLibrary.Environment.Development
+            ? "https://dav-website-staging-knsy9.ondigitalocean.app"
+            : "https://dav-apps.tech";
         public const string UniversalSoundboardWebsiteBaseUrl = "https://universalsoundboard.dav-apps.tech";
         public const string ApiBaseUrl = "https://universalsoundboard-api-rmkdv.ondigitalocean.app";
         #endregion

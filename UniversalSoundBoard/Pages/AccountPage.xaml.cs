@@ -191,17 +191,17 @@ namespace UniversalSoundboard.Pages
 
         private async void ManageSubscriptionButton_Click(object sender, RoutedEventArgs e)
         {
-            await Launcher.LaunchUriAsync(new Uri("https://dav-apps.tech/user#plans"));
+            await Launcher.LaunchUriAsync(new Uri($"{Constants.WebsiteBaseUrl}/user#plans"));
         }
 
         private async void DavLogoImage_Tapped(object sender, TappedRoutedEventArgs e)
         {
-            await Launcher.LaunchUriAsync(new Uri("https://dav-apps.tech"));
+            await Launcher.LaunchUriAsync(new Uri(Constants.WebsiteBaseUrl));
         }
 
         private async void UsernameTextBlock_Tapped(object sender, TappedRoutedEventArgs e)
         {
-            await Launcher.LaunchUriAsync(new Uri("https://dav-apps.tech/user"));
+            await Launcher.LaunchUriAsync(new Uri($"{Constants.WebsiteBaseUrl}/user"));
         }
 
         private async void PlusCardSelectButton_Click(object sender, RoutedEventArgs e)

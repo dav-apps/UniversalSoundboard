@@ -340,7 +340,7 @@
 
                     <HyperlinkButton
                         x:Uid="PrivacyPolicy-Link"
-                        NavigateUri="https://dav-apps.tech/privacy"
+                        NavigateUri="{x:Bind PrivacyPolicyUri}"
                         Padding="0,1" />
 
                     <StackPanel

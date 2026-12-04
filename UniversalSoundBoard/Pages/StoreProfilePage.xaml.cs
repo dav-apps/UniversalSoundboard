@@ -206,7 +206,7 @@ namespace UniversalSoundboard.Pages
 
         private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
         {
-            await Launcher.LaunchUriAsync(new Uri("https://dav-apps.tech/user"));
+            await Launcher.LaunchUriAsync(new Uri($"{Constants.WebsiteBaseUrl}/user"));
         }
 
         private async void LoadMoreButton_Click(object sender, RoutedEventArgs e)
