@@ -9,7 +9,7 @@
     <DefaultLanguage>en-US</DefaultLanguage>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AngleSharp" Version="1.8.1" />
-    <PackageReference Include="CommunityToolkit.Uwp.Extensions" Version="8.2.251219" />
+    <PackageReference Include="AngleSharp" Version="1.11.0" />
+    <PackageReference Include="CommunityToolkit.Uwp.Extensions" Version="8.3.261203" />
   </ItemGroup>
 </Project>
