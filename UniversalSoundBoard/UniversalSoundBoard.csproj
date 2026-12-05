@@ -481,7 +481,10 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\davClassLibrary\davClassLibrary\davClassLibrary.csproj" GlobalPropertiesToRemove="RuntimeIdentifier">
+    <!-- Desktop Bridge's SDK registration passes project metadata directly to the MSBuild task. -->
+    <ProjectReference Include="..\..\davClassLibrary\davClassLibrary\davClassLibrary.csproj"
+                      GlobalPropertiesToRemove="RuntimeIdentifier"
+                      UndefineProperties="RuntimeIdentifier">
       <Project>{10769b56-07ae-453a-baeb-1c0c7c492838}</Project>
       <Name>davClassLibrary</Name>
     </ProjectReference>
