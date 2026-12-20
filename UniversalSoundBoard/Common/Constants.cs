@@ -30,7 +30,7 @@ namespace UniversalSoundboard.Common
             ? "https://dav-website-staging-knsy9.ondigitalocean.app"
             : "https://dav-apps.tech";
         public const string UniversalSoundboardWebsiteBaseUrl = "https://universalsoundboard.dav-apps.tech";
-        public const string ApiBaseUrl = "https://universalsoundboard-api-rmkdv.ondigitalocean.app";
+        public const string ApiBaseUrl = "https://api.universalsoundboard.dav-apps.tech";
         #endregion
 
         #region dav Keys
