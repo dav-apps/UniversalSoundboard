@@ -435,22 +435,22 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Uwp.Collections">
-      <Version>8.3.261203</Version>
+      <Version>8.3.261208</Version>
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives">
-      <Version>8.3.261203</Version>
+      <Version>8.3.261208</Version>
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Uwp.Controls.TokenizingTextBox">
-      <Version>8.3.261203</Version>
+      <Version>8.3.261208</Version>
     </PackageReference>
     <!-- Win2D's build assets register its native WinRT classes in the package.
          They are not imported through the Toolkit's transitive dependency. -->
     <PackageReference Include="Win2D.uwp" Version="1.28.3" />
     <PackageReference Include="CommunityToolkit.Uwp.Media">
-      <Version>8.3.261203</Version>
+      <Version>8.3.261208</Version>
     </PackageReference>
     <PackageReference Include="Google.Apis.YouTube.v3">
-      <Version>1.78.0.4345</Version>
+      <Version>1.79.0.4355</Version>
     </PackageReference>
     <PackageReference Include="GraphQL.Client">
       <Version>6.1.0</Version>
@@ -482,9 +482,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Desktop Bridge's SDK registration passes project metadata directly to the MSBuild task. -->
-    <ProjectReference Include="..\..\davClassLibrary\davClassLibrary\davClassLibrary.csproj"
-                      GlobalPropertiesToRemove="RuntimeIdentifier"
-                      UndefineProperties="RuntimeIdentifier">
+    <ProjectReference Include="..\..\davClassLibrary\davClassLibrary\davClassLibrary.csproj" GlobalPropertiesToRemove="RuntimeIdentifier" UndefineProperties="RuntimeIdentifier">
       <Project>{10769b56-07ae-453a-baeb-1c0c7c492838}</Project>
       <Name>davClassLibrary</Name>
     </ProjectReference>
@@ -494,9 +492,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Uwp.Animations" Version="8.3.261203" />
+    <PackageReference Include="CommunityToolkit.Uwp.Animations" Version="8.3.261208" />
     <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
-    <PackageReference Include="System.Drawing.Common" Version="10.0.15" />
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
     <ProjectReference Include="..\UniversalSoundboard.Compatibility\UniversalSoundboard.Compatibility.csproj" />
   </ItemGroup>
 </Project>
