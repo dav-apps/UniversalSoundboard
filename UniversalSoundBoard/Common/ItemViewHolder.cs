@@ -62,7 +62,7 @@ namespace UniversalSoundboard.Common
         private const bool multipleOutputDevicesDefault = false;
         private const bool useStandardOutputDeviceDefault = true;
         private const string outputDeviceDefault = "";
-        private const bool showListViewDefault = false;
+        private const bool showListViewDefault = true;
         private const bool showCategoriesIconsDefault = false;
         private const bool showAcrylicBackgroundDefault = true;
         private const bool liveTileDefault = true;
