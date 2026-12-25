@@ -1,0 +1,1335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddButton-Category.Text" xml:space="preserve">
+    <value>Kategória hozzáadása</value>
+  </data>
+  <data name="AddButton-Sound.Text" xml:space="preserve">
+    <value>Hangok hozzáadása</value>
+  </data>
+  <data name="AllSounds" xml:space="preserve">
+    <value>Minden hang</value>
+  </data>
+  <data name="Actions-Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="DeleteCategoryDialog-Content" xml:space="preserve">
+    <value>Törli a kategóriát? A hangok megmaradnak.</value>
+  </data>
+  <data name="DeleteCategoryDialog-Title" xml:space="preserve">
+    <value>„{0}” törlése</value>
+  </data>
+  <data name="DeleteSoundDialog-Content" xml:space="preserve">
+    <value>Törli ezt a hangot?</value>
+  </data>
+  <data name="DeleteSoundDialog-Title" xml:space="preserve">
+    <value>„{0}” törlése</value>
+  </data>
+  <data name="DeleteSoundsDialog-Content" xml:space="preserve">
+    <value>Biztos benne?</value>
+  </data>
+  <data name="DeleteSoundsDialog-Title" xml:space="preserve">
+    <value>Hangok törlése</value>
+  </data>
+  <data name="Drop" xml:space="preserve">
+    <value>Új hangok hozzáadásához húzza ide a fájlokat</value>
+  </data>
+  <data name="EditCategoryDialog-Title" xml:space="preserve">
+    <value>Kategória szerkesztése</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="MoreButton-SetCategories.Text" xml:space="preserve">
+    <value>Kategóriák megadása</value>
+  </data>
+  <data name="NewCategoryDialog-PrimaryButton" xml:space="preserve">
+    <value>Létrehozás</value>
+  </data>
+  <data name="NewCategoryDialog-Title" xml:space="preserve">
+    <value>Új kategória</value>
+  </data>
+  <data name="PlaySoundsSimultaneously" xml:space="preserve">
+    <value>Lejátszás egyszerre</value>
+  </data>
+  <data name="PlaySoundsSuccessively" xml:space="preserve">
+    <value>Lejátszás egymás után</value>
+  </data>
+  <data name="RenameSoundDialog-PrimaryButton" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="RenameSoundDialog-Title" xml:space="preserve">
+    <value>Átnevezés</value>
+  </data>
+  <data name="Search.PlaceholderText" xml:space="preserve">
+    <value>Hangok keresése</value>
+  </data>
+  <data name="Settings-Title" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Categories" xml:space="preserve">
+    <value>Kategóriák</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetImage" xml:space="preserve">
+    <value>Kép beállítása</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Delete" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Rename" xml:space="preserve">
+    <value>Átnevezés</value>
+  </data>
+  <data name="MoreButton-Cast.Text" xml:space="preserve">
+    <value>Átküldés eszközre</value>
+  </data>
+  <data name="MoreButton-Repeat" xml:space="preserve">
+    <value>Ismétlés</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetFavourite" xml:space="preserve">
+    <value>Hozzáadás a kedvencekhez</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-UnsetFavourite" xml:space="preserve">
+    <value>Eltávolítás a kedvencekből</value>
+  </data>
+  <data name="FavouritesPivotHeader.Header" xml:space="preserve">
+    <value>Kedvencek</value>
+  </data>
+  <data name="SoundsPivotHeader.Header" xml:space="preserve">
+    <value>Hangok</value>
+  </data>
+  <data name="SettingsEntry-ShowCategoriesIcons.Header" xml:space="preserve">
+    <value>Kategóriaikonok megjelenítése a hangokon</value>
+  </data>
+  <data name="SettingsHeader-Data.Text" xml:space="preserve">
+    <value>Adatok</value>
+  </data>
+  <data name="SettingsHeader-Design.Text" xml:space="preserve">
+    <value>Megjelenés</value>
+  </data>
+  <data name="SettingsHeader-General.Text" xml:space="preserve">
+    <value>Általános</value>
+  </data>
+  <data name="SettingsSoundBoardSize" xml:space="preserve">
+    <value>A hangpanel mérete {0}.</value>
+  </data>
+  <data name="SettingsEntry-ShowSoundsPivot.Header" xml:space="preserve">
+    <value>Kedvencek lap megjelenítése</value>
+  </data>
+  <data name="SettingsEntry-ExportDataButton.Content" xml:space="preserve">
+    <value>Hangpanel exportálása</value>
+  </data>
+  <data name="SettingsEntry-ImportDataButton.Content" xml:space="preserve">
+    <value>Hangpanel importálása</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Exportálja a hangpanelt biztonsági mentéshez vagy a hangok másik eszközre való átviteléhez.
+
+Válassza ki a fájl mentési mappáját.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Az alkalmazást továbbra is használhatja, de a művelet végéig ne zárja be.
+Ez a hangpanel méretétől függően eltarthat egy ideig.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Title" xml:space="preserve">
+    <value>Hangpanel exportálása</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Importálás</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Meglévő hangpanel importálásához válassza ki az exportáláskor létrehozott fájlt.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Az új hangok erre a hangpanelre kerülnek.
+
+Az alkalmazást továbbra is használhatja, de a művelet végéig ne zárja be.
+Ez a fájl méretétől függően eltarthat egy ideig.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Title" xml:space="preserve">
+    <value>Hangpanel importálása</value>
+  </data>
+  <data name="ExportImportMessage-TidyUp" xml:space="preserve">
+    <value>Takarítás…</value>
+  </data>
+  <data name="ExportMessage-1" xml:space="preserve">
+    <value>Mappák létrehozása…</value>
+  </data>
+  <data name="ExportMessage-2" xml:space="preserve">
+    <value>Fájlok összegyűjtése…</value>
+  </data>
+  <data name="ExportMessage-3" xml:space="preserve">
+    <value>ZIP-fájl létrehozása…</value>
+  </data>
+  <data name="ExportMessage-4" xml:space="preserve">
+    <value>ZIP-fájl áthelyezése…</value>
+  </data>
+  <data name="ImportMessage-1" xml:space="preserve">
+    <value>ZIP-fájl másolása…</value>
+  </data>
+  <data name="ImportMessage-2" xml:space="preserve">
+    <value>Hangpanel kicsomagolása…</value>
+  </data>
+  <data name="ImportMessage-3" xml:space="preserve">
+    <value>Új hangok hozzáadása…</value>
+  </data>
+  <data name="MoreButton-Cancel.Text" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="AddButton.Text" xml:space="preserve">
+    <value>Hozzáadás</value>
+  </data>
+  <data name="SearchButton.Text" xml:space="preserve">
+    <value>Hangok keresése</value>
+  </data>
+  <data name="SelectButton.Text" xml:space="preserve">
+    <value>Kijelölés</value>
+  </data>
+  <data name="VolumeButton.Text" xml:space="preserve">
+    <value>Hangerő</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-PrimaryButton" xml:space="preserve">
+    <value>Lejátszás</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Title" xml:space="preserve">
+    <value>Hangok lejátszása egymás után</value>
+  </data>
+  <data name="Shuffle" xml:space="preserve">
+    <value>Véletlen sorrend</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Dark.Content" xml:space="preserve">
+    <value>Sötét</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Light.Content" xml:space="preserve">
+    <value>Világos</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-System.Content" xml:space="preserve">
+    <value>A Windows alapértelmezése</value>
+  </data>
+  <data name="SettingsEntry-Theme.Header" xml:space="preserve">
+    <value>Alkalmazástéma</value>
+  </data>
+  <data name="ShareTarget-AddButton.Content" xml:space="preserve">
+    <value>Hozzáadás</value>
+  </data>
+  <data name="ShareTarget-SelectCategoryTextBlock.Text" xml:space="preserve">
+    <value>Válassza ki, mely kategóriákhoz szeretné hozzáadni a hangokat.</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Megosztás</value>
+  </data>
+  <data name="MoreButton-Share.Text" xml:space="preserve">
+    <value>Megosztás</value>
+  </data>
+  <data name="ShareDialog-MultipleSounds" xml:space="preserve">
+    <value>Több hang</value>
+  </data>
+  <data name="ShareDialog-Error" xml:space="preserve">
+    <value>Nem sikerült előkészíteni a hangokat megosztásra. Próbálja újra.</value>
+  </data>
+  <data name="ShareDialog-Title" xml:space="preserve">
+    <value>Megosztva a UniversalSoundboard alkalmazással</value>
+  </data>
+  <data name="SettingsEntry-SavePlayingSounds.Header" xml:space="preserve">
+    <value>Megnyitott hangok megjegyzése</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Rögzítés a Start menüben</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Levétel a Start menüről</value>
+  </data>
+  <data name="Account-UpgradeLink.Content" xml:space="preserve">
+    <value>Többre van szüksége?</value>
+  </data>
+  <data name="Account-Title" xml:space="preserve">
+    <value>Saját fiók</value>
+  </data>
+  <data name="LoginButton.Content" xml:space="preserve">
+    <value>Bejelentkezés</value>
+  </data>
+  <data name="Account-GetStartedButton.Content" xml:space="preserve">
+    <value>Kezdés</value>
+  </data>
+  <data name="Account-UsedStorage" xml:space="preserve">
+    <value>Felhasznált tárhely: {0} / {1}</value>
+  </data>
+  <data name="Account-LogoutMessage" xml:space="preserve">
+    <value>Kijelentkezik?</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Kijelentkezés</value>
+  </data>
+  <data name="LogoutButton.Content" xml:space="preserve">
+    <value>Kijelentkezés</value>
+  </data>
+  <data name="Account-LandingText1.Text" xml:space="preserve">
+    <value>Használja ugyanazt a hangpanelt minden eszközén</value>
+  </data>
+  <data name="Account-LandingText2.Text" xml:space="preserve">
+    <value>Óvja meg hangjait az elvesztéstől</value>
+  </data>
+  <data name="Account-LandingText-Header.Text" xml:space="preserve">
+    <value>Mentse hangpaneljét, és érje el bárhonnan</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Message" xml:space="preserve">
+    <value>Ellenőrizze az internetkapcsolatot, majd próbálja újra.</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Title" xml:space="preserve">
+    <value>Hiba a fájl letöltésekor</value>
+  </data>
+  <data name="MoreButton-Volume.Text" xml:space="preserve">
+    <value>Hangerő</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Exportálás</value>
+  </data>
+  <data name="MoreButton-Export.Text" xml:space="preserve">
+    <value>Exportálás</value>
+  </data>
+  <data name="ExportSoundsDialog-Title" xml:space="preserve">
+    <value>Hangok exportálása</value>
+  </data>
+  <data name="SaveAsZip" xml:space="preserve">
+    <value>Mentés ZIP-fájlként</value>
+  </data>
+  <data name="ExportSoundsMessage" xml:space="preserve">
+    <value>Hangok exportálása…</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-DeselectAll" xml:space="preserve">
+    <value>Kijelölés megszüntetése</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-SelectAll" xml:space="preserve">
+    <value>Összes kijelölése</value>
+  </data>
+  <data name="Github-Link.Content" xml:space="preserve">
+    <value>UniversalSoundboard a GitHubon</value>
+  </data>
+  <data name="PrivacyPolicy-Link.Content" xml:space="preserve">
+    <value>Adatvédelmi szabályzat</value>
+  </data>
+  <data name="Drop-FileTypeNotSupported" xml:space="preserve">
+    <value>Nem támogatott fájltípus</value>
+  </data>
+  <data name="AddSoundsMessage" xml:space="preserve">
+    <value>Hangok hozzáadása…</value>
+  </data>
+  <data name="DeleteSoundsMessage" xml:space="preserve">
+    <value>Hangok törlése…</value>
+  </data>
+  <data name="SettingsEntry-ShowAcrylicBackground.Header" xml:space="preserve">
+    <value>Átlátszósági hatások</value>
+  </data>
+  <data name="Actions-Save" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="SetCategoriesDialog-Title" xml:space="preserve">
+    <value>„{0}” kategóriáinak megadása</value>
+  </data>
+  <data name="SetCategoriesDialog-MultipleSounds-Title" xml:space="preserve">
+    <value>Kategóriák megadása {0} hanghoz</value>
+  </data>
+  <data name="SetCategoriesDialog-NoCategories" xml:space="preserve">
+    <value>Az első kategória hozzáadásához kattintson a + gombra.</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateAscending.Content" xml:space="preserve">
+    <value>Létrehozás dátuma, legrégebbi elöl</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateDescending.Content" xml:space="preserve">
+    <value>Létrehozás dátuma, legújabb elöl</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-Custom.Content" xml:space="preserve">
+    <value>Egyéni</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameAscending.Content" xml:space="preserve">
+    <value>Név, A → Z</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameDescending.Content" xml:space="preserve">
+    <value>Név, Z → A</value>
+  </data>
+  <data name="SettingsEntry-SoundOrder.Header" xml:space="preserve">
+    <value>Hangok sorrendje</value>
+  </data>
+  <data name="UpdateSoundsMessage" xml:space="preserve">
+    <value>Hangok frissítése…</value>
+  </data>
+  <data name="SettingsEntry-ShowListView.Header" xml:space="preserve">
+    <value>Hangok megjelenítése listaként</value>
+  </data>
+  <data name="CategoryOptionsFlyout-AddSubCategory" xml:space="preserve">
+    <value>Alkategória hozzáadása</value>
+  </data>
+  <data name="NewCategoryDialog-SubCategory-Title" xml:space="preserve">
+    <value>Új alkategória</value>
+  </data>
+  <data name="DeleteSoundsButton.Text" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="PlaySoundsButton.Text" xml:space="preserve">
+    <value>Lejátszás</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position" xml:space="preserve">
+    <value>Pozíció</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveDown" xml:space="preserve">
+    <value>Mozgatás lefelé</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryAbove" xml:space="preserve">
+    <value>Áthelyezés a fenti kategóriába</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryBelow" xml:space="preserve">
+    <value>Áthelyezés a lenti kategóriába</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToParentCategory" xml:space="preserve">
+    <value>Áthelyezés a szülőkategóriába</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveUp" xml:space="preserve">
+    <value>Mozgatás felfelé</value>
+  </data>
+  <data name="StartMessageAddFirstSoundButton.Text" xml:space="preserve">
+    <value>Adja hozzá az első hangot</value>
+  </data>
+  <data name="StartMessageExistingSoundboardTitleTextBlock.Text" xml:space="preserve">
+    <value>Már van hangpanelje?</value>
+  </data>
+  <data name="StartMessageImportExistingSoundboardButton.Text" xml:space="preserve">
+    <value>Hangpanel importálása</value>
+  </data>
+  <data name="StartMessageLoginButton.Text" xml:space="preserve">
+    <value>Bejelentkezés</value>
+  </data>
+  <data name="StartMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Üdvözli a UniversalSoundboard!</value>
+  </data>
+  <data name="ImportSoundboardDialog-StartMessage-Text2" xml:space="preserve">
+    <value>Az importálás a hangpanel méretétől függően eltarthat egy ideig.</value>
+  </data>
+  <data name="ImportMessage-0" xml:space="preserve">
+    <value>Hangpanel importálása</value>
+  </data>
+  <data name="MoreButton.Text" xml:space="preserve">
+    <value>További lehetőségek</value>
+  </data>
+  <data name="NextButton.Text" xml:space="preserve">
+    <value>Következő szám</value>
+  </data>
+  <data name="PauseButtonToolTip" xml:space="preserve">
+    <value>Szünet</value>
+  </data>
+  <data name="PlayButtonToolTip" xml:space="preserve">
+    <value>Lejátszás</value>
+  </data>
+  <data name="PreviousButton.Text" xml:space="preserve">
+    <value>Előző szám</value>
+  </data>
+  <data name="RemoveButton.Text" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="Blog-Link.Content" xml:space="preserve">
+    <value>Hírek és frissítések</value>
+  </data>
+  <data name="SettingsEntry-MultiSoundPlayback.Header" xml:space="preserve">
+    <value>Több hang egyidejű lejátszásának engedélyezése</value>
+  </data>
+  <data name="SettingsEntry-LiveTile.Header" xml:space="preserve">
+    <value>Élő csempe</value>
+  </data>
+  <data name="SettingsEntry-OpenMultipleSounds.Header" xml:space="preserve">
+    <value>Több hang megnyitásának engedélyezése</value>
+  </data>
+  <data name="DeleteButton.Text" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="EditButton.Text" xml:space="preserve">
+    <value>Szerkesztés</value>
+  </data>
+  <data name="CategoryPlayAllButton.Text" xml:space="preserve">
+    <value>Lejátszás</value>
+  </data>
+  <data name="CollapseButtonTooltip" xml:space="preserve">
+    <value>Hangok elrejtése</value>
+  </data>
+  <data name="ExpandButtonTooltip" xml:space="preserve">
+    <value>Hangok megjelenítése</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Properties" xml:space="preserve">
+    <value>Tulajdonságok</value>
+  </data>
+  <data name="Actions-Close" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="PropertiesDialog-FileType" xml:space="preserve">
+    <value>Fájltípus:</value>
+  </data>
+  <data name="PropertiesDialog-Name" xml:space="preserve">
+    <value>Név:</value>
+  </data>
+  <data name="PropertiesDialog-Size" xml:space="preserve">
+    <value>Méret:</value>
+  </data>
+  <data name="Sizes-GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Sizes-KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Sizes-MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="PropertiesDialog-ImageSize" xml:space="preserve">
+    <value>Képméret:</value>
+  </data>
+  <data name="PropertiesDialog-ImageFileType" xml:space="preserve">
+    <value>Képfájl típusa:</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Volume" xml:space="preserve">
+    <value>Hangerő:</value>
+  </data>
+  <data name="EmptyCategoryMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Ez a kategória üres…</value>
+  </data>
+  <data name="DownloadFilesDialog-Title" xml:space="preserve">
+    <value>Fájlok letöltése…</value>
+  </data>
+  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
+    <value>Kijelölés</value>
+  </data>
+  <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
+    <value>15 GB online tárhely</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
+    <value>Támogassa az alkalmazás fejlesztését</value>
+  </data>
+  <data name="Account-PlusCard-PriceTextBlock.Text" xml:space="preserve">
+    <value>Havi 3 €</value>
+  </data>
+  <data name="AddSoundErrorDialog-Content" xml:space="preserve">
+    <value>Nem sikerült hozzáadni a hangot.</value>
+  </data>
+  <data name="AddSoundErrorDialog-Title" xml:space="preserve">
+    <value>Hiba a hang hozzáadásakor</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Content" xml:space="preserve">
+    <value>A következő hangokat nem sikerült hozzáadni:{0}</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Hiba a hangok hozzáadásakor</value>
+  </data>
+  <data name="MoreButton-OutputDevice" xml:space="preserve">
+    <value>Kimeneti eszköz</value>
+  </data>
+  <data name="StandardOutputDevice" xml:space="preserve">
+    <value>Alapértelmezett kimeneti eszköz</value>
+  </data>
+  <data name="ResetButton.Content" xml:space="preserve">
+    <value>Alaphelyzet</value>
+  </data>
+  <data name="OutputDeviceButtonToolTip.Text" xml:space="preserve">
+    <value>Ez a hang egy másik eszközön szól.</value>
+  </data>
+  <data name="OutputDeviceFlyoutText.Text" xml:space="preserve">
+    <value>Ez a hang a következő eszközön szól:</value>
+  </data>
+  <data name="MoreButton-RepeatWithNumber" xml:space="preserve">
+    <value>Ismétlés ({0})</value>
+  </data>
+  <data name="MoreButton-OpenSoundSeparately.Text" xml:space="preserve">
+    <value>Hang megnyitása külön</value>
+  </data>
+  <data name="Actions-Add" xml:space="preserve">
+    <value>Hozzáadás</value>
+  </data>
+  <data name="Keys-Control" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Keys-Add" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="Keys-Delete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Keys-Divide" xml:space="preserve">
+    <value>Osztás</value>
+  </data>
+  <data name="Keys-Down" xml:space="preserve">
+    <value>Le</value>
+  </data>
+  <data name="Keys-End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Keys-Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Keys-Insert" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Keys-Left" xml:space="preserve">
+    <value>Balra</value>
+  </data>
+  <data name="Keys-Multiply" xml:space="preserve">
+    <value>Szorzás</value>
+  </data>
+  <data name="Keys-PageDown" xml:space="preserve">
+    <value>PgDn</value>
+  </data>
+  <data name="Keys-PageUp" xml:space="preserve">
+    <value>PgUp</value>
+  </data>
+  <data name="Keys-Right" xml:space="preserve">
+    <value>Jobbra</value>
+  </data>
+  <data name="Keys-Subtract" xml:space="preserve">
+    <value>Kivonás</value>
+  </data>
+  <data name="Keys-Up" xml:space="preserve">
+    <value>Fel</value>
+  </data>
+  <data name="PlaybackSpeed" xml:space="preserve">
+    <value>Lejátszási sebesség</value>
+  </data>
+  <data name="PlaybackSpeedButtonToolTip" xml:space="preserve">
+    <value>A hang lejátszási sebessége a normál sebesség {0}-szerese.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
+    <value>Lejátszási sebesség:</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+    <value>Rendeljen gyorsbillentyűket a hangokhoz, így bármikor lejátszhatja őket keresés nélkül.</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
+    <value>Gyorsbillentyűk hozzárendelése hangokhoz</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
+    <value>Állítson be kimeneti eszközt a teljes alkalmazáshoz és külön minden megnyitott hanghoz.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
+    <value>A hangokat egyszerre több kimeneti eszközön is lejátszhatja.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
+    <value>Kimeneti eszköz módosítása</value>
+  </data>
+  <data name="Actions-LearnMore" xml:space="preserve">
+    <value>További információ</value>
+  </data>
+  <data name="Export-Image" xml:space="preserve">
+    <value>Kép exportálása</value>
+  </data>
+  <data name="Export-Sound" xml:space="preserve">
+    <value>Hang exportálása</value>
+  </data>
+  <data name="Actions-OpenFolder" xml:space="preserve">
+    <value>Mappa megnyitása</value>
+  </data>
+  <data name="InAppNotification-ImageExportSuccessful" xml:space="preserve">
+    <value>Kép exportálva</value>
+  </data>
+  <data name="InAppNotification-SoundExportSuccessful" xml:space="preserve">
+    <value>Hang exportálva</value>
+  </data>
+  <data name="InAppNotification-SoundsExportSuccessful" xml:space="preserve">
+    <value>Hangok exportálva</value>
+  </data>
+  <data name="InAppNotification-SoundboardExport" xml:space="preserve">
+    <value>Hangpanel exportálása…</value>
+  </data>
+  <data name="InAppNotification-SoundboardExportSuccessful" xml:space="preserve">
+    <value>Hangpanel exportálva</value>
+  </data>
+  <data name="InAppNotification-SoundboardImport" xml:space="preserve">
+    <value>Hangpanel importálása…</value>
+  </data>
+  <data name="InAppNotification-SoundboardImportSuccessful" xml:space="preserve">
+    <value>Hangpanel importálva</value>
+  </data>
+  <data name="AddSoundsDialog-PrimaryButton" xml:space="preserve">
+    <value>Hozzáadás</value>
+  </data>
+  <data name="AddSoundsDialog-SelectFiles" xml:space="preserve">
+    <value>Fájlok kiválasztása</value>
+  </data>
+  <data name="AddSoundsDialog-Title" xml:space="preserve">
+    <value>Hangok hozzáadása</value>
+  </data>
+  <data name="AddSoundsDialog-NoFilesSelected" xml:space="preserve">
+    <value>Nincs kiválasztott fájl</value>
+  </data>
+  <data name="InAppNotification-AddSounds" xml:space="preserve">
+    <value>{1} hangból {0} hozzáadva</value>
+  </data>
+  <data name="InAppNotification-AddSoundsSuccessful" xml:space="preserve">
+    <value>{0} hang hozzáadva</value>
+  </data>
+  <data name="Actions-ShowDetails" xml:space="preserve">
+    <value>Részletek megjelenítése</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} hang hozzáadása sikertelen</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorOneSound" xml:space="preserve">
+    <value>Egy hang hozzáadása sikertelen</value>
+  </data>
+  <data name="AddButton-Download.Text" xml:space="preserve">
+    <value>Hangok letöltése</value>
+  </data>
+  <data name="SoundDownloadDialog-Title" xml:space="preserve">
+    <value>Hangok letöltése</value>
+  </data>
+  <data name="SoundDownloadDialog-Description" xml:space="preserve">
+    <value>Közvetlenül az internetről is letölthet hangokat. Adjon meg egy hivatkozást alább.</value>
+  </data>
+  <data name="SoundDownloadDialog-RetrievingInfo" xml:space="preserve">
+    <value>Adatok lekérése…</value>
+  </data>
+  <data name="SoundDownloadDialog-UrlTextBoxPlaceholder" xml:space="preserve">
+    <value>Hang- vagy videóhivatkozás</value>
+  </data>
+  <data name="InAppNotification-DownloadSound" xml:space="preserve">
+    <value>Hang letöltése…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundSuccessful" xml:space="preserve">
+    <value>Hang letöltve</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundError" xml:space="preserve">
+    <value>Nem sikerült letölteni a hangot</value>
+  </data>
+  <data name="SoundDownloadDialog-DefaultSoundName" xml:space="preserve">
+    <value>Letöltött hang</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Fájlnév</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>Fájlméret</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>Fájltípus</value>
+  </data>
+  <data name="InAppNotification-DownloadSounds" xml:space="preserve">
+    <value>Hang letöltése ({0}/{1})…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsSuccessful" xml:space="preserve">
+    <value>{0} hang letöltve</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Description" xml:space="preserve">
+    <value>A következő hangokat nem sikerült letölteni:</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Hiba a hangok letöltésekor</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} hang letöltése sikertelen</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorOneSound" xml:space="preserve">
+    <value>Egy hang letöltése sikertelen</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsPlaylistError" xml:space="preserve">
+    <value>Hiba a lejátszási lista betöltésekor. Ellenőrizze az internetkapcsolatot.</value>
+  </data>
+  <data name="SoundDownloadDialog-CreateCategoryForPlaylist" xml:space="preserve">
+    <value>Új kategória a lejátszási listához</value>
+  </data>
+  <data name="LocalFileButtonToolTip.Text" xml:space="preserve">
+    <value>Ez a hang helyi fájl</value>
+  </data>
+  <data name="LocalFileFlyoutAddButton.Content" xml:space="preserve">
+    <value>Hozzáadás a hangpanelhez</value>
+  </data>
+  <data name="LocalFileFlyoutText.Text" xml:space="preserve">
+    <value>Ez a hang egy helyi fájl, amely nincs a hangpanelen.</value>
+  </data>
+  <data name="SettingsEntry-CreateIssueButton.Content" xml:space="preserve">
+    <value>Hibajegy létrehozása a GitHubon</value>
+  </data>
+  <data name="SettingsEntry-FeedbackHeader.Text" xml:space="preserve">
+    <value>Hibát talált vagy új funkciót javasolna?</value>
+  </data>
+  <data name="SettingsEntry-ReviewButton.Content" xml:space="preserve">
+    <value>Értékelés írása</value>
+  </data>
+  <data name="SettingsEntry-ReviewHeader.Text" xml:space="preserve">
+    <value>Tetszik a UniversalSoundboard?</value>
+  </data>
+  <data name="SettingsEntry-SendFeedbackButton.Content" xml:space="preserve">
+    <value>Visszajelzés küldése</value>
+  </data>
+  <data name="SettingsHeader-About.Text" xml:space="preserve">
+    <value>Névjegy</value>
+  </data>
+  <data name="SettingsEntry-ImportExportDescription.Text" xml:space="preserve">
+    <value>A hangpanelt az alkalmazáson kívülre mentve más eszközökön is használhatja.</value>
+  </data>
+  <data name="NewCategoryDialog-NewCategoryTextBoxPlaceholder" xml:space="preserve">
+    <value>Kategória neve</value>
+  </data>
+  <data name="RenameSoundDialog-RenameSoundTextBoxPlaceholder" xml:space="preserve">
+    <value>Hang neve</value>
+  </data>
+  <data name="InAppNotification-Sync" xml:space="preserve">
+    <value>Adatok letöltése. Ez eltarthat egy ideig…</value>
+  </data>
+  <data name="Actions-WriteReview" xml:space="preserve">
+    <value>Értékelés írása</value>
+  </data>
+  <data name="InAppNotification-WriteReview" xml:space="preserve">
+    <value>Tetszik a UniversalSoundboard?</value>
+  </data>
+  <data name="InAppNotification-AddSoundSuccessful" xml:space="preserve">
+    <value>Hang hozzáadva</value>
+  </data>
+  <data name="Drop-AlreadyAddingSounds" xml:space="preserve">
+    <value>Már folyamatban van a hangok hozzáadása</value>
+  </data>
+  <data name="UpgradeErrorDialog-Message" xml:space="preserve">
+    <value>Ellenőrizze az internetkapcsolatot, majd próbálja újra.</value>
+  </data>
+  <data name="UpgradeErrorDialog-Title" xml:space="preserve">
+    <value>Hiba történt</value>
+  </data>
+  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
+    <value>Előfizetés kezelése</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
+    <value>A lejátszáshoz csatlakoztasson hangeszközt.</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Title" xml:space="preserve">
+    <value>Nem található hangeszköz</value>
+  </data>
+  <data name="OutputDeviceButton.Text" xml:space="preserve">
+    <value>Kimeneti eszköz</value>
+  </data>
+  <data name="AddButton-SoundFiles.Text" xml:space="preserve">
+    <value>Fájlok kiválasztása</value>
+  </data>
+  <data name="SoundRecorderPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Hangrögzítő - UniversalSoundboard</value>
+  </data>
+  <data name="SoundRecorder-Title" xml:space="preserve">
+    <value>Hangrögzítő</value>
+  </data>
+  <data name="StartRecording" xml:space="preserve">
+    <value>Felvétel indítása</value>
+  </data>
+  <data name="StopRecording" xml:space="preserve">
+    <value>Felvétel leállítása</value>
+  </data>
+  <data name="InputDeviceComboBox.PlaceholderText" xml:space="preserve">
+    <value>Válasszon bemeneti eszközt</value>
+  </data>
+  <data name="Recording" xml:space="preserve">
+    <value>Felvétel {0}</value>
+  </data>
+  <data name="AddToSoundboardButton.Text" xml:space="preserve">
+    <value>Hozzáadás a hangpanelhez</value>
+  </data>
+  <data name="Actions-Delete" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="Actions-Remove" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Message" xml:space="preserve">
+    <value>Eltávolítja ezt a felvételt?</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Title" xml:space="preserve">
+    <value>Eltávolítja a következőt: „{0}”?</value>
+  </data>
+  <data name="AddRecordedSoundToSoundboardDialog-Title" xml:space="preserve">
+    <value>Hozzáadás a hangpanelhez</value>
+  </data>
+  <data name="Actions-CloseWindow" xml:space="preserve">
+    <value>Ablak bezárása</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Message" xml:space="preserve">
+    <value>Biztos benne? Minden nem mentett felvétel elvész.</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Title" xml:space="preserve">
+    <value>Hangrögzítő bezárása</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Description" xml:space="preserve">
+    <value>A hang külön lejátszásakor a következő beállítások érvényesek.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Title" xml:space="preserve">
+    <value>„{0}” alapértelmezett beállításai</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-DefaultSettings" xml:space="preserve">
+    <value>Alapértelmezett beállítások</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Repetitions" xml:space="preserve">
+    <value>Ismétlések:</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Hotkeys" xml:space="preserve">
+    <value>Gyorsbillentyűk</value>
+  </data>
+  <data name="HotkeysDialog-Title" xml:space="preserve">
+    <value>„{0}” gyorsbillentyűi</value>
+  </data>
+  <data name="HotkeysDialog-Description" xml:space="preserve">
+    <value>A hang az alábbi billentyűkombinációk egyikével játszható le.</value>
+  </data>
+  <data name="HotkeysDialog-FlyoutText" xml:space="preserve">
+    <value>Nyomjon le egy billentyűkombinációt</value>
+  </data>
+  <data name="HotkeyItem-RemoveButtonTooltip.Text" xml:space="preserve">
+    <value>Gyorsbillentyű eltávolítása</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-OutputDevice" xml:space="preserve">
+    <value>Kimeneti eszköz:</value>
+  </data>
+  <data name="Actions-ContinueDownload" xml:space="preserve">
+    <value>Letöltés folytatása</value>
+  </data>
+  <data name="Actions-StopDownload" xml:space="preserve">
+    <value>Letöltés leállítása</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Message" xml:space="preserve">
+    <value>Megszakítja a lejátszási lista letöltését?</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Title" xml:space="preserve">
+    <value>Lista letöltésének megszakítása</value>
+  </data>
+  <data name="Actions-DeselectAll" xml:space="preserve">
+    <value>Kijelölés megszüntetése</value>
+  </data>
+  <data name="Actions-SelectAll" xml:space="preserve">
+    <value>Összes kijelölése</value>
+  </data>
+  <data name="SoundDownloadDialog-SelectedSounds" xml:space="preserve">
+    <value>{1} hangból {0} kijelölve</value>
+  </data>
+  <data name="SoundDownloadDialog-DescriptionLink" xml:space="preserve">
+    <value>További információ a hangok letöltéséről</value>
+  </data>
+  <data name="InAppNotification-ContinuePlaylistDownload" xml:space="preserve">
+    <value>A lista letöltése legutóbb megszakadt. Folytatja?</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Message" xml:space="preserve">
+    <value>Az alkalmazás kis méretre állítva nem tud hangot rögzíteni.</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Title" xml:space="preserve">
+    <value>Felvétel közben tartsa nyitva ezt az ablakot.</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Repetitions" xml:space="preserve">
+    <value>Ismétlések:</value>
+  </data>
+  <data name="UntitledSound" xml:space="preserve">
+    <value>Névtelen hang</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys.Header" xml:space="preserve">
+    <value>Gyorsbillentyűk</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys-NoHotkeysTextBlock.Text" xml:space="preserve">
+    <value>Nincs beállított gyorsbillentyű.</value>
+  </data>
+  <data name="RetryDownloadButton.Text" xml:space="preserve">
+    <value>Letöltés újra</value>
+  </data>
+  <data name="ToolsButton.Text" xml:space="preserve">
+    <value>Eszközök</value>
+  </data>
+  <data name="ToolsButton-SoundRecorder.Text" xml:space="preserve">
+    <value>Hangrögzítő</value>
+  </data>
+  <data name="ToolsButton-EffectManager.Text" xml:space="preserve">
+    <value>Effektuskezelő</value>
+  </data>
+  <data name="EffectManager-Title" xml:space="preserve">
+    <value>Effektuskezelő</value>
+  </data>
+  <data name="EffectManagerPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Effektuskezelő - UniversalSoundboard</value>
+  </data>
+  <data name="EffectManagerPage-DecayTextBlock.Text" xml:space="preserve">
+    <value>Lecsengés (s)</value>
+  </data>
+  <data name="EffectManagerPage-DelayTextBlock.Text" xml:space="preserve">
+    <value>Késleltetés (ms)</value>
+  </data>
+  <data name="EffectManagerPage-DurationTextBlock.Text" xml:space="preserve">
+    <value>Időtartam (ms)</value>
+  </data>
+  <data name="EffectManagerPage-LoudnessTextBlock.Text" xml:space="preserve">
+    <value>Hangosság</value>
+  </data>
+  <data name="PropertiesDialog-Source" xml:space="preserve">
+    <value>Forrás</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Description" xml:space="preserve">
+    <value>Válassza ki, mely kategóriákhoz kerüljön a hang.</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Title" xml:space="preserve">
+    <value>Hozzáadás a hangpanelhez</value>
+  </data>
+  <data name="PublishSoundsButton.Text" xml:space="preserve">
+    <value>Hangok közzététele</value>
+  </data>
+  <data name="Actions-Login" xml:space="preserve">
+    <value>Bejelentkezés</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Intro" xml:space="preserve">
+    <value>Ossza meg alkotásait a közösséggel! Legyen szó zenéről, vicces felvételről vagy környezeti hangokról, mutassa meg másoknak is!</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Title" xml:space="preserve">
+    <value>✨ Engedje szabadjára kreativitását, tegye közzé hangjait!</value>
+  </data>
+  <data name="SelectSoundButton.Text" xml:space="preserve">
+    <value>Hang kiválasztása</value>
+  </data>
+  <data name="Actions-Select" xml:space="preserve">
+    <value>Kijelölés</value>
+  </data>
+  <data name="SoundSelectionDialog-Title" xml:space="preserve">
+    <value>Válasszon hangot</value>
+  </data>
+  <data name="SoundSelectionDialog-FilterAutoSuggestBox-Placeholder" xml:space="preserve">
+    <value>Hangok szűrése</value>
+  </data>
+  <data name="MyProfileButton.Text" xml:space="preserve">
+    <value>Saját profil</value>
+  </data>
+  <data name="PublishSoundPage-FilterAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Hangok szűrése</value>
+  </data>
+  <data name="PublishSoundPage-PublishButton.Content" xml:space="preserve">
+    <value>Közzététel</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionRichEditBox.PlaceholderText" xml:space="preserve">
+    <value>Adja meg a hang leírását.</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Írjon rövid leírást a hanghoz.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBlock.Text" xml:space="preserve">
+    <value>Adjon nevet a hangnak.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBox.PlaceholderText" xml:space="preserve">
+    <value>Hang neve</value>
+  </data>
+  <data name="PublishSoundPage-SoundSelectionDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Válassza ki a hangpanelről a közzétenni kívánt hangot.</value>
+  </data>
+  <data name="PublishSoundPage-TitleTextBlock.Text" xml:space="preserve">
+    <value>Hang közzététele</value>
+  </data>
+  <data name="Store-Title" xml:space="preserve">
+    <value>Hangkatalógus</value>
+  </data>
+  <data name="StoreMenuItem.Content" xml:space="preserve">
+    <value>Hangkatalógus</value>
+  </data>
+  <data name="StorePage-RecentlyAddedSoundsTextBlock.Text" xml:space="preserve">
+    <value>Nemrég hozzáadott hangok</value>
+  </data>
+  <data name="StorePage-SoundsOfTheDayTextBlock.Text" xml:space="preserve">
+    <value>A nap hangjai</value>
+  </data>
+  <data name="StoreProfilePage-PublishButton.Content" xml:space="preserve">
+    <value>Közzététel</value>
+  </data>
+  <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
+    <value>Címkék</value>
+  </data>
+  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Hangok keresése</value>
+  </data>
+  <data name="LoadMoreButton.Content" xml:space="preserve">
+    <value>Továbbiak betöltése</value>
+  </data>
+  <data name="StoreProfilePage-NumberOfSounds" xml:space="preserve">
+    <value>{0} hang</value>
+  </data>
+  <data name="StoreSoundPage-AddToSoundboardTextBlock.Text" xml:space="preserve">
+    <value>Hozzáadás a hangpanelhez</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.Header" xml:space="preserve">
+    <value>Válasszon legfeljebb 10 címkét a hanghoz.</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.PlaceholderText" xml:space="preserve">
+    <value>Írjon be egy címkét</value>
+  </data>
+  <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
+    <value>Hang közzététele…</value>
+  </data>
+  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+    <value>Nincs találat</value>
+  </data>
+  <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">
+    <value>Profil szerkesztése</value>
+  </data>
+  <data name="StoreSoundPage-DeleteSound" xml:space="preserve">
+    <value>Hang törlése…</value>
+  </data>
+  <data name="EditSoundDialog-Title" xml:space="preserve">
+    <value>Hang szerkesztése</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionHeader" xml:space="preserve">
+    <value>Leírás</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionPlaceholder" xml:space="preserve">
+    <value>Adja meg a hang leírását.</value>
+  </data>
+  <data name="EditSoundDialog-NameHeader" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="EditSoundDialog-NamePlaceholder" xml:space="preserve">
+    <value>Hang neve</value>
+  </data>
+  <data name="EditSoundDialog-TagsHeader" xml:space="preserve">
+    <value>Címkék</value>
+  </data>
+  <data name="EditSoundDialog-TagsPlaceholder" xml:space="preserve">
+    <value>Írjon be egy címkét</value>
+  </data>
+  <data name="StoreSoundPage-UpdateSound" xml:space="preserve">
+    <value>Hang frissítése…</value>
+  </data>
+  <data name="PromoteButton.Text" xml:space="preserve">
+    <value>Népszerűsítés</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Nagyobb láthatóság</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Egyetlen koppintással három napra kiemelheti hangját a kezdőlapon, hogy többen felfedezzék.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-HowItWorks" xml:space="preserve">
+    <value>Így működik:</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Intro" xml:space="preserve">
+    <value>Olyat alkotott, amit az egész világnak hallania kell? Mutassa meg az új népszerűsítési funkcióval! 🚀</value>
+  </data>
+  <data name="StartSoundPromotionDialog-PrimaryButton" xml:space="preserve">
+    <value>Népszerűsítés indítása</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Érjen el több embert</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Kezdőként és tapasztalt alkotóként is új hallgatókat szerezhet a UniversalSoundboard hangkatalógusában.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Title" xml:space="preserve">
+    <value>🎉 Népszerűsítse hangját, és kerüljön reflektorfénybe!</value>
+  </data>
+  <data name="StoreSoundPage-CreateSoundPromotionTitle" xml:space="preserve">
+    <value>Hang népszerűsítése három napig</value>
+  </data>
+  <data name="StoreProfilePage-NoSoundsTextBlock.Text" xml:space="preserve">
+    <value>Még nem tett közzé hangot</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Egyszerű hangmegosztás</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Ossza meg hangjait más rajongókkal.</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-HowItWorks" xml:space="preserve">
+    <value>Fedezze fel a lehetőségeket:</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Hozza létre hangprofilját</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Mutassa be profilján, hogyan fejlődik a munkája.</value>
+  </data>
+  <data name="Actions-Send" xml:space="preserve">
+    <value>Küldés</value>
+  </data>
+  <data name="ReportSoundDialog-Description" xml:space="preserve">
+    <value>Jelezze, ha a hang nem megfelelő, és el kell távolítani.</value>
+  </data>
+  <data name="ReportSoundDialog-DescriptionBox-Placeholder" xml:space="preserve">
+    <value>Mi a probléma ezzel a hanggal?</value>
+  </data>
+  <data name="ReportSoundDialog-Title" xml:space="preserve">
+    <value>Hang jelentése</value>
+  </data>
+  <data name="StoreSoundPage-MoreButton-ReportMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Jelentés</value>
+  </data>
+  <data name="ShareButton.Text" xml:space="preserve">
+    <value>Megosztás</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>usd</value>
+  </data>
+  <data name="EffectManagerPage-FactorTextBlock.Text" xml:space="preserve">
+    <value>Szorzó</value>
+  </data>
+  <data name="EffectManagerPage-EchoTextBlock.Text" xml:space="preserve">
+    <value>Visszhang</value>
+  </data>
+  <data name="EffectManagerPage-FadeInTextBlock.Text" xml:space="preserve">
+    <value>Felúsztatás</value>
+  </data>
+  <data name="EffectManagerPage-FadeOutTextBlock.Text" xml:space="preserve">
+    <value>Leúsztatás</value>
+  </data>
+  <data name="EffectManagerPage-LimiterTextBlock.Text" xml:space="preserve">
+    <value>Limiter</value>
+  </data>
+  <data name="EffectManagerPage-PitchShiftTextBlock.Text" xml:space="preserve">
+    <value>Hangmagasság</value>
+  </data>
+  <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
+    <value>Zengetés</value>
+  </data>
+  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
+    <value>Forrás</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
+    <value>Módosítsa a kimeneti eszközt az egész panelhez vagy egyes hangokhoz.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
+    <value>Rendeljen gyorsbillentyűket kedvenc hangjaihoz az azonnali lejátszáshoz.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
+    <value>Minden új Plus funkciót a megjelenésétől kezdve használhat.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-DavPlusButton.Content" xml:space="preserve">
+    <value>Havi 3 € a dav Plus szolgáltatással</value>
+  </data>
+  <data name="UpgradePlusContentDialog-IntroTextBlock.Text" xml:space="preserve">
+    <value>Bővítse hangpaneljét exkluzív funkciókkal!</value>
+  </data>
+  <data name="UpgradePlusContentDialog-OrTextBlock.Text" xml:space="preserve">
+    <value>vagy</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PriceButtonText" xml:space="preserve">
+    <value>Korlátlan idejű hozzáférés {0} összegért</value>
+  </data>
+  <data name="ManageOutputDevices" xml:space="preserve">
+    <value>Kimeneti eszközök kezelése</value>
+  </data>
+  <data name="OutputDevicesDialog-Title" xml:space="preserve">
+    <value>Kimeneti eszközök</value>
+  </data>
+  <data name="OutputDevicesDialog-AllowMultipleOutputDevices" xml:space="preserve">
+    <value>Több kimeneti eszköz engedélyezése</value>
+  </data>
+  <data name="StoreLoadError.Text" xml:space="preserve">
+    <value>Néhány tartalmat nem sikerült betölteni. Próbálja újra.</value>
+  </data>
+  <data name="StoreRetryButton.Content" xml:space="preserve">
+    <value>Újra</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>hu-HU</value>
+  </data>
+</root>

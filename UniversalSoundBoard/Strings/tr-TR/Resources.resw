@@ -1,0 +1,1335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddButton-Category.Text" xml:space="preserve">
+    <value>Kategori ekle</value>
+  </data>
+  <data name="AddButton-Sound.Text" xml:space="preserve">
+    <value>Ses ekle</value>
+  </data>
+  <data name="AllSounds" xml:space="preserve">
+    <value>Tüm sesler</value>
+  </data>
+  <data name="Actions-Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="DeleteCategoryDialog-Content" xml:space="preserve">
+    <value>Kategori silinsin mi? Sesleriniz silinmeyecek.</value>
+  </data>
+  <data name="DeleteCategoryDialog-Title" xml:space="preserve">
+    <value>“{0}” öğesini sil</value>
+  </data>
+  <data name="DeleteSoundDialog-Content" xml:space="preserve">
+    <value>Bu ses silinsin mi?</value>
+  </data>
+  <data name="DeleteSoundDialog-Title" xml:space="preserve">
+    <value>“{0}” öğesini sil</value>
+  </data>
+  <data name="DeleteSoundsDialog-Content" xml:space="preserve">
+    <value>Emin misiniz?</value>
+  </data>
+  <data name="DeleteSoundsDialog-Title" xml:space="preserve">
+    <value>Sesleri sil</value>
+  </data>
+  <data name="Drop" xml:space="preserve">
+    <value>Ses eklemek için buraya bırakın</value>
+  </data>
+  <data name="EditCategoryDialog-Title" xml:space="preserve">
+    <value>Kategoriyi düzenle</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="MoreButton-SetCategories.Text" xml:space="preserve">
+    <value>Kategorileri belirle</value>
+  </data>
+  <data name="NewCategoryDialog-PrimaryButton" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="NewCategoryDialog-Title" xml:space="preserve">
+    <value>Yeni kategori</value>
+  </data>
+  <data name="PlaySoundsSimultaneously" xml:space="preserve">
+    <value>Aynı anda çal</value>
+  </data>
+  <data name="PlaySoundsSuccessively" xml:space="preserve">
+    <value>Sırayla çal</value>
+  </data>
+  <data name="RenameSoundDialog-PrimaryButton" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="RenameSoundDialog-Title" xml:space="preserve">
+    <value>Yeniden adlandır</value>
+  </data>
+  <data name="Search.PlaceholderText" xml:space="preserve">
+    <value>Ses ara</value>
+  </data>
+  <data name="Settings-Title" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Categories" xml:space="preserve">
+    <value>Kategoriler</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetImage" xml:space="preserve">
+    <value>Resim seç</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Rename" xml:space="preserve">
+    <value>Yeniden adlandır</value>
+  </data>
+  <data name="MoreButton-Cast.Text" xml:space="preserve">
+    <value>Cihaza yayınla</value>
+  </data>
+  <data name="MoreButton-Repeat" xml:space="preserve">
+    <value>Yinele</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetFavourite" xml:space="preserve">
+    <value>Favorilere ekle</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-UnsetFavourite" xml:space="preserve">
+    <value>Favorilerden çıkar</value>
+  </data>
+  <data name="FavouritesPivotHeader.Header" xml:space="preserve">
+    <value>Favoriler</value>
+  </data>
+  <data name="SoundsPivotHeader.Header" xml:space="preserve">
+    <value>Sesler</value>
+  </data>
+  <data name="SettingsEntry-ShowCategoriesIcons.Header" xml:space="preserve">
+    <value>Seslerde kategori simgelerini göster</value>
+  </data>
+  <data name="SettingsHeader-Data.Text" xml:space="preserve">
+    <value>Veriler</value>
+  </data>
+  <data name="SettingsHeader-Design.Text" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="SettingsHeader-General.Text" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="SettingsSoundBoardSize" xml:space="preserve">
+    <value>Ses panonuzun boyutu {0}.</value>
+  </data>
+  <data name="SettingsEntry-ShowSoundsPivot.Header" xml:space="preserve">
+    <value>Favoriler sekmesini göster</value>
+  </data>
+  <data name="SettingsEntry-ExportDataButton.Content" xml:space="preserve">
+    <value>Ses panosunu dışa aktar</value>
+  </data>
+  <data name="SettingsEntry-ImportDataButton.Content" xml:space="preserve">
+    <value>Ses panosunu içe aktar</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Ses panonuzu yedeklemek veya seslerinizi başka bir cihaza aktarmak için dışa aktarın.
+
+Dosyanın kaydedileceği klasörü seçin.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Uygulamayı kullanmaya devam edebilirsiniz ancak işlem bitene kadar kapatmayın.
+Bu işlem panonun boyutuna göre biraz sürebilir.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Title" xml:space="preserve">
+    <value>Ses panosunu dışa aktar</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>İçe aktar</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Mevcut bir ses panosunu içe aktarmak için dışa aktarırken oluşturduğunuz dosyayı seçin.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Yeni sesler bu panoya eklenecek.
+
+Uygulamayı kullanmaya devam edebilirsiniz ancak işlem bitene kadar kapatmayın.
+Bu işlem dosyanın boyutuna göre biraz sürebilir.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Title" xml:space="preserve">
+    <value>Ses panosunu içe aktar</value>
+  </data>
+  <data name="ExportImportMessage-TidyUp" xml:space="preserve">
+    <value>Temizleniyor…</value>
+  </data>
+  <data name="ExportMessage-1" xml:space="preserve">
+    <value>Klasörler oluşturuluyor…</value>
+  </data>
+  <data name="ExportMessage-2" xml:space="preserve">
+    <value>Dosyalar toplanıyor…</value>
+  </data>
+  <data name="ExportMessage-3" xml:space="preserve">
+    <value>ZIP dosyası oluşturuluyor…</value>
+  </data>
+  <data name="ExportMessage-4" xml:space="preserve">
+    <value>ZIP dosyası taşınıyor…</value>
+  </data>
+  <data name="ImportMessage-1" xml:space="preserve">
+    <value>ZIP dosyası kopyalanıyor…</value>
+  </data>
+  <data name="ImportMessage-2" xml:space="preserve">
+    <value>Ses panosu ayıklanıyor…</value>
+  </data>
+  <data name="ImportMessage-3" xml:space="preserve">
+    <value>Yeni sesler ekleniyor…</value>
+  </data>
+  <data name="MoreButton-Cancel.Text" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="AddButton.Text" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="SearchButton.Text" xml:space="preserve">
+    <value>Ses ara</value>
+  </data>
+  <data name="SelectButton.Text" xml:space="preserve">
+    <value>Seç</value>
+  </data>
+  <data name="VolumeButton.Text" xml:space="preserve">
+    <value>Ses düzeyi</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-PrimaryButton" xml:space="preserve">
+    <value>Çal</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Title" xml:space="preserve">
+    <value>Sesleri sırayla çal</value>
+  </data>
+  <data name="Shuffle" xml:space="preserve">
+    <value>Karıştır</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Dark.Content" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Light.Content" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-System.Content" xml:space="preserve">
+    <value>Windows varsayılanı</value>
+  </data>
+  <data name="SettingsEntry-Theme.Header" xml:space="preserve">
+    <value>Uygulama teması</value>
+  </data>
+  <data name="ShareTarget-AddButton.Content" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="ShareTarget-SelectCategoryTextBlock.Text" xml:space="preserve">
+    <value>Sesleri eklemek istediğiniz kategorileri seçin.</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Paylaş</value>
+  </data>
+  <data name="MoreButton-Share.Text" xml:space="preserve">
+    <value>Paylaş</value>
+  </data>
+  <data name="ShareDialog-MultipleSounds" xml:space="preserve">
+    <value>Birden çok ses</value>
+  </data>
+  <data name="ShareDialog-Error" xml:space="preserve">
+    <value>Sesler paylaşıma hazırlanamadı. Yeniden deneyin.</value>
+  </data>
+  <data name="ShareDialog-Title" xml:space="preserve">
+    <value>UniversalSoundboard ile paylaşıldı</value>
+  </data>
+  <data name="SettingsEntry-SavePlayingSounds.Header" xml:space="preserve">
+    <value>Açık sesleri hatırla</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Başlangıç’a sabitle</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Başlangıç’tan kaldır</value>
+  </data>
+  <data name="Account-UpgradeLink.Content" xml:space="preserve">
+    <value>Daha fazlası mı gerekiyor?</value>
+  </data>
+  <data name="Account-Title" xml:space="preserve">
+    <value>Hesabınız</value>
+  </data>
+  <data name="LoginButton.Content" xml:space="preserve">
+    <value>Oturum aç</value>
+  </data>
+  <data name="Account-GetStartedButton.Content" xml:space="preserve">
+    <value>Başlayın</value>
+  </data>
+  <data name="Account-UsedStorage" xml:space="preserve">
+    <value>{1} alanın {0} kadarı kullanılıyor</value>
+  </data>
+  <data name="Account-LogoutMessage" xml:space="preserve">
+    <value>Oturumu kapatmak istiyor musunuz?</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Oturumu kapat</value>
+  </data>
+  <data name="LogoutButton.Content" xml:space="preserve">
+    <value>Oturumu kapat</value>
+  </data>
+  <data name="Account-LandingText1.Text" xml:space="preserve">
+    <value>Tüm cihazlarınızda aynı ses panosunu kullanın</value>
+  </data>
+  <data name="Account-LandingText2.Text" xml:space="preserve">
+    <value>Seslerinizin kaybolmasını önleyin</value>
+  </data>
+  <data name="Account-LandingText-Header.Text" xml:space="preserve">
+    <value>Ses panonuzu kaydedip her yerden erişin</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Message" xml:space="preserve">
+    <value>İnternet bağlantınızı kontrol edip yeniden deneyin.</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Title" xml:space="preserve">
+    <value>Dosya indirme hatası</value>
+  </data>
+  <data name="MoreButton-Volume.Text" xml:space="preserve">
+    <value>Ses düzeyi</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Dışa aktar</value>
+  </data>
+  <data name="MoreButton-Export.Text" xml:space="preserve">
+    <value>Dışa aktar</value>
+  </data>
+  <data name="ExportSoundsDialog-Title" xml:space="preserve">
+    <value>Sesleri dışa aktar</value>
+  </data>
+  <data name="SaveAsZip" xml:space="preserve">
+    <value>ZIP dosyası olarak kaydet</value>
+  </data>
+  <data name="ExportSoundsMessage" xml:space="preserve">
+    <value>Sesler dışa aktarılıyor…</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-DeselectAll" xml:space="preserve">
+    <value>Seçimi temizle</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-SelectAll" xml:space="preserve">
+    <value>Tümünü seç</value>
+  </data>
+  <data name="Github-Link.Content" xml:space="preserve">
+    <value>GitHub’da UniversalSoundboard</value>
+  </data>
+  <data name="PrivacyPolicy-Link.Content" xml:space="preserve">
+    <value>Gizlilik ilkesi</value>
+  </data>
+  <data name="Drop-FileTypeNotSupported" xml:space="preserve">
+    <value>Bu dosya türü desteklenmiyor</value>
+  </data>
+  <data name="AddSoundsMessage" xml:space="preserve">
+    <value>Sesler ekleniyor…</value>
+  </data>
+  <data name="DeleteSoundsMessage" xml:space="preserve">
+    <value>Sesler siliniyor…</value>
+  </data>
+  <data name="SettingsEntry-ShowAcrylicBackground.Header" xml:space="preserve">
+    <value>Saydamlık efektleri</value>
+  </data>
+  <data name="Actions-Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="SetCategoriesDialog-Title" xml:space="preserve">
+    <value>“{0}” için kategorileri belirle</value>
+  </data>
+  <data name="SetCategoriesDialog-MultipleSounds-Title" xml:space="preserve">
+    <value>{0} ses için kategorileri belirle</value>
+  </data>
+  <data name="SetCategoriesDialog-NoCategories" xml:space="preserve">
+    <value>İlk kategorinizi eklemek için + düğmesine tıklayın.</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateAscending.Content" xml:space="preserve">
+    <value>Oluşturma tarihi, önce en eski</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateDescending.Content" xml:space="preserve">
+    <value>Oluşturma tarihi, önce en yeni</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-Custom.Content" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameAscending.Content" xml:space="preserve">
+    <value>Ad, A → Z</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameDescending.Content" xml:space="preserve">
+    <value>Ad, Z → A</value>
+  </data>
+  <data name="SettingsEntry-SoundOrder.Header" xml:space="preserve">
+    <value>Ses sırası</value>
+  </data>
+  <data name="UpdateSoundsMessage" xml:space="preserve">
+    <value>Sesler güncelleniyor…</value>
+  </data>
+  <data name="SettingsEntry-ShowListView.Header" xml:space="preserve">
+    <value>Sesleri liste olarak göster</value>
+  </data>
+  <data name="CategoryOptionsFlyout-AddSubCategory" xml:space="preserve">
+    <value>Alt kategori ekle</value>
+  </data>
+  <data name="NewCategoryDialog-SubCategory-Title" xml:space="preserve">
+    <value>Yeni alt kategori</value>
+  </data>
+  <data name="DeleteSoundsButton.Text" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="PlaySoundsButton.Text" xml:space="preserve">
+    <value>Çal</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveDown" xml:space="preserve">
+    <value>Aşağı taşı</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryAbove" xml:space="preserve">
+    <value>Bir üstteki kategoriye taşı</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryBelow" xml:space="preserve">
+    <value>Bir alttaki kategoriye taşı</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToParentCategory" xml:space="preserve">
+    <value>Ana kategoriye taşı</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveUp" xml:space="preserve">
+    <value>Yukarı taşı</value>
+  </data>
+  <data name="StartMessageAddFirstSoundButton.Text" xml:space="preserve">
+    <value>İlk sesinizi ekleyin</value>
+  </data>
+  <data name="StartMessageExistingSoundboardTitleTextBlock.Text" xml:space="preserve">
+    <value>Zaten bir ses panonuz var mı?</value>
+  </data>
+  <data name="StartMessageImportExistingSoundboardButton.Text" xml:space="preserve">
+    <value>Ses panosu içe aktar</value>
+  </data>
+  <data name="StartMessageLoginButton.Text" xml:space="preserve">
+    <value>Oturum aç</value>
+  </data>
+  <data name="StartMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>UniversalSoundboard’a hoş geldiniz!</value>
+  </data>
+  <data name="ImportSoundboardDialog-StartMessage-Text2" xml:space="preserve">
+    <value>İçe aktarma, panonun boyutuna göre biraz sürebilir.</value>
+  </data>
+  <data name="ImportMessage-0" xml:space="preserve">
+    <value>Ses panonuz içe aktarılıyor</value>
+  </data>
+  <data name="MoreButton.Text" xml:space="preserve">
+    <value>Diğer seçenekler</value>
+  </data>
+  <data name="NextButton.Text" xml:space="preserve">
+    <value>Sonraki parça</value>
+  </data>
+  <data name="PauseButtonToolTip" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="PlayButtonToolTip" xml:space="preserve">
+    <value>Çal</value>
+  </data>
+  <data name="PreviousButton.Text" xml:space="preserve">
+    <value>Önceki parça</value>
+  </data>
+  <data name="RemoveButton.Text" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Blog-Link.Content" xml:space="preserve">
+    <value>Haberler ve güncellemeler</value>
+  </data>
+  <data name="SettingsEntry-MultiSoundPlayback.Header" xml:space="preserve">
+    <value>Birden çok sesin aynı anda çalınmasına izin ver</value>
+  </data>
+  <data name="SettingsEntry-LiveTile.Header" xml:space="preserve">
+    <value>Canlı kutucuk</value>
+  </data>
+  <data name="SettingsEntry-OpenMultipleSounds.Header" xml:space="preserve">
+    <value>Birden çok sesin açılmasına izin ver</value>
+  </data>
+  <data name="DeleteButton.Text" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="EditButton.Text" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="CategoryPlayAllButton.Text" xml:space="preserve">
+    <value>Çal</value>
+  </data>
+  <data name="CollapseButtonTooltip" xml:space="preserve">
+    <value>Sesleri gizle</value>
+  </data>
+  <data name="ExpandButtonTooltip" xml:space="preserve">
+    <value>Sesleri göster</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Properties" xml:space="preserve">
+    <value>Özellikler</value>
+  </data>
+  <data name="Actions-Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="PropertiesDialog-FileType" xml:space="preserve">
+    <value>Dosya türü:</value>
+  </data>
+  <data name="PropertiesDialog-Name" xml:space="preserve">
+    <value>Ad:</value>
+  </data>
+  <data name="PropertiesDialog-Size" xml:space="preserve">
+    <value>Boyut:</value>
+  </data>
+  <data name="Sizes-GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Sizes-KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Sizes-MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="PropertiesDialog-ImageSize" xml:space="preserve">
+    <value>Resim boyutu:</value>
+  </data>
+  <data name="PropertiesDialog-ImageFileType" xml:space="preserve">
+    <value>Resim dosyası türü:</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Volume" xml:space="preserve">
+    <value>Ses düzeyi:</value>
+  </data>
+  <data name="EmptyCategoryMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Bu kategori boş…</value>
+  </data>
+  <data name="DownloadFilesDialog-Title" xml:space="preserve">
+    <value>Dosyalar indiriliyor…</value>
+  </data>
+  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
+    <value>Seç</value>
+  </data>
+  <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
+    <value>15 GB çevrimiçi depolama</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
+    <value>Uygulamanın geliştirilmesini destekleyin</value>
+  </data>
+  <data name="Account-PlusCard-PriceTextBlock.Text" xml:space="preserve">
+    <value>Ayda 3 €</value>
+  </data>
+  <data name="AddSoundErrorDialog-Content" xml:space="preserve">
+    <value>Ses eklenemedi.</value>
+  </data>
+  <data name="AddSoundErrorDialog-Title" xml:space="preserve">
+    <value>Ses ekleme hatası</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Content" xml:space="preserve">
+    <value>Şu sesler eklenemedi:{0}</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Sesleri ekleme hatası</value>
+  </data>
+  <data name="MoreButton-OutputDevice" xml:space="preserve">
+    <value>Çıkış cihazı</value>
+  </data>
+  <data name="StandardOutputDevice" xml:space="preserve">
+    <value>Varsayılan çıkış cihazı</value>
+  </data>
+  <data name="ResetButton.Content" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="OutputDeviceButtonToolTip.Text" xml:space="preserve">
+    <value>Bu ses başka bir cihazda çalıyor.</value>
+  </data>
+  <data name="OutputDeviceFlyoutText.Text" xml:space="preserve">
+    <value>Bu ses şu cihazda çalıyor:</value>
+  </data>
+  <data name="MoreButton-RepeatWithNumber" xml:space="preserve">
+    <value>Yinele ({0})</value>
+  </data>
+  <data name="MoreButton-OpenSoundSeparately.Text" xml:space="preserve">
+    <value>Bu sesi ayrı aç</value>
+  </data>
+  <data name="Actions-Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Keys-Control" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Keys-Add" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="Keys-Delete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Keys-Divide" xml:space="preserve">
+    <value>Böl</value>
+  </data>
+  <data name="Keys-Down" xml:space="preserve">
+    <value>Aşağı</value>
+  </data>
+  <data name="Keys-End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Keys-Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Keys-Insert" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Keys-Left" xml:space="preserve">
+    <value>Sol</value>
+  </data>
+  <data name="Keys-Multiply" xml:space="preserve">
+    <value>Çarp</value>
+  </data>
+  <data name="Keys-PageDown" xml:space="preserve">
+    <value>PgDn</value>
+  </data>
+  <data name="Keys-PageUp" xml:space="preserve">
+    <value>PgUp</value>
+  </data>
+  <data name="Keys-Right" xml:space="preserve">
+    <value>Sağ</value>
+  </data>
+  <data name="Keys-Subtract" xml:space="preserve">
+    <value>Çıkar</value>
+  </data>
+  <data name="Keys-Up" xml:space="preserve">
+    <value>Yukarı</value>
+  </data>
+  <data name="PlaybackSpeed" xml:space="preserve">
+    <value>Çalma hızı</value>
+  </data>
+  <data name="PlaybackSpeedButtonToolTip" xml:space="preserve">
+    <value>Bu ses normal hızın {0} katında çalıyor.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
+    <value>Çalma hızı:</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+    <value>Seslerinizi uygulamada aramadan istediğiniz an çalmak için klavye kısayolları atayın.</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
+    <value>Seslere kısayol tuşları ata</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
+    <value>Uygulamanın tamamı ve açık her ses için ayrı çıkış cihazı belirleyin.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
+    <value>Sesleri aynı anda birden çok çıkış cihazında da çalabilirsiniz.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
+    <value>Çıkış cihazını değiştir</value>
+  </data>
+  <data name="Actions-LearnMore" xml:space="preserve">
+    <value>Daha fazla bilgi</value>
+  </data>
+  <data name="Export-Image" xml:space="preserve">
+    <value>Resmi dışa aktar</value>
+  </data>
+  <data name="Export-Sound" xml:space="preserve">
+    <value>Sesi dışa aktar</value>
+  </data>
+  <data name="Actions-OpenFolder" xml:space="preserve">
+    <value>Klasörü aç</value>
+  </data>
+  <data name="InAppNotification-ImageExportSuccessful" xml:space="preserve">
+    <value>Resim dışa aktarıldı</value>
+  </data>
+  <data name="InAppNotification-SoundExportSuccessful" xml:space="preserve">
+    <value>Ses dışa aktarıldı</value>
+  </data>
+  <data name="InAppNotification-SoundsExportSuccessful" xml:space="preserve">
+    <value>Sesler dışa aktarıldı</value>
+  </data>
+  <data name="InAppNotification-SoundboardExport" xml:space="preserve">
+    <value>Ses panonuz dışa aktarılıyor…</value>
+  </data>
+  <data name="InAppNotification-SoundboardExportSuccessful" xml:space="preserve">
+    <value>Ses panonuz dışa aktarıldı</value>
+  </data>
+  <data name="InAppNotification-SoundboardImport" xml:space="preserve">
+    <value>Ses panonuz içe aktarılıyor…</value>
+  </data>
+  <data name="InAppNotification-SoundboardImportSuccessful" xml:space="preserve">
+    <value>Ses panonuz içe aktarıldı</value>
+  </data>
+  <data name="AddSoundsDialog-PrimaryButton" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="AddSoundsDialog-SelectFiles" xml:space="preserve">
+    <value>Dosya seç</value>
+  </data>
+  <data name="AddSoundsDialog-Title" xml:space="preserve">
+    <value>Ses ekle</value>
+  </data>
+  <data name="AddSoundsDialog-NoFilesSelected" xml:space="preserve">
+    <value>Dosya seçilmedi</value>
+  </data>
+  <data name="InAppNotification-AddSounds" xml:space="preserve">
+    <value>{1} sesten {0} tanesi eklendi</value>
+  </data>
+  <data name="InAppNotification-AddSoundsSuccessful" xml:space="preserve">
+    <value>{0} ses eklendi</value>
+  </data>
+  <data name="Actions-ShowDetails" xml:space="preserve">
+    <value>Ayrıntıları göster</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} ses eklenemedi</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorOneSound" xml:space="preserve">
+    <value>Bir ses eklenemedi</value>
+  </data>
+  <data name="AddButton-Download.Text" xml:space="preserve">
+    <value>Ses indir</value>
+  </data>
+  <data name="SoundDownloadDialog-Title" xml:space="preserve">
+    <value>Ses indir</value>
+  </data>
+  <data name="SoundDownloadDialog-Description" xml:space="preserve">
+    <value>İnternetten doğrudan ses indirmek için aşağıya bir bağlantı girin.</value>
+  </data>
+  <data name="SoundDownloadDialog-RetrievingInfo" xml:space="preserve">
+    <value>Bilgiler alınıyor…</value>
+  </data>
+  <data name="SoundDownloadDialog-UrlTextBoxPlaceholder" xml:space="preserve">
+    <value>Ses veya video bağlantısı</value>
+  </data>
+  <data name="InAppNotification-DownloadSound" xml:space="preserve">
+    <value>Ses indiriliyor…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundSuccessful" xml:space="preserve">
+    <value>Ses indirildi</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundError" xml:space="preserve">
+    <value>Ses indirilemedi</value>
+  </data>
+  <data name="SoundDownloadDialog-DefaultSoundName" xml:space="preserve">
+    <value>İndirilen ses</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Dosya adı</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>Dosya boyutu</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>Dosya türü</value>
+  </data>
+  <data name="InAppNotification-DownloadSounds" xml:space="preserve">
+    <value>Ses indiriliyor ({0}/{1})…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsSuccessful" xml:space="preserve">
+    <value>{0} ses indirildi</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Description" xml:space="preserve">
+    <value>Şu sesler indirilemedi:</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Ses indirme hatası</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} ses indirilemedi</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorOneSound" xml:space="preserve">
+    <value>Bir ses indirilemedi</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsPlaylistError" xml:space="preserve">
+    <value>Çalma listesi yüklenemedi. İnternet bağlantınızı kontrol edin.</value>
+  </data>
+  <data name="SoundDownloadDialog-CreateCategoryForPlaylist" xml:space="preserve">
+    <value>Çalma listesi için kategori oluştur</value>
+  </data>
+  <data name="LocalFileButtonToolTip.Text" xml:space="preserve">
+    <value>Bu ses yerel bir dosya</value>
+  </data>
+  <data name="LocalFileFlyoutAddButton.Content" xml:space="preserve">
+    <value>Ses panosuna ekle</value>
+  </data>
+  <data name="LocalFileFlyoutText.Text" xml:space="preserve">
+    <value>Bu ses, panonuzda bulunmayan yerel bir dosyadır.</value>
+  </data>
+  <data name="SettingsEntry-CreateIssueButton.Content" xml:space="preserve">
+    <value>GitHub’da sorun bildir</value>
+  </data>
+  <data name="SettingsEntry-FeedbackHeader.Text" xml:space="preserve">
+    <value>Hata mı buldunuz veya özellik öneriniz mi var?</value>
+  </data>
+  <data name="SettingsEntry-ReviewButton.Content" xml:space="preserve">
+    <value>Yorum yaz</value>
+  </data>
+  <data name="SettingsEntry-ReviewHeader.Text" xml:space="preserve">
+    <value>UniversalSoundboard’u beğendiniz mi?</value>
+  </data>
+  <data name="SettingsEntry-SendFeedbackButton.Content" xml:space="preserve">
+    <value>Geri bildirim gönder</value>
+  </data>
+  <data name="SettingsHeader-About.Text" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="SettingsEntry-ImportExportDescription.Text" xml:space="preserve">
+    <value>Ses panonuzu uygulama dışında kaydedip farklı cihazlarda kullanabilirsiniz.</value>
+  </data>
+  <data name="NewCategoryDialog-NewCategoryTextBoxPlaceholder" xml:space="preserve">
+    <value>Kategori adı</value>
+  </data>
+  <data name="RenameSoundDialog-RenameSoundTextBoxPlaceholder" xml:space="preserve">
+    <value>Ses adı</value>
+  </data>
+  <data name="InAppNotification-Sync" xml:space="preserve">
+    <value>Verileriniz indiriliyor. Bu biraz sürebilir…</value>
+  </data>
+  <data name="Actions-WriteReview" xml:space="preserve">
+    <value>Yorum yaz</value>
+  </data>
+  <data name="InAppNotification-WriteReview" xml:space="preserve">
+    <value>UniversalSoundboard’u beğendiniz mi?</value>
+  </data>
+  <data name="InAppNotification-AddSoundSuccessful" xml:space="preserve">
+    <value>Ses eklendi</value>
+  </data>
+  <data name="Drop-AlreadyAddingSounds" xml:space="preserve">
+    <value>Sesler zaten ekleniyor</value>
+  </data>
+  <data name="UpgradeErrorDialog-Message" xml:space="preserve">
+    <value>İnternet bağlantınızı kontrol edip yeniden deneyin.</value>
+  </data>
+  <data name="UpgradeErrorDialog-Title" xml:space="preserve">
+    <value>Bir hata oluştu</value>
+  </data>
+  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
+    <value>Aboneliği yönet</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
+    <value>Ses çalmak için bir ses cihazı bağlayın.</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Title" xml:space="preserve">
+    <value>Ses cihazı bulunamadı</value>
+  </data>
+  <data name="OutputDeviceButton.Text" xml:space="preserve">
+    <value>Çıkış cihazı</value>
+  </data>
+  <data name="AddButton-SoundFiles.Text" xml:space="preserve">
+    <value>Dosya seç</value>
+  </data>
+  <data name="SoundRecorderPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Ses Kaydedici - UniversalSoundboard</value>
+  </data>
+  <data name="SoundRecorder-Title" xml:space="preserve">
+    <value>Ses Kaydedici</value>
+  </data>
+  <data name="StartRecording" xml:space="preserve">
+    <value>Kaydı başlat</value>
+  </data>
+  <data name="StopRecording" xml:space="preserve">
+    <value>Kaydı durdur</value>
+  </data>
+  <data name="InputDeviceComboBox.PlaceholderText" xml:space="preserve">
+    <value>Giriş cihazı seçin</value>
+  </data>
+  <data name="Recording" xml:space="preserve">
+    <value>Kayıt {0}</value>
+  </data>
+  <data name="AddToSoundboardButton.Text" xml:space="preserve">
+    <value>Ses panosuna ekle</value>
+  </data>
+  <data name="Actions-Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Actions-Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Message" xml:space="preserve">
+    <value>Bu kayıt kaldırılsın mı?</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Title" xml:space="preserve">
+    <value>“{0}” kaldırılsın mı?</value>
+  </data>
+  <data name="AddRecordedSoundToSoundboardDialog-Title" xml:space="preserve">
+    <value>Ses panosuna ekle</value>
+  </data>
+  <data name="Actions-CloseWindow" xml:space="preserve">
+    <value>Pencereyi kapat</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Message" xml:space="preserve">
+    <value>Emin misiniz? Kaydetmediğiniz tüm kayıtlar kaybolacak.</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Title" xml:space="preserve">
+    <value>Ses Kaydedici’yi kapat</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Description" xml:space="preserve">
+    <value>Bu sesi ayrı çaldığınızda aşağıdaki ayarlar kullanılır.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Title" xml:space="preserve">
+    <value>“{0}” için varsayılan ayarlar</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-DefaultSettings" xml:space="preserve">
+    <value>Varsayılan ayarlar</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Repetitions" xml:space="preserve">
+    <value>Tekrar sayısı:</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Hotkeys" xml:space="preserve">
+    <value>Kısayol tuşları</value>
+  </data>
+  <data name="HotkeysDialog-Title" xml:space="preserve">
+    <value>“{0}” için kısayol tuşları</value>
+  </data>
+  <data name="HotkeysDialog-Description" xml:space="preserve">
+    <value>Aşağıdaki tuş birleşimlerinden birine bastığınızda bu ses çalınır.</value>
+  </data>
+  <data name="HotkeysDialog-FlyoutText" xml:space="preserve">
+    <value>Bir tuş birleşimine basın</value>
+  </data>
+  <data name="HotkeyItem-RemoveButtonTooltip.Text" xml:space="preserve">
+    <value>Kısayolu kaldır</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-OutputDevice" xml:space="preserve">
+    <value>Çıkış cihazı:</value>
+  </data>
+  <data name="Actions-ContinueDownload" xml:space="preserve">
+    <value>İndirmeye devam et</value>
+  </data>
+  <data name="Actions-StopDownload" xml:space="preserve">
+    <value>İndirmeyi durdur</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Message" xml:space="preserve">
+    <value>Çalma listesinin indirilmesi iptal edilsin mi?</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Title" xml:space="preserve">
+    <value>Liste indirmesini iptal et</value>
+  </data>
+  <data name="Actions-DeselectAll" xml:space="preserve">
+    <value>Seçimi temizle</value>
+  </data>
+  <data name="Actions-SelectAll" xml:space="preserve">
+    <value>Tümünü seç</value>
+  </data>
+  <data name="SoundDownloadDialog-SelectedSounds" xml:space="preserve">
+    <value>{1} sesten {0} tanesi seçildi</value>
+  </data>
+  <data name="SoundDownloadDialog-DescriptionLink" xml:space="preserve">
+    <value>Ses indirme hakkında bilgi</value>
+  </data>
+  <data name="InAppNotification-ContinuePlaylistDownload" xml:space="preserve">
+    <value>Çalma listesi indirilirken işlem kesildi. Devam edilsin mi?</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Message" xml:space="preserve">
+    <value>Uygulama simge durumundayken ses kaydedemez.</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Title" xml:space="preserve">
+    <value>Kayıt sırasında bu pencereyi açık tutun.</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Repetitions" xml:space="preserve">
+    <value>Tekrar sayısı:</value>
+  </data>
+  <data name="UntitledSound" xml:space="preserve">
+    <value>Adsız ses</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys.Header" xml:space="preserve">
+    <value>Kısayol tuşları</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys-NoHotkeysTextBlock.Text" xml:space="preserve">
+    <value>Kısayol tuşu atanmadı.</value>
+  </data>
+  <data name="RetryDownloadButton.Text" xml:space="preserve">
+    <value>İndirmeyi yeniden dene</value>
+  </data>
+  <data name="ToolsButton.Text" xml:space="preserve">
+    <value>Araçlar</value>
+  </data>
+  <data name="ToolsButton-SoundRecorder.Text" xml:space="preserve">
+    <value>Ses Kaydedici</value>
+  </data>
+  <data name="ToolsButton-EffectManager.Text" xml:space="preserve">
+    <value>Efekt Yöneticisi</value>
+  </data>
+  <data name="EffectManager-Title" xml:space="preserve">
+    <value>Efekt Yöneticisi</value>
+  </data>
+  <data name="EffectManagerPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Efekt Yöneticisi - UniversalSoundboard</value>
+  </data>
+  <data name="EffectManagerPage-DecayTextBlock.Text" xml:space="preserve">
+    <value>Sönüm (sn)</value>
+  </data>
+  <data name="EffectManagerPage-DelayTextBlock.Text" xml:space="preserve">
+    <value>Gecikme (ms)</value>
+  </data>
+  <data name="EffectManagerPage-DurationTextBlock.Text" xml:space="preserve">
+    <value>Süre (ms)</value>
+  </data>
+  <data name="EffectManagerPage-LoudnessTextBlock.Text" xml:space="preserve">
+    <value>Ses şiddeti</value>
+  </data>
+  <data name="PropertiesDialog-Source" xml:space="preserve">
+    <value>Kaynak</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Description" xml:space="preserve">
+    <value>Sesin ekleneceği kategorileri seçin.</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Title" xml:space="preserve">
+    <value>Ses panosuna ekle</value>
+  </data>
+  <data name="PublishSoundsButton.Text" xml:space="preserve">
+    <value>Sesleri yayımla</value>
+  </data>
+  <data name="Actions-Login" xml:space="preserve">
+    <value>Oturum aç</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Intro" xml:space="preserve">
+    <value>Müziğinizi, eğlenceli bir kaydı veya ortam seslerini toplulukla paylaşın. Herkes eserlerinizi duysun!</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Title" xml:space="preserve">
+    <value>✨ Yaratıcılığınızı gösterin, seslerinizi yayımlayın!</value>
+  </data>
+  <data name="SelectSoundButton.Text" xml:space="preserve">
+    <value>Ses seç</value>
+  </data>
+  <data name="Actions-Select" xml:space="preserve">
+    <value>Seç</value>
+  </data>
+  <data name="SoundSelectionDialog-Title" xml:space="preserve">
+    <value>Bir ses seçin</value>
+  </data>
+  <data name="SoundSelectionDialog-FilterAutoSuggestBox-Placeholder" xml:space="preserve">
+    <value>Sesleri filtrele</value>
+  </data>
+  <data name="MyProfileButton.Text" xml:space="preserve">
+    <value>Profilim</value>
+  </data>
+  <data name="PublishSoundPage-FilterAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Sesleri filtrele</value>
+  </data>
+  <data name="PublishSoundPage-PublishButton.Content" xml:space="preserve">
+    <value>Yayımla</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionRichEditBox.PlaceholderText" xml:space="preserve">
+    <value>Sesiniz için açıklama girin.</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Sesinize kısa bir açıklama ekleyin.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBlock.Text" xml:space="preserve">
+    <value>Sese bir ad verin.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBox.PlaceholderText" xml:space="preserve">
+    <value>Ses adı</value>
+  </data>
+  <data name="PublishSoundPage-SoundSelectionDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Panonuzdan yayımlamak istediğiniz sesi seçin.</value>
+  </data>
+  <data name="PublishSoundPage-TitleTextBlock.Text" xml:space="preserve">
+    <value>Sesi yayımla</value>
+  </data>
+  <data name="Store-Title" xml:space="preserve">
+    <value>Ses kataloğu</value>
+  </data>
+  <data name="StoreMenuItem.Content" xml:space="preserve">
+    <value>Ses kataloğu</value>
+  </data>
+  <data name="StorePage-RecentlyAddedSoundsTextBlock.Text" xml:space="preserve">
+    <value>Son eklenen sesler</value>
+  </data>
+  <data name="StorePage-SoundsOfTheDayTextBlock.Text" xml:space="preserve">
+    <value>Günün sesleri</value>
+  </data>
+  <data name="StoreProfilePage-PublishButton.Content" xml:space="preserve">
+    <value>Yayımla</value>
+  </data>
+  <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
+    <value>Etiketler</value>
+  </data>
+  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Ses ara</value>
+  </data>
+  <data name="LoadMoreButton.Content" xml:space="preserve">
+    <value>Daha fazla yükle</value>
+  </data>
+  <data name="StoreProfilePage-NumberOfSounds" xml:space="preserve">
+    <value>{0} ses</value>
+  </data>
+  <data name="StoreSoundPage-AddToSoundboardTextBlock.Text" xml:space="preserve">
+    <value>Ses panosuna ekle</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.Header" xml:space="preserve">
+    <value>Bu ses için en fazla 10 etiket seçin.</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.PlaceholderText" xml:space="preserve">
+    <value>Etiket girin</value>
+  </data>
+  <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
+    <value>Ses yayımlanıyor…</value>
+  </data>
+  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+    <value>Ses bulunamadı</value>
+  </data>
+  <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">
+    <value>Profili düzenle</value>
+  </data>
+  <data name="StoreSoundPage-DeleteSound" xml:space="preserve">
+    <value>Ses siliniyor…</value>
+  </data>
+  <data name="EditSoundDialog-Title" xml:space="preserve">
+    <value>Sesi düzenle</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionHeader" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionPlaceholder" xml:space="preserve">
+    <value>Sesiniz için açıklama girin.</value>
+  </data>
+  <data name="EditSoundDialog-NameHeader" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="EditSoundDialog-NamePlaceholder" xml:space="preserve">
+    <value>Ses adı</value>
+  </data>
+  <data name="EditSoundDialog-TagsHeader" xml:space="preserve">
+    <value>Etiketler</value>
+  </data>
+  <data name="EditSoundDialog-TagsPlaceholder" xml:space="preserve">
+    <value>Etiket girin</value>
+  </data>
+  <data name="StoreSoundPage-UpdateSound" xml:space="preserve">
+    <value>Ses güncelleniyor…</value>
+  </data>
+  <data name="PromoteButton.Text" xml:space="preserve">
+    <value>Tanıt</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Görünürlüğü artırın</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Tek dokunuşla sesinizi üç gün boyunca ana sayfada öne çıkarın ve topluluğa ulaştırın.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-HowItWorks" xml:space="preserve">
+    <value>Nasıl çalışır?</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Intro" xml:space="preserve">
+    <value>Herkesin duyması gereken bir eser mi yarattınız? Yeni tanıtım özelliğiyle dünyaya duyurun! 🚀</value>
+  </data>
+  <data name="StartSoundPromotionDialog-PrimaryButton" xml:space="preserve">
+    <value>Tanıtımı başlat</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Daha çok kişiye ulaşın</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: İster yeni başlayın ister deneyimli olun, UniversalSoundboard ses kataloğunda yeni dinleyiciler kazanın.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Title" xml:space="preserve">
+    <value>🎉 Sesinizi tanıtın, öne çıkın!</value>
+  </data>
+  <data name="StoreSoundPage-CreateSoundPromotionTitle" xml:space="preserve">
+    <value>Üç günlük ses tanıtımı</value>
+  </data>
+  <data name="StoreProfilePage-NoSoundsTextBlock.Text" xml:space="preserve">
+    <value>Yayımlanmış sesiniz yok</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Kolay ses paylaşımı</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Seslerinizi diğer meraklılarla kolayca paylaşın.</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-HowItWorks" xml:space="preserve">
+    <value>Olanakları keşfedin:</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Ses profilinizi oluşturun</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Çalışmalarınızın gelişimini profilinizde gösterin.</value>
+  </data>
+  <data name="Actions-Send" xml:space="preserve">
+    <value>Gönder</value>
+  </data>
+  <data name="ReportSoundDialog-Description" xml:space="preserve">
+    <value>Bu ses uygunsuzsa ve kaldırılması gerekiyorsa bize bildirin.</value>
+  </data>
+  <data name="ReportSoundDialog-DescriptionBox-Placeholder" xml:space="preserve">
+    <value>Bu sesle ilgili sorun nedir?</value>
+  </data>
+  <data name="ReportSoundDialog-Title" xml:space="preserve">
+    <value>Sesi bildir</value>
+  </data>
+  <data name="StoreSoundPage-MoreButton-ReportMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Bildir</value>
+  </data>
+  <data name="ShareButton.Text" xml:space="preserve">
+    <value>Paylaş</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>usd</value>
+  </data>
+  <data name="EffectManagerPage-FactorTextBlock.Text" xml:space="preserve">
+    <value>Katsayı</value>
+  </data>
+  <data name="EffectManagerPage-EchoTextBlock.Text" xml:space="preserve">
+    <value>Yankı</value>
+  </data>
+  <data name="EffectManagerPage-FadeInTextBlock.Text" xml:space="preserve">
+    <value>Kademeli artış</value>
+  </data>
+  <data name="EffectManagerPage-FadeOutTextBlock.Text" xml:space="preserve">
+    <value>Kademeli azalma</value>
+  </data>
+  <data name="EffectManagerPage-LimiterTextBlock.Text" xml:space="preserve">
+    <value>Sınırlayıcı</value>
+  </data>
+  <data name="EffectManagerPage-PitchShiftTextBlock.Text" xml:space="preserve">
+    <value>Ses perdesi</value>
+  </data>
+  <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
+    <value>Reverberasyon</value>
+  </data>
+  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
+    <value>Kaynak</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
+    <value>Tüm pano veya tek tek sesler için çıkış cihazını değiştirin.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
+    <value>Favori seslerinize kısayol atayıp tek tuşla çalın.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
+    <value>Yeni Plus özelliklerine yayımlanır yayımlanmaz erişin.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-DavPlusButton.Content" xml:space="preserve">
+    <value>dav Plus ile ayda 3 €</value>
+  </data>
+  <data name="UpgradePlusContentDialog-IntroTextBlock.Text" xml:space="preserve">
+    <value>Özel özelliklerle ses panonuzu geliştirin!</value>
+  </data>
+  <data name="UpgradePlusContentDialog-OrTextBlock.Text" xml:space="preserve">
+    <value>veya</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PriceButtonText" xml:space="preserve">
+    <value>{0} karşılığında kalıcı erişim</value>
+  </data>
+  <data name="ManageOutputDevices" xml:space="preserve">
+    <value>Çıkış cihazlarını yönet</value>
+  </data>
+  <data name="OutputDevicesDialog-Title" xml:space="preserve">
+    <value>Çıkış cihazları</value>
+  </data>
+  <data name="OutputDevicesDialog-AllowMultipleOutputDevices" xml:space="preserve">
+    <value>Birden çok çıkış cihazına izin ver</value>
+  </data>
+  <data name="StoreLoadError.Text" xml:space="preserve">
+    <value>Bazı içerikler yüklenemedi. Yeniden deneyin.</value>
+  </data>
+  <data name="StoreRetryButton.Content" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>tr-TR</value>
+  </data>
+</root>

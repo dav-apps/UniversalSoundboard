@@ -1,0 +1,1335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddButton-Category.Text" xml:space="preserve">
+    <value>Tambah kategori</value>
+  </data>
+  <data name="AddButton-Sound.Text" xml:space="preserve">
+    <value>Tambah bunyi</value>
+  </data>
+  <data name="AllSounds" xml:space="preserve">
+    <value>Semua bunyi</value>
+  </data>
+  <data name="Actions-Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="DeleteCategoryDialog-Content" xml:space="preserve">
+    <value>Padam kategori ini? Semua bunyi anda akan dikekalkan.</value>
+  </data>
+  <data name="DeleteCategoryDialog-Title" xml:space="preserve">
+    <value>Padam “{0}”</value>
+  </data>
+  <data name="DeleteSoundDialog-Content" xml:space="preserve">
+    <value>Padam bunyi ini?</value>
+  </data>
+  <data name="DeleteSoundDialog-Title" xml:space="preserve">
+    <value>Padam “{0}”</value>
+  </data>
+  <data name="DeleteSoundsDialog-Content" xml:space="preserve">
+    <value>Anda pasti?</value>
+  </data>
+  <data name="DeleteSoundsDialog-Title" xml:space="preserve">
+    <value>Padam bunyi</value>
+  </data>
+  <data name="Drop" xml:space="preserve">
+    <value>Lepaskan di sini untuk menambah bunyi</value>
+  </data>
+  <data name="EditCategoryDialog-Title" xml:space="preserve">
+    <value>Edit kategori</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="MoreButton-SetCategories.Text" xml:space="preserve">
+    <value>Tetapkan kategori</value>
+  </data>
+  <data name="NewCategoryDialog-PrimaryButton" xml:space="preserve">
+    <value>Cipta</value>
+  </data>
+  <data name="NewCategoryDialog-Title" xml:space="preserve">
+    <value>Kategori baharu</value>
+  </data>
+  <data name="PlaySoundsSimultaneously" xml:space="preserve">
+    <value>Main serentak</value>
+  </data>
+  <data name="PlaySoundsSuccessively" xml:space="preserve">
+    <value>Main mengikut turutan</value>
+  </data>
+  <data name="RenameSoundDialog-PrimaryButton" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="RenameSoundDialog-Title" xml:space="preserve">
+    <value>Namakan semula</value>
+  </data>
+  <data name="Search.PlaceholderText" xml:space="preserve">
+    <value>Cari bunyi</value>
+  </data>
+  <data name="Settings-Title" xml:space="preserve">
+    <value>Tetapan</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Categories" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetImage" xml:space="preserve">
+    <value>Tetapkan imej</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Delete" xml:space="preserve">
+    <value>Padam</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Rename" xml:space="preserve">
+    <value>Namakan semula</value>
+  </data>
+  <data name="MoreButton-Cast.Text" xml:space="preserve">
+    <value>Hantar ke peranti</value>
+  </data>
+  <data name="MoreButton-Repeat" xml:space="preserve">
+    <value>Ulang</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetFavourite" xml:space="preserve">
+    <value>Tambah ke kegemaran</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-UnsetFavourite" xml:space="preserve">
+    <value>Alih keluar daripada kegemaran</value>
+  </data>
+  <data name="FavouritesPivotHeader.Header" xml:space="preserve">
+    <value>Kegemaran</value>
+  </data>
+  <data name="SoundsPivotHeader.Header" xml:space="preserve">
+    <value>Bunyi</value>
+  </data>
+  <data name="SettingsEntry-ShowCategoriesIcons.Header" xml:space="preserve">
+    <value>Paparkan ikon kategori pada bunyi</value>
+  </data>
+  <data name="SettingsHeader-Data.Text" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="SettingsHeader-Design.Text" xml:space="preserve">
+    <value>Penampilan</value>
+  </data>
+  <data name="SettingsHeader-General.Text" xml:space="preserve">
+    <value>Umum</value>
+  </data>
+  <data name="SettingsSoundBoardSize" xml:space="preserve">
+    <value>Saiz papan bunyi anda ialah {0}.</value>
+  </data>
+  <data name="SettingsEntry-ShowSoundsPivot.Header" xml:space="preserve">
+    <value>Paparkan tab kegemaran</value>
+  </data>
+  <data name="SettingsEntry-ExportDataButton.Content" xml:space="preserve">
+    <value>Eksport papan bunyi</value>
+  </data>
+  <data name="SettingsEntry-ImportDataButton.Content" xml:space="preserve">
+    <value>Import papan bunyi</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Eksport papan bunyi anda sebagai sandaran atau untuk mengimport bunyi pada peranti lain.
+
+Pilih folder untuk menyimpan fail eksport.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Anda boleh terus menggunakan aplikasi, tetapi jangan tutupnya sehingga proses selesai.
+Tempoh proses bergantung pada saiz papan bunyi.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Title" xml:space="preserve">
+    <value>Eksport papan bunyi</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Untuk mengimport papan bunyi sedia ada, pilih fail yang dicipta semasa mengeksportnya.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Bunyi baharu akan ditambahkan pada papan ini.
+
+Anda boleh terus menggunakan aplikasi, tetapi jangan tutupnya sehingga proses selesai.
+Tempoh proses bergantung pada saiz fail.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Title" xml:space="preserve">
+    <value>Import papan bunyi</value>
+  </data>
+  <data name="ExportImportMessage-TidyUp" xml:space="preserve">
+    <value>Mengemas…</value>
+  </data>
+  <data name="ExportMessage-1" xml:space="preserve">
+    <value>Mencipta folder…</value>
+  </data>
+  <data name="ExportMessage-2" xml:space="preserve">
+    <value>Mengumpulkan fail…</value>
+  </data>
+  <data name="ExportMessage-3" xml:space="preserve">
+    <value>Mencipta fail ZIP…</value>
+  </data>
+  <data name="ExportMessage-4" xml:space="preserve">
+    <value>Memindahkan fail ZIP…</value>
+  </data>
+  <data name="ImportMessage-1" xml:space="preserve">
+    <value>Menyalin fail ZIP…</value>
+  </data>
+  <data name="ImportMessage-2" xml:space="preserve">
+    <value>Mengekstrak papan bunyi…</value>
+  </data>
+  <data name="ImportMessage-3" xml:space="preserve">
+    <value>Menambah bunyi baharu…</value>
+  </data>
+  <data name="MoreButton-Cancel.Text" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="AddButton.Text" xml:space="preserve">
+    <value>Tambah</value>
+  </data>
+  <data name="SearchButton.Text" xml:space="preserve">
+    <value>Cari bunyi</value>
+  </data>
+  <data name="SelectButton.Text" xml:space="preserve">
+    <value>Pilih</value>
+  </data>
+  <data name="VolumeButton.Text" xml:space="preserve">
+    <value>Kelantangan</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-PrimaryButton" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Title" xml:space="preserve">
+    <value>Mainkan bunyi mengikut turutan</value>
+  </data>
+  <data name="Shuffle" xml:space="preserve">
+    <value>Rawak</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Dark.Content" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Light.Content" xml:space="preserve">
+    <value>Cerah</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-System.Content" xml:space="preserve">
+    <value>Lalai Windows</value>
+  </data>
+  <data name="SettingsEntry-Theme.Header" xml:space="preserve">
+    <value>Tema aplikasi</value>
+  </data>
+  <data name="ShareTarget-AddButton.Content" xml:space="preserve">
+    <value>Tambah</value>
+  </data>
+  <data name="ShareTarget-SelectCategoryTextBlock.Text" xml:space="preserve">
+    <value>Pilih kategori untuk menambahkan bunyi.</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Kongsi</value>
+  </data>
+  <data name="MoreButton-Share.Text" xml:space="preserve">
+    <value>Kongsi</value>
+  </data>
+  <data name="ShareDialog-MultipleSounds" xml:space="preserve">
+    <value>Berbilang bunyi</value>
+  </data>
+  <data name="ShareDialog-Error" xml:space="preserve">
+    <value>Bunyi tidak dapat disediakan untuk perkongsian. Cuba lagi.</value>
+  </data>
+  <data name="ShareDialog-Title" xml:space="preserve">
+    <value>Dikongsi melalui UniversalSoundboard</value>
+  </data>
+  <data name="SettingsEntry-SavePlayingSounds.Header" xml:space="preserve">
+    <value>Ingat bunyi yang dibuka</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Sematkan pada Mula</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Nyahsemat daripada Mula</value>
+  </data>
+  <data name="Account-UpgradeLink.Content" xml:space="preserve">
+    <value>Perlukan lebih lagi?</value>
+  </data>
+  <data name="Account-Title" xml:space="preserve">
+    <value>Akaun anda</value>
+  </data>
+  <data name="LoginButton.Content" xml:space="preserve">
+    <value>Log masuk</value>
+  </data>
+  <data name="Account-GetStartedButton.Content" xml:space="preserve">
+    <value>Mulakan</value>
+  </data>
+  <data name="Account-UsedStorage" xml:space="preserve">
+    <value>{0} daripada {1} digunakan</value>
+  </data>
+  <data name="Account-LogoutMessage" xml:space="preserve">
+    <value>Log keluar daripada akaun?</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Log keluar</value>
+  </data>
+  <data name="LogoutButton.Content" xml:space="preserve">
+    <value>Log keluar</value>
+  </data>
+  <data name="Account-LandingText1.Text" xml:space="preserve">
+    <value>Akses papan bunyi yang sama pada semua peranti anda</value>
+  </data>
+  <data name="Account-LandingText2.Text" xml:space="preserve">
+    <value>Elakkan kehilangan bunyi anda</value>
+  </data>
+  <data name="Account-LandingText-Header.Text" xml:space="preserve">
+    <value>Simpan papan bunyi anda dan akses dari mana-mana sahaja</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Message" xml:space="preserve">
+    <value>Semak sambungan internet anda dan cuba lagi.</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Title" xml:space="preserve">
+    <value>Ralat memuat turun fail</value>
+  </data>
+  <data name="MoreButton-Volume.Text" xml:space="preserve">
+    <value>Kelantangan</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Eksport</value>
+  </data>
+  <data name="MoreButton-Export.Text" xml:space="preserve">
+    <value>Eksport</value>
+  </data>
+  <data name="ExportSoundsDialog-Title" xml:space="preserve">
+    <value>Eksport bunyi</value>
+  </data>
+  <data name="SaveAsZip" xml:space="preserve">
+    <value>Simpan sebagai fail ZIP</value>
+  </data>
+  <data name="ExportSoundsMessage" xml:space="preserve">
+    <value>Mengeksport bunyi…</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-DeselectAll" xml:space="preserve">
+    <value>Nyahpilih semua</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-SelectAll" xml:space="preserve">
+    <value>Pilih semua</value>
+  </data>
+  <data name="Github-Link.Content" xml:space="preserve">
+    <value>UniversalSoundboard di GitHub</value>
+  </data>
+  <data name="PrivacyPolicy-Link.Content" xml:space="preserve">
+    <value>Dasar privasi</value>
+  </data>
+  <data name="Drop-FileTypeNotSupported" xml:space="preserve">
+    <value>Jenis fail ini tidak disokong</value>
+  </data>
+  <data name="AddSoundsMessage" xml:space="preserve">
+    <value>Menambah bunyi…</value>
+  </data>
+  <data name="DeleteSoundsMessage" xml:space="preserve">
+    <value>Memadam bunyi…</value>
+  </data>
+  <data name="SettingsEntry-ShowAcrylicBackground.Header" xml:space="preserve">
+    <value>Kesan lut sinar</value>
+  </data>
+  <data name="Actions-Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="SetCategoriesDialog-Title" xml:space="preserve">
+    <value>Tetapkan kategori untuk “{0}”</value>
+  </data>
+  <data name="SetCategoriesDialog-MultipleSounds-Title" xml:space="preserve">
+    <value>Tetapkan kategori untuk {0} bunyi</value>
+  </data>
+  <data name="SetCategoriesDialog-NoCategories" xml:space="preserve">
+    <value>Klik butang + untuk menambah kategori pertama anda.</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateAscending.Content" xml:space="preserve">
+    <value>Tarikh dicipta, paling lama dahulu</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateDescending.Content" xml:space="preserve">
+    <value>Tarikh dicipta, terbaharu dahulu</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-Custom.Content" xml:space="preserve">
+    <value>Tersuai</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameAscending.Content" xml:space="preserve">
+    <value>Nama, A → Z</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameDescending.Content" xml:space="preserve">
+    <value>Nama, Z → A</value>
+  </data>
+  <data name="SettingsEntry-SoundOrder.Header" xml:space="preserve">
+    <value>Susunan bunyi</value>
+  </data>
+  <data name="UpdateSoundsMessage" xml:space="preserve">
+    <value>Mengemas kini bunyi…</value>
+  </data>
+  <data name="SettingsEntry-ShowListView.Header" xml:space="preserve">
+    <value>Paparkan bunyi sebagai senarai</value>
+  </data>
+  <data name="CategoryOptionsFlyout-AddSubCategory" xml:space="preserve">
+    <value>Tambah subkategori</value>
+  </data>
+  <data name="NewCategoryDialog-SubCategory-Title" xml:space="preserve">
+    <value>Subkategori baharu</value>
+  </data>
+  <data name="DeleteSoundsButton.Text" xml:space="preserve">
+    <value>Padam</value>
+  </data>
+  <data name="PlaySoundsButton.Text" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position" xml:space="preserve">
+    <value>Kedudukan</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveDown" xml:space="preserve">
+    <value>Alih ke bawah</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryAbove" xml:space="preserve">
+    <value>Alih ke kategori di atas</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryBelow" xml:space="preserve">
+    <value>Alih ke kategori di bawah</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToParentCategory" xml:space="preserve">
+    <value>Alih ke kategori induk</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveUp" xml:space="preserve">
+    <value>Alih ke atas</value>
+  </data>
+  <data name="StartMessageAddFirstSoundButton.Text" xml:space="preserve">
+    <value>Tambah bunyi pertama anda</value>
+  </data>
+  <data name="StartMessageExistingSoundboardTitleTextBlock.Text" xml:space="preserve">
+    <value>Sudah mempunyai papan bunyi?</value>
+  </data>
+  <data name="StartMessageImportExistingSoundboardButton.Text" xml:space="preserve">
+    <value>Import papan bunyi</value>
+  </data>
+  <data name="StartMessageLoginButton.Text" xml:space="preserve">
+    <value>Log masuk</value>
+  </data>
+  <data name="StartMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Selamat datang ke UniversalSoundboard!</value>
+  </data>
+  <data name="ImportSoundboardDialog-StartMessage-Text2" xml:space="preserve">
+    <value>Tempoh import bergantung pada saiz papan bunyi anda.</value>
+  </data>
+  <data name="ImportMessage-0" xml:space="preserve">
+    <value>Mengimport papan bunyi anda</value>
+  </data>
+  <data name="MoreButton.Text" xml:space="preserve">
+    <value>Lagi pilihan</value>
+  </data>
+  <data name="NextButton.Text" xml:space="preserve">
+    <value>Trek seterusnya</value>
+  </data>
+  <data name="PauseButtonToolTip" xml:space="preserve">
+    <value>Jeda</value>
+  </data>
+  <data name="PlayButtonToolTip" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="PreviousButton.Text" xml:space="preserve">
+    <value>Trek sebelumnya</value>
+  </data>
+  <data name="RemoveButton.Text" xml:space="preserve">
+    <value>Alih keluar</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Alih keluar</value>
+  </data>
+  <data name="Blog-Link.Content" xml:space="preserve">
+    <value>Berita dan kemas kini</value>
+  </data>
+  <data name="SettingsEntry-MultiSoundPlayback.Header" xml:space="preserve">
+    <value>Benarkan beberapa bunyi dimainkan serentak</value>
+  </data>
+  <data name="SettingsEntry-LiveTile.Header" xml:space="preserve">
+    <value>Jubin langsung</value>
+  </data>
+  <data name="SettingsEntry-OpenMultipleSounds.Header" xml:space="preserve">
+    <value>Benarkan beberapa bunyi dibuka</value>
+  </data>
+  <data name="DeleteButton.Text" xml:space="preserve">
+    <value>Padam</value>
+  </data>
+  <data name="EditButton.Text" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="CategoryPlayAllButton.Text" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="CollapseButtonTooltip" xml:space="preserve">
+    <value>Sembunyikan bunyi</value>
+  </data>
+  <data name="ExpandButtonTooltip" xml:space="preserve">
+    <value>Paparkan bunyi</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Properties" xml:space="preserve">
+    <value>Sifat</value>
+  </data>
+  <data name="Actions-Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="PropertiesDialog-FileType" xml:space="preserve">
+    <value>Jenis fail:</value>
+  </data>
+  <data name="PropertiesDialog-Name" xml:space="preserve">
+    <value>Nama:</value>
+  </data>
+  <data name="PropertiesDialog-Size" xml:space="preserve">
+    <value>Saiz:</value>
+  </data>
+  <data name="Sizes-GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Sizes-KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Sizes-MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="PropertiesDialog-ImageSize" xml:space="preserve">
+    <value>Saiz imej:</value>
+  </data>
+  <data name="PropertiesDialog-ImageFileType" xml:space="preserve">
+    <value>Jenis fail imej:</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Volume" xml:space="preserve">
+    <value>Kelantangan:</value>
+  </data>
+  <data name="EmptyCategoryMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Kategori ini kosong…</value>
+  </data>
+  <data name="DownloadFilesDialog-Title" xml:space="preserve">
+    <value>Memuat turun fail…</value>
+  </data>
+  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
+    <value>Pilih</value>
+  </data>
+  <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
+    <value>Storan dalam talian 15 GB</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
+    <value>Sokong pembangunan aplikasi</value>
+  </data>
+  <data name="Account-PlusCard-PriceTextBlock.Text" xml:space="preserve">
+    <value>€3 sebulan</value>
+  </data>
+  <data name="AddSoundErrorDialog-Content" xml:space="preserve">
+    <value>Bunyi tidak dapat ditambahkan.</value>
+  </data>
+  <data name="AddSoundErrorDialog-Title" xml:space="preserve">
+    <value>Ralat menambah bunyi</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Content" xml:space="preserve">
+    <value>Bunyi berikut tidak dapat ditambahkan:{0}</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Ralat menambah bunyi</value>
+  </data>
+  <data name="MoreButton-OutputDevice" xml:space="preserve">
+    <value>Peranti output</value>
+  </data>
+  <data name="StandardOutputDevice" xml:space="preserve">
+    <value>Peranti output lalai</value>
+  </data>
+  <data name="ResetButton.Content" xml:space="preserve">
+    <value>Tetapkan semula</value>
+  </data>
+  <data name="OutputDeviceButtonToolTip.Text" xml:space="preserve">
+    <value>Bunyi ini dimainkan pada peranti lain.</value>
+  </data>
+  <data name="OutputDeviceFlyoutText.Text" xml:space="preserve">
+    <value>Bunyi ini dimainkan pada peranti berikut:</value>
+  </data>
+  <data name="MoreButton-RepeatWithNumber" xml:space="preserve">
+    <value>Ulang ({0})</value>
+  </data>
+  <data name="MoreButton-OpenSoundSeparately.Text" xml:space="preserve">
+    <value>Buka bunyi ini secara berasingan</value>
+  </data>
+  <data name="Actions-Add" xml:space="preserve">
+    <value>Tambah</value>
+  </data>
+  <data name="Keys-Control" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Keys-Add" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="Keys-Delete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Keys-Divide" xml:space="preserve">
+    <value>Bahagi</value>
+  </data>
+  <data name="Keys-Down" xml:space="preserve">
+    <value>Bawah</value>
+  </data>
+  <data name="Keys-End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Keys-Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Keys-Insert" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Keys-Left" xml:space="preserve">
+    <value>Kiri</value>
+  </data>
+  <data name="Keys-Multiply" xml:space="preserve">
+    <value>Darab</value>
+  </data>
+  <data name="Keys-PageDown" xml:space="preserve">
+    <value>PgDn</value>
+  </data>
+  <data name="Keys-PageUp" xml:space="preserve">
+    <value>PgUp</value>
+  </data>
+  <data name="Keys-Right" xml:space="preserve">
+    <value>Kanan</value>
+  </data>
+  <data name="Keys-Subtract" xml:space="preserve">
+    <value>Tolak</value>
+  </data>
+  <data name="Keys-Up" xml:space="preserve">
+    <value>Atas</value>
+  </data>
+  <data name="PlaybackSpeed" xml:space="preserve">
+    <value>Kelajuan main balik</value>
+  </data>
+  <data name="PlaybackSpeedButtonToolTip" xml:space="preserve">
+    <value>Bunyi ini dimainkan pada {0} kali kelajuan biasa.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
+    <value>Kelajuan main balik:</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+    <value>Tetapkan pintasan papan kekunci untuk memainkan bunyi pada bila-bila masa tanpa mencarinya dalam aplikasi.</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
+    <value>Tetapkan kekunci pintas untuk bunyi</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
+    <value>Pilih peranti output untuk seluruh aplikasi dan secara berasingan bagi setiap bunyi yang dibuka.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
+    <value>Anda juga boleh memainkan bunyi pada beberapa peranti output serentak.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
+    <value>Tukar peranti output</value>
+  </data>
+  <data name="Actions-LearnMore" xml:space="preserve">
+    <value>Ketahui lebih lanjut</value>
+  </data>
+  <data name="Export-Image" xml:space="preserve">
+    <value>Eksport imej</value>
+  </data>
+  <data name="Export-Sound" xml:space="preserve">
+    <value>Eksport bunyi</value>
+  </data>
+  <data name="Actions-OpenFolder" xml:space="preserve">
+    <value>Buka folder</value>
+  </data>
+  <data name="InAppNotification-ImageExportSuccessful" xml:space="preserve">
+    <value>Imej berjaya dieksport</value>
+  </data>
+  <data name="InAppNotification-SoundExportSuccessful" xml:space="preserve">
+    <value>Bunyi berjaya dieksport</value>
+  </data>
+  <data name="InAppNotification-SoundsExportSuccessful" xml:space="preserve">
+    <value>Bunyi berjaya dieksport</value>
+  </data>
+  <data name="InAppNotification-SoundboardExport" xml:space="preserve">
+    <value>Mengeksport papan bunyi…</value>
+  </data>
+  <data name="InAppNotification-SoundboardExportSuccessful" xml:space="preserve">
+    <value>Papan bunyi berjaya dieksport</value>
+  </data>
+  <data name="InAppNotification-SoundboardImport" xml:space="preserve">
+    <value>Mengimport papan bunyi…</value>
+  </data>
+  <data name="InAppNotification-SoundboardImportSuccessful" xml:space="preserve">
+    <value>Papan bunyi berjaya diimport</value>
+  </data>
+  <data name="AddSoundsDialog-PrimaryButton" xml:space="preserve">
+    <value>Tambah</value>
+  </data>
+  <data name="AddSoundsDialog-SelectFiles" xml:space="preserve">
+    <value>Pilih fail</value>
+  </data>
+  <data name="AddSoundsDialog-Title" xml:space="preserve">
+    <value>Tambah bunyi</value>
+  </data>
+  <data name="AddSoundsDialog-NoFilesSelected" xml:space="preserve">
+    <value>Tiada fail dipilih</value>
+  </data>
+  <data name="InAppNotification-AddSounds" xml:space="preserve">
+    <value>{0} daripada {1} bunyi ditambahkan</value>
+  </data>
+  <data name="InAppNotification-AddSoundsSuccessful" xml:space="preserve">
+    <value>{0} bunyi berjaya ditambahkan</value>
+  </data>
+  <data name="Actions-ShowDetails" xml:space="preserve">
+    <value>Paparkan butiran</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} bunyi gagal ditambahkan</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorOneSound" xml:space="preserve">
+    <value>Satu bunyi gagal ditambahkan</value>
+  </data>
+  <data name="AddButton-Download.Text" xml:space="preserve">
+    <value>Muat turun bunyi</value>
+  </data>
+  <data name="SoundDownloadDialog-Title" xml:space="preserve">
+    <value>Muat turun bunyi</value>
+  </data>
+  <data name="SoundDownloadDialog-Description" xml:space="preserve">
+    <value>Muat turun bunyi terus daripada web. Masukkan pautan di bawah.</value>
+  </data>
+  <data name="SoundDownloadDialog-RetrievingInfo" xml:space="preserve">
+    <value>Mendapatkan maklumat…</value>
+  </data>
+  <data name="SoundDownloadDialog-UrlTextBoxPlaceholder" xml:space="preserve">
+    <value>Pautan audio atau video</value>
+  </data>
+  <data name="InAppNotification-DownloadSound" xml:space="preserve">
+    <value>Memuat turun bunyi…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundSuccessful" xml:space="preserve">
+    <value>Bunyi berjaya dimuat turun</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundError" xml:space="preserve">
+    <value>Bunyi gagal dimuat turun</value>
+  </data>
+  <data name="SoundDownloadDialog-DefaultSoundName" xml:space="preserve">
+    <value>Bunyi yang dimuat turun</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Nama fail</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>Saiz fail</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>Jenis fail</value>
+  </data>
+  <data name="InAppNotification-DownloadSounds" xml:space="preserve">
+    <value>Memuat turun bunyi {0} daripada {1}…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsSuccessful" xml:space="preserve">
+    <value>{0} bunyi berjaya dimuat turun</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Description" xml:space="preserve">
+    <value>Bunyi berikut gagal dimuat turun:</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Ralat memuat turun bunyi</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} bunyi gagal dimuat turun</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorOneSound" xml:space="preserve">
+    <value>Satu bunyi gagal dimuat turun</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsPlaylistError" xml:space="preserve">
+    <value>Ralat memuatkan senarai main. Semak sambungan internet anda.</value>
+  </data>
+  <data name="SoundDownloadDialog-CreateCategoryForPlaylist" xml:space="preserve">
+    <value>Cipta kategori untuk senarai main</value>
+  </data>
+  <data name="LocalFileButtonToolTip.Text" xml:space="preserve">
+    <value>Bunyi ini ialah fail setempat</value>
+  </data>
+  <data name="LocalFileFlyoutAddButton.Content" xml:space="preserve">
+    <value>Tambah ke papan bunyi</value>
+  </data>
+  <data name="LocalFileFlyoutText.Text" xml:space="preserve">
+    <value>Bunyi ini ialah fail setempat yang tiada pada papan bunyi anda.</value>
+  </data>
+  <data name="SettingsEntry-CreateIssueButton.Content" xml:space="preserve">
+    <value>Laporkan isu di GitHub</value>
+  </data>
+  <data name="SettingsEntry-FeedbackHeader.Text" xml:space="preserve">
+    <value>Menemui pepijat atau ingin mencadangkan ciri?</value>
+  </data>
+  <data name="SettingsEntry-ReviewButton.Content" xml:space="preserve">
+    <value>Tulis ulasan</value>
+  </data>
+  <data name="SettingsEntry-ReviewHeader.Text" xml:space="preserve">
+    <value>Anda suka UniversalSoundboard?</value>
+  </data>
+  <data name="SettingsEntry-SendFeedbackButton.Content" xml:space="preserve">
+    <value>Hantar maklum balas</value>
+  </data>
+  <data name="SettingsHeader-About.Text" xml:space="preserve">
+    <value>Perihal</value>
+  </data>
+  <data name="SettingsEntry-ImportExportDescription.Text" xml:space="preserve">
+    <value>Simpan papan bunyi di luar aplikasi untuk digunakan pada peranti lain.</value>
+  </data>
+  <data name="NewCategoryDialog-NewCategoryTextBoxPlaceholder" xml:space="preserve">
+    <value>Nama kategori</value>
+  </data>
+  <data name="RenameSoundDialog-RenameSoundTextBoxPlaceholder" xml:space="preserve">
+    <value>Nama bunyi</value>
+  </data>
+  <data name="InAppNotification-Sync" xml:space="preserve">
+    <value>Memuat turun data anda. Proses ini mungkin mengambil sedikit masa…</value>
+  </data>
+  <data name="Actions-WriteReview" xml:space="preserve">
+    <value>Tulis ulasan</value>
+  </data>
+  <data name="InAppNotification-WriteReview" xml:space="preserve">
+    <value>Anda suka UniversalSoundboard?</value>
+  </data>
+  <data name="InAppNotification-AddSoundSuccessful" xml:space="preserve">
+    <value>Bunyi berjaya ditambahkan</value>
+  </data>
+  <data name="Drop-AlreadyAddingSounds" xml:space="preserve">
+    <value>Penambahan bunyi sedang dijalankan</value>
+  </data>
+  <data name="UpgradeErrorDialog-Message" xml:space="preserve">
+    <value>Semak sambungan internet anda dan cuba lagi.</value>
+  </data>
+  <data name="UpgradeErrorDialog-Title" xml:space="preserve">
+    <value>Ralat berlaku</value>
+  </data>
+  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
+    <value>Urus langganan</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
+    <value>Sambungkan peranti audio untuk memainkan bunyi.</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Title" xml:space="preserve">
+    <value>Tiada peranti audio ditemui</value>
+  </data>
+  <data name="OutputDeviceButton.Text" xml:space="preserve">
+    <value>Peranti output</value>
+  </data>
+  <data name="AddButton-SoundFiles.Text" xml:space="preserve">
+    <value>Pilih fail</value>
+  </data>
+  <data name="SoundRecorderPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Perakam Bunyi - UniversalSoundboard</value>
+  </data>
+  <data name="SoundRecorder-Title" xml:space="preserve">
+    <value>Perakam Bunyi</value>
+  </data>
+  <data name="StartRecording" xml:space="preserve">
+    <value>Mula merakam</value>
+  </data>
+  <data name="StopRecording" xml:space="preserve">
+    <value>Hentikan rakaman</value>
+  </data>
+  <data name="InputDeviceComboBox.PlaceholderText" xml:space="preserve">
+    <value>Pilih peranti input</value>
+  </data>
+  <data name="Recording" xml:space="preserve">
+    <value>Rakaman {0}</value>
+  </data>
+  <data name="AddToSoundboardButton.Text" xml:space="preserve">
+    <value>Tambah ke papan bunyi</value>
+  </data>
+  <data name="Actions-Delete" xml:space="preserve">
+    <value>Padam</value>
+  </data>
+  <data name="Actions-Remove" xml:space="preserve">
+    <value>Alih keluar</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Message" xml:space="preserve">
+    <value>Alih keluar rakaman ini?</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Title" xml:space="preserve">
+    <value>Alih keluar “{0}”?</value>
+  </data>
+  <data name="AddRecordedSoundToSoundboardDialog-Title" xml:space="preserve">
+    <value>Tambah ke papan bunyi</value>
+  </data>
+  <data name="Actions-CloseWindow" xml:space="preserve">
+    <value>Tutup tetingkap</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Message" xml:space="preserve">
+    <value>Anda pasti? Semua rakaman yang belum disimpan akan hilang.</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Title" xml:space="preserve">
+    <value>Tutup Perakam Bunyi</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Description" xml:space="preserve">
+    <value>Tetapan ini digunakan apabila bunyi ini dimainkan secara berasingan.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Title" xml:space="preserve">
+    <value>Tetapan lalai untuk “{0}”</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-DefaultSettings" xml:space="preserve">
+    <value>Tetapan lalai</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Repetitions" xml:space="preserve">
+    <value>Ulangan:</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Hotkeys" xml:space="preserve">
+    <value>Kekunci pintas</value>
+  </data>
+  <data name="HotkeysDialog-Title" xml:space="preserve">
+    <value>Kekunci pintas untuk “{0}”</value>
+  </data>
+  <data name="HotkeysDialog-Description" xml:space="preserve">
+    <value>Bunyi ini dimainkan apabila anda menekan salah satu gabungan kekunci berikut.</value>
+  </data>
+  <data name="HotkeysDialog-FlyoutText" xml:space="preserve">
+    <value>Tekan gabungan kekunci</value>
+  </data>
+  <data name="HotkeyItem-RemoveButtonTooltip.Text" xml:space="preserve">
+    <value>Alih keluar kekunci pintas</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-OutputDevice" xml:space="preserve">
+    <value>Peranti output:</value>
+  </data>
+  <data name="Actions-ContinueDownload" xml:space="preserve">
+    <value>Sambung muat turun</value>
+  </data>
+  <data name="Actions-StopDownload" xml:space="preserve">
+    <value>Hentikan muat turun</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Message" xml:space="preserve">
+    <value>Batalkan muat turun senarai main?</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Title" xml:space="preserve">
+    <value>Batalkan muat turun senarai main</value>
+  </data>
+  <data name="Actions-DeselectAll" xml:space="preserve">
+    <value>Nyahpilih semua</value>
+  </data>
+  <data name="Actions-SelectAll" xml:space="preserve">
+    <value>Pilih semua</value>
+  </data>
+  <data name="SoundDownloadDialog-SelectedSounds" xml:space="preserve">
+    <value>{0} daripada {1} bunyi dipilih</value>
+  </data>
+  <data name="SoundDownloadDialog-DescriptionLink" xml:space="preserve">
+    <value>Maklumat lanjut tentang muat turun bunyi</value>
+  </data>
+  <data name="InAppNotification-ContinuePlaylistDownload" xml:space="preserve">
+    <value>Muat turun senarai main sebelum ini terganggu. Sambung semula?</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Message" xml:space="preserve">
+    <value>Aplikasi tidak boleh merakam audio apabila diminimumkan.</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Title" xml:space="preserve">
+    <value>Biarkan tetingkap ini terbuka semasa merakam.</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Repetitions" xml:space="preserve">
+    <value>Ulangan:</value>
+  </data>
+  <data name="UntitledSound" xml:space="preserve">
+    <value>Bunyi tanpa tajuk</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys.Header" xml:space="preserve">
+    <value>Kekunci pintas</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys-NoHotkeysTextBlock.Text" xml:space="preserve">
+    <value>Tiada kekunci pintas ditetapkan.</value>
+  </data>
+  <data name="RetryDownloadButton.Text" xml:space="preserve">
+    <value>Cuba muat turun semula</value>
+  </data>
+  <data name="ToolsButton.Text" xml:space="preserve">
+    <value>Alat</value>
+  </data>
+  <data name="ToolsButton-SoundRecorder.Text" xml:space="preserve">
+    <value>Perakam Bunyi</value>
+  </data>
+  <data name="ToolsButton-EffectManager.Text" xml:space="preserve">
+    <value>Pengurus Kesan</value>
+  </data>
+  <data name="EffectManager-Title" xml:space="preserve">
+    <value>Pengurus Kesan</value>
+  </data>
+  <data name="EffectManagerPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Pengurus Kesan - UniversalSoundboard</value>
+  </data>
+  <data name="EffectManagerPage-DecayTextBlock.Text" xml:space="preserve">
+    <value>Susutan (s)</value>
+  </data>
+  <data name="EffectManagerPage-DelayTextBlock.Text" xml:space="preserve">
+    <value>Lengahan (ms)</value>
+  </data>
+  <data name="EffectManagerPage-DurationTextBlock.Text" xml:space="preserve">
+    <value>Tempoh (ms)</value>
+  </data>
+  <data name="EffectManagerPage-LoudnessTextBlock.Text" xml:space="preserve">
+    <value>Kelantangan</value>
+  </data>
+  <data name="PropertiesDialog-Source" xml:space="preserve">
+    <value>Sumber</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Description" xml:space="preserve">
+    <value>Pilih kategori untuk bunyi ini.</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Title" xml:space="preserve">
+    <value>Tambah ke papan bunyi</value>
+  </data>
+  <data name="PublishSoundsButton.Text" xml:space="preserve">
+    <value>Terbitkan bunyi</value>
+  </data>
+  <data name="Actions-Login" xml:space="preserve">
+    <value>Log masuk</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Intro" xml:space="preserve">
+    <value>Kongsi hasil ciptaan anda dengan komuniti. Biarkan orang lain mendengar muzik, rakaman lucu atau bunyi persekitaran yang anda cipta!</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Title" xml:space="preserve">
+    <value>✨ Serlahkan kreativiti anda dan terbitkan bunyi sendiri!</value>
+  </data>
+  <data name="SelectSoundButton.Text" xml:space="preserve">
+    <value>Pilih bunyi</value>
+  </data>
+  <data name="Actions-Select" xml:space="preserve">
+    <value>Pilih</value>
+  </data>
+  <data name="SoundSelectionDialog-Title" xml:space="preserve">
+    <value>Pilih satu bunyi</value>
+  </data>
+  <data name="SoundSelectionDialog-FilterAutoSuggestBox-Placeholder" xml:space="preserve">
+    <value>Tapis bunyi</value>
+  </data>
+  <data name="MyProfileButton.Text" xml:space="preserve">
+    <value>Profil saya</value>
+  </data>
+  <data name="PublishSoundPage-FilterAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Tapis bunyi</value>
+  </data>
+  <data name="PublishSoundPage-PublishButton.Content" xml:space="preserve">
+    <value>Terbitkan</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionRichEditBox.PlaceholderText" xml:space="preserve">
+    <value>Masukkan perihalan bunyi.</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Tambahkan perihalan ringkas bunyi.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBlock.Text" xml:space="preserve">
+    <value>Pilih nama untuk bunyi.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBox.PlaceholderText" xml:space="preserve">
+    <value>Nama bunyi</value>
+  </data>
+  <data name="PublishSoundPage-SoundSelectionDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Pilih bunyi yang ingin diterbitkan daripada papan bunyi.</value>
+  </data>
+  <data name="PublishSoundPage-TitleTextBlock.Text" xml:space="preserve">
+    <value>Terbitkan bunyi</value>
+  </data>
+  <data name="Store-Title" xml:space="preserve">
+    <value>Katalog bunyi</value>
+  </data>
+  <data name="StoreMenuItem.Content" xml:space="preserve">
+    <value>Katalog bunyi</value>
+  </data>
+  <data name="StorePage-RecentlyAddedSoundsTextBlock.Text" xml:space="preserve">
+    <value>Bunyi yang baru ditambahkan</value>
+  </data>
+  <data name="StorePage-SoundsOfTheDayTextBlock.Text" xml:space="preserve">
+    <value>Bunyi hari ini</value>
+  </data>
+  <data name="StoreProfilePage-PublishButton.Content" xml:space="preserve">
+    <value>Terbitkan</value>
+  </data>
+  <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Cari bunyi</value>
+  </data>
+  <data name="LoadMoreButton.Content" xml:space="preserve">
+    <value>Muatkan lagi</value>
+  </data>
+  <data name="StoreProfilePage-NumberOfSounds" xml:space="preserve">
+    <value>{0} bunyi</value>
+  </data>
+  <data name="StoreSoundPage-AddToSoundboardTextBlock.Text" xml:space="preserve">
+    <value>Tambah ke papan bunyi</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.Header" xml:space="preserve">
+    <value>Pilih sehingga 10 tag untuk bunyi ini.</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.PlaceholderText" xml:space="preserve">
+    <value>Masukkan tag</value>
+  </data>
+  <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
+    <value>Menerbitkan bunyi…</value>
+  </data>
+  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+    <value>Tiada bunyi ditemui</value>
+  </data>
+  <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">
+    <value>Edit profil</value>
+  </data>
+  <data name="StoreSoundPage-DeleteSound" xml:space="preserve">
+    <value>Memadam bunyi…</value>
+  </data>
+  <data name="EditSoundDialog-Title" xml:space="preserve">
+    <value>Edit bunyi</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionHeader" xml:space="preserve">
+    <value>Perihalan</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionPlaceholder" xml:space="preserve">
+    <value>Masukkan perihalan bunyi.</value>
+  </data>
+  <data name="EditSoundDialog-NameHeader" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="EditSoundDialog-NamePlaceholder" xml:space="preserve">
+    <value>Nama bunyi</value>
+  </data>
+  <data name="EditSoundDialog-TagsHeader" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="EditSoundDialog-TagsPlaceholder" xml:space="preserve">
+    <value>Masukkan tag</value>
+  </data>
+  <data name="StoreSoundPage-UpdateSound" xml:space="preserve">
+    <value>Mengemas kini bunyi…</value>
+  </data>
+  <data name="PromoteButton.Text" xml:space="preserve">
+    <value>Promosikan</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Tarik perhatian</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Dengan satu ketikan, tonjolkan bunyi anda di halaman utama selama tiga hari supaya lebih ramai orang menemuinya.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-HowItWorks" xml:space="preserve">
+    <value>Cara ciri ini berfungsi:</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Intro" xml:space="preserve">
+    <value>Hasil karya anda patut didengar seluruh dunia? Perkenalkannya melalui ciri promosi baharu! 🚀</value>
+  </data>
+  <data name="StartSoundPromotionDialog-PrimaryButton" xml:space="preserve">
+    <value>Mulakan promosi</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Luaskan jangkauan</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Sama ada anda baru bermula atau sudah berpengalaman, raih lebih ramai pendengar dalam katalog UniversalSoundboard.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Title" xml:space="preserve">
+    <value>🎉 Promosikan bunyi anda dan jadi tumpuan!</value>
+  </data>
+  <data name="StoreSoundPage-CreateSoundPromotionTitle" xml:space="preserve">
+    <value>Promosi bunyi selama tiga hari</value>
+  </data>
+  <data name="StoreProfilePage-NoSoundsTextBlock.Text" xml:space="preserve">
+    <value>Anda belum menerbitkan sebarang bunyi</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Perkongsian bunyi yang mudah</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Kongsi bunyi dengan peminat lain.</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-HowItWorks" xml:space="preserve">
+    <value>Terokai pelbagai kemungkinan:</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Cipta profil bunyi anda</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Tunjukkan perkembangan karya anda dalam profil.</value>
+  </data>
+  <data name="Actions-Send" xml:space="preserve">
+    <value>Hantar</value>
+  </data>
+  <data name="ReportSoundDialog-Description" xml:space="preserve">
+    <value>Maklumkan jika bunyi ini tidak sesuai dan perlu dialih keluar.</value>
+  </data>
+  <data name="ReportSoundDialog-DescriptionBox-Placeholder" xml:space="preserve">
+    <value>Apakah masalah dengan bunyi ini?</value>
+  </data>
+  <data name="ReportSoundDialog-Title" xml:space="preserve">
+    <value>Laporkan bunyi</value>
+  </data>
+  <data name="StoreSoundPage-MoreButton-ReportMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Laporkan</value>
+  </data>
+  <data name="ShareButton.Text" xml:space="preserve">
+    <value>Kongsi</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>usd</value>
+  </data>
+  <data name="EffectManagerPage-FactorTextBlock.Text" xml:space="preserve">
+    <value>Faktor</value>
+  </data>
+  <data name="EffectManagerPage-EchoTextBlock.Text" xml:space="preserve">
+    <value>Gema</value>
+  </data>
+  <data name="EffectManagerPage-FadeInTextBlock.Text" xml:space="preserve">
+    <value>Pudar masuk</value>
+  </data>
+  <data name="EffectManagerPage-FadeOutTextBlock.Text" xml:space="preserve">
+    <value>Pudar keluar</value>
+  </data>
+  <data name="EffectManagerPage-LimiterTextBlock.Text" xml:space="preserve">
+    <value>Pengehad</value>
+  </data>
+  <data name="EffectManagerPage-PitchShiftTextBlock.Text" xml:space="preserve">
+    <value>Pic</value>
+  </data>
+  <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
+    <value>Gema ruang</value>
+  </data>
+  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
+    <value>Sumber</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
+    <value>Tukar peranti output untuk seluruh papan atau setiap bunyi.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
+    <value>Tetapkan kekunci pintas untuk memainkan bunyi kegemaran dengan sekali tekan.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
+    <value>Akses semua ciri Plus baharu sebaik sahaja dilancarkan.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-DavPlusButton.Content" xml:space="preserve">
+    <value>€3 sebulan dengan dav Plus</value>
+  </data>
+  <data name="UpgradePlusContentDialog-IntroTextBlock.Text" xml:space="preserve">
+    <value>Lengkapkan papan bunyi anda dengan ciri eksklusif!</value>
+  </data>
+  <data name="UpgradePlusContentDialog-OrTextBlock.Text" xml:space="preserve">
+    <value>atau</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PriceButtonText" xml:space="preserve">
+    <value>{0} untuk akses kekal</value>
+  </data>
+  <data name="ManageOutputDevices" xml:space="preserve">
+    <value>Urus peranti output</value>
+  </data>
+  <data name="OutputDevicesDialog-Title" xml:space="preserve">
+    <value>Peranti output</value>
+  </data>
+  <data name="OutputDevicesDialog-AllowMultipleOutputDevices" xml:space="preserve">
+    <value>Benarkan berbilang peranti output</value>
+  </data>
+  <data name="StoreLoadError.Text" xml:space="preserve">
+    <value>Sesetengah kandungan gagal dimuatkan. Cuba lagi.</value>
+  </data>
+  <data name="StoreRetryButton.Content" xml:space="preserve">
+    <value>Cuba lagi</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>ms-MY</value>
+  </data>
+</root>
