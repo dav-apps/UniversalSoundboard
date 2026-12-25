@@ -64,7 +64,7 @@ namespace UniversalSoundboard.Models
             get
             {
                 var audioGraphContainer = AudioGraphContainers.FirstOrDefault();
-                return audioGraphContainer?.FileInputNode?.Duration ?? TimeSpan.Zero;
+                return audioGraphContainer?.Duration ?? TimeSpan.Zero;
             }
         }
         public TimeSpan Position
@@ -72,7 +72,7 @@ namespace UniversalSoundboard.Models
             get
             {
                 var audioGraphContainer = AudioGraphContainers.FirstOrDefault();
-                return audioGraphContainer?.FileInputNode?.Position ?? position;
+                return audioGraphContainer?.Position ?? position;
             }
             set => setPosition(value);
         }
@@ -171,6 +171,30 @@ namespace UniversalSoundboard.Models
             this.audioFile = audioFile;
         }
 
+        private int repetitions;
+        private bool analyzed;
+        private AudioLoop loop;
+        internal event Action<int> LoopRepeated;
+
+        internal void SetRepetitions(int count)
+        {
+            repetitions = count;
+            foreach (var container in AudioGraphContainers)
+                container.LoopInput?.SetRemaining(count);
+        }
+
+        internal void ReleaseLoop()
+        {
+            loop = null;
+            analyzed = false;
+            repetitions = 0;
+            foreach (var container in AudioGraphContainers)
+            {
+                container.LoopInput?.Dispose();
+                container.LoopInput = null;
+            }
+        }
+
         public Task Init() => initialization.RunAsync(InitializeCoreAsync);
 
         private async Task InitializeCoreAsync()
@@ -180,6 +204,25 @@ namespace UniversalSoundboard.Models
             {
                 if (audioFile == null)
                     throw new AudioPlayerInitException(AudioPlayerInitError.AudioFileNotSpecified);
+
+                if (repetitions > 0 && !analyzed)
+                {
+                    var source = audioFile;
+                    var detected = await LoopInput.AnalyzeAsync(source);
+                    if (source != audioFile) return;
+                    analyzed = detected == null || repetitions > 0;
+                    if (detected != null && repetitions > 0)
+                    {
+                        // Repeat can be enabled during playback. Freeze the old
+                        // clock before replacing the source and wiring its effects.
+                        if (isPlaying)
+                            foreach (var container in AudioGraphContainers)
+                                container.AudioGraph.Stop();
+                        if (!audioFileChanged) position = Position;
+                        loop = detected;
+                        audioFileChanged = true;
+                    }
+                }
 
                 if (!isInitialized || outputDevicesChanged)
                 {
@@ -213,7 +256,7 @@ namespace UniversalSoundboard.Models
                         // Keep failed format negotiation diagnosable without logging file paths.
                         try
                         {
-                            audioGraphContainer.FileInputNode.AddOutgoingConnection(audioGraphContainer.DeviceOutputNode);
+                            audioGraphContainer.Input.AddOutgoingConnection(audioGraphContainer.DeviceOutputNode);
                         }
                         catch (Exception exception)
                         {
@@ -251,7 +294,7 @@ namespace UniversalSoundboard.Models
         private async Task InitAudioGraph()
         {
             // Save the current position
-            var currentPosition = AudioGraphContainers.FirstOrDefault()?.FileInputNode?.Position;
+            var currentPosition = AudioGraphContainers.FirstOrDefault()?.Position;
 
             if (currentPosition.HasValue)
                 position = currentPosition.Value;
@@ -262,6 +305,7 @@ namespace UniversalSoundboard.Models
                 foreach (var audioGraphContainer in AudioGraphContainers)
                 {
                     audioGraphContainer.AudioGraph.Stop();
+                    audioGraphContainer.LoopInput?.Dispose();
                     audioGraphContainer.AudioGraph.Dispose();
                 }
             }
@@ -282,41 +326,60 @@ namespace UniversalSoundboard.Models
         private async Task InitFileInputNodes()
         {
             foreach (var audioGraphContainer in AudioGraphContainers)
-                audioGraphContainer.FileInputNode?.Stop();
+                audioGraphContainer.Input?.Stop();
 
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
-                var inputNodeResult = await audioGraphContainer.AudioGraph.CreateFileInputNodeAsync(audioFile);
-
-                if (inputNodeResult.Status != AudioFileNodeCreationStatus.Success)
+                audioGraphContainer.LoopInput?.Dispose();
+                audioGraphContainer.LoopInput = null;
+                if (audioGraphContainer.FileInputNode != null)
                 {
-                    throw new FileInputNodeInitException(inputNodeResult.Status);
+                    audioGraphContainer.FileInputNode.FileCompleted -= FileInputNode_FileCompleted;
+                    audioGraphContainer.FileInputNode.Dispose();
+                }
+                audioGraphContainer.FileInputNode = null;
+
+                if (loop != null)
+                {
+                    var input = new LoopInput(audioGraphContainer.AudioGraph, loop, repetitions);
+                    audioGraphContainer.LoopInput = input;
+                    if (audioGraphContainer == AudioGraphContainers[0])
+                    {
+                        input.Repeated += remaining =>
+                        {
+                            repetitions = remaining;
+                            LoopRepeated?.Invoke(remaining);
+                        };
+                        input.Completed += () => MediaEnded?.Invoke(this, EventArgs.Empty);
+                    }
+                }
+                else
+                {
+                    var result = await audioGraphContainer.AudioGraph.CreateFileInputNodeAsync(audioFile);
+                    if (result.Status != AudioFileNodeCreationStatus.Success)
+                        throw new FileInputNodeInitException(result.Status);
+                    audioGraphContainer.FileInputNode = result.FileInputNode;
+                    audioGraphContainer.FileInputNode.FileCompleted += FileInputNode_FileCompleted;
                 }
 
-                audioGraphContainer.FileInputNode?.Dispose();
-                audioGraphContainer.FileInputNode = inputNodeResult.FileInputNode;
-
-                audioGraphContainer.FileInputNode.Seek(position);
-
-                audioGraphContainer.FileInputNode.PlaybackSpeedFactor = playbackRate;
+                audioGraphContainer.Seek(position);
+                audioGraphContainer.SetRate(playbackRate);
 
                 // Echo effect
-                audioGraphContainer.FileInputNode.EffectDefinitions.Add(audioGraphContainer.EchoEffectDefinition);
+                audioGraphContainer.Input.EffectDefinitions.Add(audioGraphContainer.EchoEffectDefinition);
                 if (!isEchoEnabled) DisableEchoEffect();
 
                 // Limiter effect
-                audioGraphContainer.FileInputNode.EffectDefinitions.Add(audioGraphContainer.LimiterEffectDefinition);
+                audioGraphContainer.Input.EffectDefinitions.Add(audioGraphContainer.LimiterEffectDefinition);
                 if (!isLimiterEnabled) DisableLimiterEffect();
 
                 // Reverb effect
-                audioGraphContainer.FileInputNode.EffectDefinitions.Add(audioGraphContainer.ReverbEffectDefinition);
+                audioGraphContainer.Input.EffectDefinitions.Add(audioGraphContainer.ReverbEffectDefinition);
                 if (!IsReverbEnabled) DisableReverbEffect();
 
                 // Pitch shift effect
-                audioGraphContainer.FileInputNode.EffectDefinitions.Add(audioGraphContainer.PitchShiftEffectDefinition);
+                audioGraphContainer.Input.EffectDefinitions.Add(audioGraphContainer.PitchShiftEffectDefinition);
                 UpdatePitchShiftEffect();
-
-                audioGraphContainer.FileInputNode.FileCompleted += FileInputNode_FileCompleted;
             }
 
             // The nodes are new, so volume, muted and a running fade have to be applied again
@@ -562,11 +625,11 @@ namespace UniversalSoundboard.Models
 
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
-                if (audioGraphContainer.FileInputNode == null) continue;
+                if (audioGraphContainer.Input == null) continue;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.OutgoingGain = gain;
+                    audioGraphContainer.Input.OutgoingGain = gain;
                 }
                 catch (Exception) { }
             }
@@ -579,13 +642,13 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
+                    audioGraphContainer.Input == null
                     || audioGraphContainer.EchoEffectDefinition == null
                 ) return;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.EnableEffectsByDefinition(audioGraphContainer.EchoEffectDefinition);
+                    audioGraphContainer.Input.EnableEffectsByDefinition(audioGraphContainer.EchoEffectDefinition);
                 }
                 catch (Exception) { }
             }
@@ -596,13 +659,13 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
+                    audioGraphContainer.Input == null
                     || audioGraphContainer.EchoEffectDefinition == null
                 ) return;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.DisableEffectsByDefinition(audioGraphContainer.EchoEffectDefinition);
+                    audioGraphContainer.Input.DisableEffectsByDefinition(audioGraphContainer.EchoEffectDefinition);
                 }
                 catch (Exception) { }
             }
@@ -615,13 +678,13 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
+                    audioGraphContainer.Input == null
                     || audioGraphContainer.LimiterEffectDefinition == null
                 ) return;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.EnableEffectsByDefinition(audioGraphContainer.LimiterEffectDefinition);
+                    audioGraphContainer.Input.EnableEffectsByDefinition(audioGraphContainer.LimiterEffectDefinition);
                 }
                 catch (Exception) { }
             }
@@ -632,13 +695,13 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
+                    audioGraphContainer.Input == null
                     || audioGraphContainer.LimiterEffectDefinition == null
                 ) return;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.DisableEffectsByDefinition(audioGraphContainer.LimiterEffectDefinition);
+                    audioGraphContainer.Input.DisableEffectsByDefinition(audioGraphContainer.LimiterEffectDefinition);
                 }
                 catch (Exception) { }
             }
@@ -651,13 +714,13 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
+                    audioGraphContainer.Input == null
                     || audioGraphContainer.ReverbEffectDefinition == null
                 ) return;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.EnableEffectsByDefinition(audioGraphContainer.ReverbEffectDefinition);
+                    audioGraphContainer.Input.EnableEffectsByDefinition(audioGraphContainer.ReverbEffectDefinition);
                 }
                 catch (Exception) { }
             }
@@ -668,13 +731,13 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
+                    audioGraphContainer.Input == null
                     || audioGraphContainer.ReverbEffectDefinition == null
                 ) return;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.DisableEffectsByDefinition(audioGraphContainer.ReverbEffectDefinition);
+                    audioGraphContainer.Input.DisableEffectsByDefinition(audioGraphContainer.ReverbEffectDefinition);
                 }
                 catch (Exception) { }
             }
@@ -687,13 +750,13 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
+                    audioGraphContainer.Input == null
                     || audioGraphContainer.PitchShiftEffectDefinition == null
                 ) return;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.EnableEffectsByDefinition(audioGraphContainer.PitchShiftEffectDefinition);
+                    audioGraphContainer.Input.EnableEffectsByDefinition(audioGraphContainer.PitchShiftEffectDefinition);
                 }
                 catch (Exception) { }
             }
@@ -704,13 +767,13 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
+                    audioGraphContainer.Input == null
                     || audioGraphContainer.PitchShiftEffectDefinition == null
                 ) return;
 
                 try
                 {
-                    audioGraphContainer.FileInputNode.DisableEffectsByDefinition(audioGraphContainer.PitchShiftEffectDefinition);
+                    audioGraphContainer.Input.DisableEffectsByDefinition(audioGraphContainer.PitchShiftEffectDefinition);
                 }
                 catch (Exception) { }
             }
@@ -741,6 +804,8 @@ namespace UniversalSoundboard.Models
         {
             if (audioFile == value) return;
 
+            loop = null;
+            analyzed = false;
             audioFile = value;
             audioFileChanged = true;
         }
@@ -750,11 +815,11 @@ namespace UniversalSoundboard.Models
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 if (
-                    audioGraphContainer.FileInputNode == null
-                    || value > audioGraphContainer.FileInputNode.Duration
+                    audioGraphContainer.Input == null
+                    || value > audioGraphContainer.Duration
                 ) continue;
 
-                audioGraphContainer.FileInputNode.Seek(value);
+                audioGraphContainer.Seek(value);
             }
             
             position = value;
@@ -800,8 +865,8 @@ namespace UniversalSoundboard.Models
             playbackRate = value;
 
             foreach (var audioGraphContainer in AudioGraphContainers)
-                if (audioGraphContainer.FileInputNode != null)
-                    audioGraphContainer.FileInputNode.PlaybackSpeedFactor = value;
+                if (audioGraphContainer.Input != null)
+                    audioGraphContainer.SetRate(value);
 
             UpdatePitchShiftEffect();
         }

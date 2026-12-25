@@ -49,17 +49,21 @@ namespace UniversalSoundboard.Common
         }
 
         internal static async Task<byte[]> DecodeAsync(StorageFile source, StorageFolder temporaryFolder)
+            => await DecodePcmAsync(source, temporaryFolder, 22050, Waveform.ReadPeaks);
+
+        internal static async Task<T> DecodePcmAsync<T>(StorageFile source, StorageFolder temporaryFolder,
+            uint rate, Func<Stream, T> read)
         {
             var output = await temporaryFolder.CreateFileAsync($"{Guid.NewGuid():N}.wav");
             try
             {
                 var profile = MediaEncodingProfile.CreateWav(AudioEncodingQuality.Low);
-                profile.Audio = AudioEncodingProperties.CreatePcm(22050, 2, 16);
+                profile.Audio = AudioEncodingProperties.CreatePcm(rate, 2, 16);
                 var operation = await new MediaTranscoder().PrepareFileTranscodeAsync(source, output, profile);
                 if (!operation.CanTranscode) throw new InvalidDataException(operation.FailureReason.ToString());
                 await operation.TranscodeAsync();
                 using var stream = File.OpenRead(output.Path);
-                return Waveform.ReadPeaks(stream);
+                return read(stream);
             }
             finally
             {

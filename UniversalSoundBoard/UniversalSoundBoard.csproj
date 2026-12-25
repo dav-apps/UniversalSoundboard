@@ -35,6 +35,8 @@
     </Compile>
     <Compile Include="Common\Constants.cs" />
     <Compile Include="Common\Waveform.cs" />
+    <Compile Include="Common\AudioLoop.cs" />
+    <Compile Include="Models\LoopInput.cs" />
     <Compile Include="Common\WaveformCache.cs" />
     <Compile Include="Common\BrowserLogin.cs" />
     <Compile Include="Common\BrowserLoginProtocol.cs" />

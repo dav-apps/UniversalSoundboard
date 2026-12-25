@@ -130,6 +130,7 @@ namespace UniversalSoundboard.Models
 
             // Subscribe to MediaPlayer events
             PlayingSound.AudioPlayer.MediaEnded += AudioPlayer_MediaEnded;
+            PlayingSound.AudioPlayer.LoopRepeated += AudioPlayer_LoopRepeated;
             PlayingSound.AudioPlayer.UnrecoverableErrorOccurred += AudioPlayer_UnrecoverableErrorOccurred;
 
             // Subscribe to other events
@@ -248,6 +249,17 @@ namespace UniversalSoundboard.Models
         #endregion
         
         #region AudioPlayer event handlers
+        private async void AudioPlayer_LoopRepeated(int remaining)
+        {
+            await MainPage.dispatcher.RunAsync(CoreDispatcherPriority.Normal, async () =>
+            {
+                if (removed || PlayingSound.Sounds.Count != 1 || PlayingSound.Repetitions != remaining + 1) return;
+                PlayingSound.Repetitions = remaining;
+                RepetitionsChanged?.Invoke(this, new RepetitionsChangedEventArgs(remaining));
+                await FileManager.SetRepetitionsOfPlayingSoundAsync(PlayingSound.Uuid, remaining);
+            });
+        }
+
         private async void AudioPlayer_MediaEnded(object sender, EventArgs e)
         {
             await MainPage.dispatcher.RunAsync(CoreDispatcherPriority.Normal, async () =>
@@ -316,6 +328,7 @@ namespace UniversalSoundboard.Models
                     }
                     else
                     {
+                        UpdateLoopCount();
                         await SetAudioPlayerPosition(TimeSpan.Zero);
                         PlayingSound.AudioPlayer.PlaybackRate = (double)PlayingSound.PlaybackSpeed / 100;
 
@@ -364,6 +377,8 @@ namespace UniversalSoundboard.Models
         private async void Sounds_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             if (PlayingSound == null || PlayingSound.AudioPlayer == null || skipSoundsCollectionChanged) return;
+
+            UpdateLoopCount();
 
             if (e.Action == NotifyCollectionChangedAction.Remove)
             {
@@ -416,6 +431,11 @@ namespace UniversalSoundboard.Models
         #endregion
 
         #region Functionality
+        private void UpdateLoopCount()
+        {
+            PlayingSound.AudioPlayer.SetRepetitions(PlayingSound.Sounds.Count == 1 ? PlayingSound.Repetitions : 0);
+        }
+
         private async Task<bool> InitAudioPlayer()
         {
             if (PlayingSound.StartPosition.HasValue)
@@ -443,6 +463,7 @@ namespace UniversalSoundboard.Models
 
             try
             {
+                UpdateLoopCount();
                 await PlayingSound.AudioPlayer.Init();
             }
             catch (Exception e)
@@ -826,7 +847,8 @@ namespace UniversalSoundboard.Models
             }
 
             // Update Repetitions
-            if (PlayingSound.Repetitions != playingSound.Repetitions)
+            bool repetitionsChanged = PlayingSound.Repetitions != playingSound.Repetitions;
+            if (repetitionsChanged)
                 PlayingSound.Repetitions = playingSound.Repetitions;
 
             // Update Sounds
@@ -855,6 +877,7 @@ namespace UniversalSoundboard.Models
                 foreach (var sound in playingSound.Sounds)
                     PlayingSound.Sounds.Add(sound);
             }
+            if (repetitionsChanged || soundsChanged) await InitAudioPlayer();
         }
 
         /**
@@ -1021,12 +1044,15 @@ namespace UniversalSoundboard.Models
         public async Task SetRepetitions(int repetitions)
         {
             PlayingSound.Repetitions = repetitions;
+            UpdateLoopCount();
 
             // Update the UI
             RepetitionsChanged?.Invoke(this, new RepetitionsChangedEventArgs(repetitions));
 
             // Save the new repetitions
             await FileManager.SetRepetitionsOfPlayingSoundAsync(PlayingSound.Uuid, repetitions);
+            if (repetitions > 0 && PlayingSound.Sounds.Count == 1 && !removed)
+                await InitAudioPlayer();
         }
 
         public async void SetPlaybackSpeed(int playbackSpeed)
@@ -1174,7 +1200,11 @@ namespace UniversalSoundboard.Models
             FileManager.itemViewHolder.PlayingSoundItems.Remove(this);
 
             if (PlayingSound.AudioPlayer != null)
+            {
                 await PauseAudioPlayer(false);
+                PlayingSound.AudioPlayer.LoopRepeated -= AudioPlayer_LoopRepeated;
+                PlayingSound.AudioPlayer.ReleaseLoop();
+            }
 
             // Remove this PlayingSound from the SMTC, if it was active
             if (PlayingSound.Uuid.Equals(FileManager.itemViewHolder.ActivePlayingSound))

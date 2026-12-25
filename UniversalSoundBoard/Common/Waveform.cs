@@ -11,13 +11,19 @@ namespace UniversalSoundboard.Common
         public static byte[] ReadPeaks(Stream stream)
         {
             using var reader = new BinaryReader(stream, System.Text.Encoding.ASCII, leaveOpen: true);
+            return Measure(reader, FindData(reader) / 4);
+        }
+
+        internal static long FindData(BinaryReader reader)
+        {
+            var stream = reader.BaseStream;
             stream.Position = 12;
             while (stream.Position + 8 <= stream.Length)
             {
                 var chunk = new string(reader.ReadChars(4));
                 long size = reader.ReadUInt32();
                 if (size > stream.Length - stream.Position) break;
-                if (chunk == "data") return Measure(reader, size / 4);
+                if (chunk == "data") return size;
                 stream.Position += size + (size & 1);
             }
             throw new InvalidDataException("Missing PCM data.");

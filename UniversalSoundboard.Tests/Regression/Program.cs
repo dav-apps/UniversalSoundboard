@@ -166,6 +166,7 @@ Check(await BrowserLoginProtocol.WaitForResultAsync(Task.FromResult("Success"), 
     "browser success remains distinguishable from cancellation");
 Check(await BrowserLoginProtocol.WaitForResultAsync(browserCompletion.Task, CancellationToken.None, TimeSpan.Zero) == "Timeout",
     "missing callback reports a timeout");
+AudioLoopChecks.Run(Check);
 PitchQualityChecks.Run(Check);
 YoutubeAudioChecks.Run(Check);
 await SessionTrackingChecks.Run(Check);
