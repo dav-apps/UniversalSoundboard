@@ -1,0 +1,1335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddButton-Category.Text" xml:space="preserve">
+    <value>Adicionar categoria</value>
+  </data>
+  <data name="AddButton-Sound.Text" xml:space="preserve">
+    <value>Adicionar sons</value>
+  </data>
+  <data name="AllSounds" xml:space="preserve">
+    <value>Todos os sons</value>
+  </data>
+  <data name="Actions-Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="DeleteCategoryDialog-Content" xml:space="preserve">
+    <value>Quer excluir a categoria? Todos os sons serão mantidos.</value>
+  </data>
+  <data name="DeleteCategoryDialog-Title" xml:space="preserve">
+    <value>Excluir “{0}”</value>
+  </data>
+  <data name="DeleteSoundDialog-Content" xml:space="preserve">
+    <value>Quer excluir este som?</value>
+  </data>
+  <data name="DeleteSoundDialog-Title" xml:space="preserve">
+    <value>Excluir “{0}”</value>
+  </data>
+  <data name="DeleteSoundsDialog-Content" xml:space="preserve">
+    <value>Tem certeza?</value>
+  </data>
+  <data name="DeleteSoundsDialog-Title" xml:space="preserve">
+    <value>Excluir sons</value>
+  </data>
+  <data name="Drop" xml:space="preserve">
+    <value>Solte aqui para adicionar sons</value>
+  </data>
+  <data name="EditCategoryDialog-Title" xml:space="preserve">
+    <value>Editar categoria</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="MoreButton-SetCategories.Text" xml:space="preserve">
+    <value>Definir categorias</value>
+  </data>
+  <data name="NewCategoryDialog-PrimaryButton" xml:space="preserve">
+    <value>Criar</value>
+  </data>
+  <data name="NewCategoryDialog-Title" xml:space="preserve">
+    <value>Nova categoria</value>
+  </data>
+  <data name="PlaySoundsSimultaneously" xml:space="preserve">
+    <value>Reproduzir ao mesmo tempo</value>
+  </data>
+  <data name="PlaySoundsSuccessively" xml:space="preserve">
+    <value>Reproduzir em sequência</value>
+  </data>
+  <data name="RenameSoundDialog-PrimaryButton" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="RenameSoundDialog-Title" xml:space="preserve">
+    <value>Renomear</value>
+  </data>
+  <data name="Search.PlaceholderText" xml:space="preserve">
+    <value>Pesquisar sons</value>
+  </data>
+  <data name="Settings-Title" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Categories" xml:space="preserve">
+    <value>Categorias</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetImage" xml:space="preserve">
+    <value>Definir imagem</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Delete" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Rename" xml:space="preserve">
+    <value>Renomear</value>
+  </data>
+  <data name="MoreButton-Cast.Text" xml:space="preserve">
+    <value>Transmitir para dispositivo</value>
+  </data>
+  <data name="MoreButton-Repeat" xml:space="preserve">
+    <value>Repetir</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetFavourite" xml:space="preserve">
+    <value>Adicionar aos favoritos</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-UnsetFavourite" xml:space="preserve">
+    <value>Remover dos favoritos</value>
+  </data>
+  <data name="FavouritesPivotHeader.Header" xml:space="preserve">
+    <value>Favoritos</value>
+  </data>
+  <data name="SoundsPivotHeader.Header" xml:space="preserve">
+    <value>Sons</value>
+  </data>
+  <data name="SettingsEntry-ShowCategoriesIcons.Header" xml:space="preserve">
+    <value>Mostrar ícones das categorias em cada som</value>
+  </data>
+  <data name="SettingsHeader-Data.Text" xml:space="preserve">
+    <value>Dados</value>
+  </data>
+  <data name="SettingsHeader-Design.Text" xml:space="preserve">
+    <value>Aparência</value>
+  </data>
+  <data name="SettingsHeader-General.Text" xml:space="preserve">
+    <value>Geral</value>
+  </data>
+  <data name="SettingsSoundBoardSize" xml:space="preserve">
+    <value>Seu painel de sons ocupa {0}.</value>
+  </data>
+  <data name="SettingsEntry-ShowSoundsPivot.Header" xml:space="preserve">
+    <value>Mostrar a guia de favoritos</value>
+  </data>
+  <data name="SettingsEntry-ExportDataButton.Content" xml:space="preserve">
+    <value>Exportar painel de sons</value>
+  </data>
+  <data name="SettingsEntry-ImportDataButton.Content" xml:space="preserve">
+    <value>Importar painel de sons</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Exporte seu painel de sons para criar um backup ou importar seus sons em outro dispositivo.
+
+Escolha a pasta onde deseja salvar o arquivo.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Você pode continuar usando o aplicativo, mas não o feche até o fim do processo.
+Isso pode demorar um pouco, dependendo do tamanho do painel de sons.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Title" xml:space="preserve">
+    <value>Exportar painel de sons</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Para importar um painel de sons, escolha o arquivo criado na exportação.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Os novos sons serão adicionados a este painel.
+
+Você pode continuar usando o aplicativo, mas não o feche até o fim do processo.
+Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Title" xml:space="preserve">
+    <value>Importar painel de sons</value>
+  </data>
+  <data name="ExportImportMessage-TidyUp" xml:space="preserve">
+    <value>Limpando…</value>
+  </data>
+  <data name="ExportMessage-1" xml:space="preserve">
+    <value>Criando pastas…</value>
+  </data>
+  <data name="ExportMessage-2" xml:space="preserve">
+    <value>Reunindo arquivos…</value>
+  </data>
+  <data name="ExportMessage-3" xml:space="preserve">
+    <value>Criando arquivo ZIP…</value>
+  </data>
+  <data name="ExportMessage-4" xml:space="preserve">
+    <value>Movendo arquivo ZIP…</value>
+  </data>
+  <data name="ImportMessage-1" xml:space="preserve">
+    <value>Copiando arquivo ZIP…</value>
+  </data>
+  <data name="ImportMessage-2" xml:space="preserve">
+    <value>Extraindo painel de sons…</value>
+  </data>
+  <data name="ImportMessage-3" xml:space="preserve">
+    <value>Adicionando novos sons…</value>
+  </data>
+  <data name="MoreButton-Cancel.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="AddButton.Text" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="SearchButton.Text" xml:space="preserve">
+    <value>Pesquisar sons</value>
+  </data>
+  <data name="SelectButton.Text" xml:space="preserve">
+    <value>Selecionar</value>
+  </data>
+  <data name="VolumeButton.Text" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-PrimaryButton" xml:space="preserve">
+    <value>Reproduzir</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Title" xml:space="preserve">
+    <value>Reproduzir sons em sequência</value>
+  </data>
+  <data name="Shuffle" xml:space="preserve">
+    <value>Ordem aleatória</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Dark.Content" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Light.Content" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-System.Content" xml:space="preserve">
+    <value>Padrão do Windows</value>
+  </data>
+  <data name="SettingsEntry-Theme.Header" xml:space="preserve">
+    <value>Tema do aplicativo</value>
+  </data>
+  <data name="ShareTarget-AddButton.Content" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="ShareTarget-SelectCategoryTextBlock.Text" xml:space="preserve">
+    <value>Selecione as categorias às quais deseja adicionar os sons.</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Compartilhar</value>
+  </data>
+  <data name="MoreButton-Share.Text" xml:space="preserve">
+    <value>Compartilhar</value>
+  </data>
+  <data name="ShareDialog-MultipleSounds" xml:space="preserve">
+    <value>Vários sons</value>
+  </data>
+  <data name="ShareDialog-Error" xml:space="preserve">
+    <value>Não foi possível preparar os sons para compartilhar. Tente novamente.</value>
+  </data>
+  <data name="ShareDialog-Title" xml:space="preserve">
+    <value>Compartilhado com UniversalSoundboard</value>
+  </data>
+  <data name="SettingsEntry-SavePlayingSounds.Header" xml:space="preserve">
+    <value>Lembrar sons abertos</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Fixar em Iniciar</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Desafixar de Iniciar</value>
+  </data>
+  <data name="Account-UpgradeLink.Content" xml:space="preserve">
+    <value>Precisa de mais?</value>
+  </data>
+  <data name="Account-Title" xml:space="preserve">
+    <value>Sua conta</value>
+  </data>
+  <data name="LoginButton.Content" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="Account-GetStartedButton.Content" xml:space="preserve">
+    <value>Começar</value>
+  </data>
+  <data name="Account-UsedStorage" xml:space="preserve">
+    <value>{0} de {1} em uso</value>
+  </data>
+  <data name="Account-LogoutMessage" xml:space="preserve">
+    <value>Quer sair da sua conta?</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="LogoutButton.Content" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="Account-LandingText1.Text" xml:space="preserve">
+    <value>Acesse o mesmo painel de sons em todos os seus dispositivos</value>
+  </data>
+  <data name="Account-LandingText2.Text" xml:space="preserve">
+    <value>Evite perder seus sons</value>
+  </data>
+  <data name="Account-LandingText-Header.Text" xml:space="preserve">
+    <value>Salve seu painel de sons e acesse de qualquer lugar</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Message" xml:space="preserve">
+    <value>Verifique sua conexão com a internet e tente novamente.</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Title" xml:space="preserve">
+    <value>Erro ao baixar o arquivo</value>
+  </data>
+  <data name="MoreButton-Volume.Text" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="MoreButton-Export.Text" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="ExportSoundsDialog-Title" xml:space="preserve">
+    <value>Exportar sons</value>
+  </data>
+  <data name="SaveAsZip" xml:space="preserve">
+    <value>Salvar como arquivo ZIP</value>
+  </data>
+  <data name="ExportSoundsMessage" xml:space="preserve">
+    <value>Exportando sons…</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-DeselectAll" xml:space="preserve">
+    <value>Desmarcar tudo</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-SelectAll" xml:space="preserve">
+    <value>Selecionar tudo</value>
+  </data>
+  <data name="Github-Link.Content" xml:space="preserve">
+    <value>UniversalSoundboard no GitHub</value>
+  </data>
+  <data name="PrivacyPolicy-Link.Content" xml:space="preserve">
+    <value>Política de privacidade</value>
+  </data>
+  <data name="Drop-FileTypeNotSupported" xml:space="preserve">
+    <value>Este tipo de arquivo não é compatível</value>
+  </data>
+  <data name="AddSoundsMessage" xml:space="preserve">
+    <value>Adicionando sons…</value>
+  </data>
+  <data name="DeleteSoundsMessage" xml:space="preserve">
+    <value>Excluindo sons…</value>
+  </data>
+  <data name="SettingsEntry-ShowAcrylicBackground.Header" xml:space="preserve">
+    <value>Efeitos de transparência</value>
+  </data>
+  <data name="Actions-Save" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="SetCategoriesDialog-Title" xml:space="preserve">
+    <value>Definir categorias para “{0}”</value>
+  </data>
+  <data name="SetCategoriesDialog-MultipleSounds-Title" xml:space="preserve">
+    <value>Definir categorias para {0} sons</value>
+  </data>
+  <data name="SetCategoriesDialog-NoCategories" xml:space="preserve">
+    <value>Clique no botão + para adicionar sua primeira categoria.</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateAscending.Content" xml:space="preserve">
+    <value>Data de criação, mais antigos primeiro</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateDescending.Content" xml:space="preserve">
+    <value>Data de criação, mais recentes primeiro</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-Custom.Content" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameAscending.Content" xml:space="preserve">
+    <value>Nome, A → Z</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameDescending.Content" xml:space="preserve">
+    <value>Nome, Z → A</value>
+  </data>
+  <data name="SettingsEntry-SoundOrder.Header" xml:space="preserve">
+    <value>Ordem dos sons</value>
+  </data>
+  <data name="UpdateSoundsMessage" xml:space="preserve">
+    <value>Atualizando sons…</value>
+  </data>
+  <data name="SettingsEntry-ShowListView.Header" xml:space="preserve">
+    <value>Mostrar sons em lista</value>
+  </data>
+  <data name="CategoryOptionsFlyout-AddSubCategory" xml:space="preserve">
+    <value>Adicionar subcategoria</value>
+  </data>
+  <data name="NewCategoryDialog-SubCategory-Title" xml:space="preserve">
+    <value>Nova subcategoria</value>
+  </data>
+  <data name="DeleteSoundsButton.Text" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="PlaySoundsButton.Text" xml:space="preserve">
+    <value>Reproduzir</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position" xml:space="preserve">
+    <value>Posição</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveDown" xml:space="preserve">
+    <value>Mover para baixo</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryAbove" xml:space="preserve">
+    <value>Mover para a categoria acima</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryBelow" xml:space="preserve">
+    <value>Mover para a categoria abaixo</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToParentCategory" xml:space="preserve">
+    <value>Mover para a categoria principal</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveUp" xml:space="preserve">
+    <value>Mover para cima</value>
+  </data>
+  <data name="StartMessageAddFirstSoundButton.Text" xml:space="preserve">
+    <value>Adicione seu primeiro som</value>
+  </data>
+  <data name="StartMessageExistingSoundboardTitleTextBlock.Text" xml:space="preserve">
+    <value>Já tem um painel de sons?</value>
+  </data>
+  <data name="StartMessageImportExistingSoundboardButton.Text" xml:space="preserve">
+    <value>Importar um painel de sons</value>
+  </data>
+  <data name="StartMessageLoginButton.Text" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="StartMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Boas-vindas ao UniversalSoundboard!</value>
+  </data>
+  <data name="ImportSoundboardDialog-StartMessage-Text2" xml:space="preserve">
+    <value>A importação pode demorar um pouco, dependendo do tamanho do painel de sons.</value>
+  </data>
+  <data name="ImportMessage-0" xml:space="preserve">
+    <value>Importando seu painel de sons</value>
+  </data>
+  <data name="MoreButton.Text" xml:space="preserve">
+    <value>Mais opções</value>
+  </data>
+  <data name="NextButton.Text" xml:space="preserve">
+    <value>Próxima faixa</value>
+  </data>
+  <data name="PauseButtonToolTip" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="PlayButtonToolTip" xml:space="preserve">
+    <value>Reproduzir</value>
+  </data>
+  <data name="PreviousButton.Text" xml:space="preserve">
+    <value>Faixa anterior</value>
+  </data>
+  <data name="RemoveButton.Text" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Blog-Link.Content" xml:space="preserve">
+    <value>Novidades e atualizações</value>
+  </data>
+  <data name="SettingsEntry-MultiSoundPlayback.Header" xml:space="preserve">
+    <value>Permitir a reprodução de vários sons ao mesmo tempo</value>
+  </data>
+  <data name="SettingsEntry-LiveTile.Header" xml:space="preserve">
+    <value>Bloco dinâmico</value>
+  </data>
+  <data name="SettingsEntry-OpenMultipleSounds.Header" xml:space="preserve">
+    <value>Permitir vários sons abertos</value>
+  </data>
+  <data name="DeleteButton.Text" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="EditButton.Text" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="CategoryPlayAllButton.Text" xml:space="preserve">
+    <value>Reproduzir</value>
+  </data>
+  <data name="CollapseButtonTooltip" xml:space="preserve">
+    <value>Ocultar sons</value>
+  </data>
+  <data name="ExpandButtonTooltip" xml:space="preserve">
+    <value>Mostrar sons</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Properties" xml:space="preserve">
+    <value>Propriedades</value>
+  </data>
+  <data name="Actions-Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="PropertiesDialog-FileType" xml:space="preserve">
+    <value>Tipo de arquivo:</value>
+  </data>
+  <data name="PropertiesDialog-Name" xml:space="preserve">
+    <value>Nome:</value>
+  </data>
+  <data name="PropertiesDialog-Size" xml:space="preserve">
+    <value>Tamanho:</value>
+  </data>
+  <data name="Sizes-GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Sizes-KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Sizes-MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="PropertiesDialog-ImageSize" xml:space="preserve">
+    <value>Tamanho da imagem:</value>
+  </data>
+  <data name="PropertiesDialog-ImageFileType" xml:space="preserve">
+    <value>Tipo de arquivo da imagem:</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Volume" xml:space="preserve">
+    <value>Volume:</value>
+  </data>
+  <data name="EmptyCategoryMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Esta categoria está vazia…</value>
+  </data>
+  <data name="DownloadFilesDialog-Title" xml:space="preserve">
+    <value>Baixando arquivos…</value>
+  </data>
+  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
+    <value>Selecionar</value>
+  </data>
+  <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
+    <value>15 GB de armazenamento online</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
+    <value>Apoie o desenvolvimento do aplicativo</value>
+  </data>
+  <data name="Account-PlusCard-PriceTextBlock.Text" xml:space="preserve">
+    <value>3 € por mês</value>
+  </data>
+  <data name="AddSoundErrorDialog-Content" xml:space="preserve">
+    <value>Não foi possível adicionar o som.</value>
+  </data>
+  <data name="AddSoundErrorDialog-Title" xml:space="preserve">
+    <value>Erro ao adicionar o som</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Content" xml:space="preserve">
+    <value>Não foi possível adicionar os seguintes sons:{0}</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Erro ao adicionar sons</value>
+  </data>
+  <data name="MoreButton-OutputDevice" xml:space="preserve">
+    <value>Dispositivo de saída</value>
+  </data>
+  <data name="StandardOutputDevice" xml:space="preserve">
+    <value>Dispositivo de saída padrão</value>
+  </data>
+  <data name="ResetButton.Content" xml:space="preserve">
+    <value>Redefinir</value>
+  </data>
+  <data name="OutputDeviceButtonToolTip.Text" xml:space="preserve">
+    <value>Este som está tocando em outro dispositivo.</value>
+  </data>
+  <data name="OutputDeviceFlyoutText.Text" xml:space="preserve">
+    <value>Este som está tocando no seguinte dispositivo:</value>
+  </data>
+  <data name="MoreButton-RepeatWithNumber" xml:space="preserve">
+    <value>Repetir ({0})</value>
+  </data>
+  <data name="MoreButton-OpenSoundSeparately.Text" xml:space="preserve">
+    <value>Abrir este som separadamente</value>
+  </data>
+  <data name="Actions-Add" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="Keys-Control" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Keys-Add" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="Keys-Delete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Keys-Divide" xml:space="preserve">
+    <value>Dividir</value>
+  </data>
+  <data name="Keys-Down" xml:space="preserve">
+    <value>Baixo</value>
+  </data>
+  <data name="Keys-End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Keys-Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Keys-Insert" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Keys-Left" xml:space="preserve">
+    <value>Esquerda</value>
+  </data>
+  <data name="Keys-Multiply" xml:space="preserve">
+    <value>Multiplicar</value>
+  </data>
+  <data name="Keys-PageDown" xml:space="preserve">
+    <value>PgDn</value>
+  </data>
+  <data name="Keys-PageUp" xml:space="preserve">
+    <value>PgUp</value>
+  </data>
+  <data name="Keys-Right" xml:space="preserve">
+    <value>Direita</value>
+  </data>
+  <data name="Keys-Subtract" xml:space="preserve">
+    <value>Subtrair</value>
+  </data>
+  <data name="Keys-Up" xml:space="preserve">
+    <value>Cima</value>
+  </data>
+  <data name="PlaybackSpeed" xml:space="preserve">
+    <value>Velocidade de reprodução</value>
+  </data>
+  <data name="PlaybackSpeedButtonToolTip" xml:space="preserve">
+    <value>Este som é reproduzido a {0} vezes a velocidade normal.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
+    <value>Velocidade de reprodução:</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+    <value>Atribua atalhos de teclado aos sons para reproduzi-los a qualquer momento sem precisar procurá-los no aplicativo.</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
+    <value>Atribuir teclas de atalho aos sons</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
+    <value>Escolha um dispositivo de saída para todo o aplicativo e outro para cada som aberto.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
+    <value>Você também pode reproduzir sons em vários dispositivos de saída ao mesmo tempo.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
+    <value>Alterar dispositivo de saída</value>
+  </data>
+  <data name="Actions-LearnMore" xml:space="preserve">
+    <value>Saiba mais</value>
+  </data>
+  <data name="Export-Image" xml:space="preserve">
+    <value>Exportar imagem</value>
+  </data>
+  <data name="Export-Sound" xml:space="preserve">
+    <value>Exportar som</value>
+  </data>
+  <data name="Actions-OpenFolder" xml:space="preserve">
+    <value>Abrir pasta</value>
+  </data>
+  <data name="InAppNotification-ImageExportSuccessful" xml:space="preserve">
+    <value>Imagem exportada</value>
+  </data>
+  <data name="InAppNotification-SoundExportSuccessful" xml:space="preserve">
+    <value>Som exportado</value>
+  </data>
+  <data name="InAppNotification-SoundsExportSuccessful" xml:space="preserve">
+    <value>Sons exportados</value>
+  </data>
+  <data name="InAppNotification-SoundboardExport" xml:space="preserve">
+    <value>Exportando seu painel de sons…</value>
+  </data>
+  <data name="InAppNotification-SoundboardExportSuccessful" xml:space="preserve">
+    <value>Painel de sons exportado</value>
+  </data>
+  <data name="InAppNotification-SoundboardImport" xml:space="preserve">
+    <value>Importando seu painel de sons…</value>
+  </data>
+  <data name="InAppNotification-SoundboardImportSuccessful" xml:space="preserve">
+    <value>Painel de sons importado</value>
+  </data>
+  <data name="AddSoundsDialog-PrimaryButton" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="AddSoundsDialog-SelectFiles" xml:space="preserve">
+    <value>Selecionar arquivos</value>
+  </data>
+  <data name="AddSoundsDialog-Title" xml:space="preserve">
+    <value>Adicionar sons</value>
+  </data>
+  <data name="AddSoundsDialog-NoFilesSelected" xml:space="preserve">
+    <value>Nenhum arquivo selecionado</value>
+  </data>
+  <data name="InAppNotification-AddSounds" xml:space="preserve">
+    <value>{0} de {1} sons adicionados</value>
+  </data>
+  <data name="InAppNotification-AddSoundsSuccessful" xml:space="preserve">
+    <value>{0} sons adicionados</value>
+  </data>
+  <data name="Actions-ShowDetails" xml:space="preserve">
+    <value>Mostrar detalhes</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>Não foi possível adicionar {0} sons</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorOneSound" xml:space="preserve">
+    <value>Não foi possível adicionar um som</value>
+  </data>
+  <data name="AddButton-Download.Text" xml:space="preserve">
+    <value>Baixar sons</value>
+  </data>
+  <data name="SoundDownloadDialog-Title" xml:space="preserve">
+    <value>Baixar sons</value>
+  </data>
+  <data name="SoundDownloadDialog-Description" xml:space="preserve">
+    <value>Baixe sons diretamente da internet. Insira um link abaixo.</value>
+  </data>
+  <data name="SoundDownloadDialog-RetrievingInfo" xml:space="preserve">
+    <value>Obtendo informações…</value>
+  </data>
+  <data name="SoundDownloadDialog-UrlTextBoxPlaceholder" xml:space="preserve">
+    <value>Link de áudio ou vídeo</value>
+  </data>
+  <data name="InAppNotification-DownloadSound" xml:space="preserve">
+    <value>Baixando som…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundSuccessful" xml:space="preserve">
+    <value>Som baixado com sucesso</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundError" xml:space="preserve">
+    <value>Não foi possível baixar o som</value>
+  </data>
+  <data name="SoundDownloadDialog-DefaultSoundName" xml:space="preserve">
+    <value>Som baixado</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Nome do arquivo</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>Tamanho do arquivo</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>Tipo de arquivo</value>
+  </data>
+  <data name="InAppNotification-DownloadSounds" xml:space="preserve">
+    <value>Baixando som {0} de {1}…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsSuccessful" xml:space="preserve">
+    <value>{0} sons baixados</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Description" xml:space="preserve">
+    <value>Não foi possível baixar os seguintes sons:</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Erro ao baixar sons</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>Não foi possível baixar {0} sons</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorOneSound" xml:space="preserve">
+    <value>Não foi possível baixar um som</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsPlaylistError" xml:space="preserve">
+    <value>Erro ao carregar a playlist. Verifique sua conexão com a internet.</value>
+  </data>
+  <data name="SoundDownloadDialog-CreateCategoryForPlaylist" xml:space="preserve">
+    <value>Criar categoria para a playlist</value>
+  </data>
+  <data name="LocalFileButtonToolTip.Text" xml:space="preserve">
+    <value>Este som é um arquivo local</value>
+  </data>
+  <data name="LocalFileFlyoutAddButton.Content" xml:space="preserve">
+    <value>Adicionar ao painel de sons</value>
+  </data>
+  <data name="LocalFileFlyoutText.Text" xml:space="preserve">
+    <value>Este som é um arquivo local que não faz parte do seu painel de sons.</value>
+  </data>
+  <data name="SettingsEntry-CreateIssueButton.Content" xml:space="preserve">
+    <value>Abrir uma issue no GitHub</value>
+  </data>
+  <data name="SettingsEntry-FeedbackHeader.Text" xml:space="preserve">
+    <value>Encontrou um erro ou quer sugerir um recurso?</value>
+  </data>
+  <data name="SettingsEntry-ReviewButton.Content" xml:space="preserve">
+    <value>Escrever uma avaliação</value>
+  </data>
+  <data name="SettingsEntry-ReviewHeader.Text" xml:space="preserve">
+    <value>Está gostando do UniversalSoundboard?</value>
+  </data>
+  <data name="SettingsEntry-SendFeedbackButton.Content" xml:space="preserve">
+    <value>Enviar comentários</value>
+  </data>
+  <data name="SettingsHeader-About.Text" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="SettingsEntry-ImportExportDescription.Text" xml:space="preserve">
+    <value>Salve seu painel de sons fora do aplicativo para usá-lo em outros dispositivos.</value>
+  </data>
+  <data name="NewCategoryDialog-NewCategoryTextBoxPlaceholder" xml:space="preserve">
+    <value>Nome da categoria</value>
+  </data>
+  <data name="RenameSoundDialog-RenameSoundTextBoxPlaceholder" xml:space="preserve">
+    <value>Nome do som</value>
+  </data>
+  <data name="InAppNotification-Sync" xml:space="preserve">
+    <value>Baixando seus dados. Isso pode demorar um pouco…</value>
+  </data>
+  <data name="Actions-WriteReview" xml:space="preserve">
+    <value>Escrever uma avaliação</value>
+  </data>
+  <data name="InAppNotification-WriteReview" xml:space="preserve">
+    <value>Está gostando do UniversalSoundboard?</value>
+  </data>
+  <data name="InAppNotification-AddSoundSuccessful" xml:space="preserve">
+    <value>Som adicionado</value>
+  </data>
+  <data name="Drop-AlreadyAddingSounds" xml:space="preserve">
+    <value>Já há sons sendo adicionados</value>
+  </data>
+  <data name="UpgradeErrorDialog-Message" xml:space="preserve">
+    <value>Verifique sua conexão com a internet e tente novamente.</value>
+  </data>
+  <data name="UpgradeErrorDialog-Title" xml:space="preserve">
+    <value>Ocorreu um erro</value>
+  </data>
+  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
+    <value>Gerenciar assinatura</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
+    <value>Conecte um dispositivo de áudio para reproduzir sons.</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Title" xml:space="preserve">
+    <value>Nenhum dispositivo de áudio encontrado</value>
+  </data>
+  <data name="OutputDeviceButton.Text" xml:space="preserve">
+    <value>Dispositivo de saída</value>
+  </data>
+  <data name="AddButton-SoundFiles.Text" xml:space="preserve">
+    <value>Selecionar arquivos</value>
+  </data>
+  <data name="SoundRecorderPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Gravador de som - UniversalSoundboard</value>
+  </data>
+  <data name="SoundRecorder-Title" xml:space="preserve">
+    <value>Gravador de som</value>
+  </data>
+  <data name="StartRecording" xml:space="preserve">
+    <value>Iniciar gravação</value>
+  </data>
+  <data name="StopRecording" xml:space="preserve">
+    <value>Parar gravação</value>
+  </data>
+  <data name="InputDeviceComboBox.PlaceholderText" xml:space="preserve">
+    <value>Selecione um dispositivo de entrada</value>
+  </data>
+  <data name="Recording" xml:space="preserve">
+    <value>Gravação {0}</value>
+  </data>
+  <data name="AddToSoundboardButton.Text" xml:space="preserve">
+    <value>Adicionar ao painel de sons</value>
+  </data>
+  <data name="Actions-Delete" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="Actions-Remove" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Message" xml:space="preserve">
+    <value>Quer remover esta gravação?</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Title" xml:space="preserve">
+    <value>Remover “{0}”?</value>
+  </data>
+  <data name="AddRecordedSoundToSoundboardDialog-Title" xml:space="preserve">
+    <value>Adicionar ao painel de sons</value>
+  </data>
+  <data name="Actions-CloseWindow" xml:space="preserve">
+    <value>Fechar janela</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Message" xml:space="preserve">
+    <value>Tem certeza? Todas as gravações que você não salvou serão perdidas.</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Title" xml:space="preserve">
+    <value>Fechar gravador de som</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Description" xml:space="preserve">
+    <value>Estas configurações são usadas quando você reproduz este som separadamente.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Title" xml:space="preserve">
+    <value>Configurações padrão de “{0}”</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-DefaultSettings" xml:space="preserve">
+    <value>Configurações padrão</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Repetitions" xml:space="preserve">
+    <value>Repetições:</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Hotkeys" xml:space="preserve">
+    <value>Teclas de atalho</value>
+  </data>
+  <data name="HotkeysDialog-Title" xml:space="preserve">
+    <value>Teclas de atalho de “{0}”</value>
+  </data>
+  <data name="HotkeysDialog-Description" xml:space="preserve">
+    <value>Este som é reproduzido quando você pressiona uma das combinações de teclas abaixo.</value>
+  </data>
+  <data name="HotkeysDialog-FlyoutText" xml:space="preserve">
+    <value>Pressione uma combinação de teclas</value>
+  </data>
+  <data name="HotkeyItem-RemoveButtonTooltip.Text" xml:space="preserve">
+    <value>Remover tecla de atalho</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-OutputDevice" xml:space="preserve">
+    <value>Dispositivo de saída:</value>
+  </data>
+  <data name="Actions-ContinueDownload" xml:space="preserve">
+    <value>Retomar download</value>
+  </data>
+  <data name="Actions-StopDownload" xml:space="preserve">
+    <value>Parar download</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Message" xml:space="preserve">
+    <value>Quer cancelar o download da playlist?</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Title" xml:space="preserve">
+    <value>Cancelar download da playlist</value>
+  </data>
+  <data name="Actions-DeselectAll" xml:space="preserve">
+    <value>Desmarcar tudo</value>
+  </data>
+  <data name="Actions-SelectAll" xml:space="preserve">
+    <value>Selecionar tudo</value>
+  </data>
+  <data name="SoundDownloadDialog-SelectedSounds" xml:space="preserve">
+    <value>{0} de {1} sons selecionados</value>
+  </data>
+  <data name="SoundDownloadDialog-DescriptionLink" xml:space="preserve">
+    <value>Mais sobre o download de sons</value>
+  </data>
+  <data name="InAppNotification-ContinuePlaylistDownload" xml:space="preserve">
+    <value>O último download da playlist foi interrompido. Quer retomá-lo?</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Message" xml:space="preserve">
+    <value>O aplicativo não pode gravar áudio quando está minimizado.</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Title" xml:space="preserve">
+    <value>Mantenha esta janela aberta durante a gravação.</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Repetitions" xml:space="preserve">
+    <value>Repetições:</value>
+  </data>
+  <data name="UntitledSound" xml:space="preserve">
+    <value>Som sem título</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys.Header" xml:space="preserve">
+    <value>Teclas de atalho</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys-NoHotkeysTextBlock.Text" xml:space="preserve">
+    <value>Você não cadastrou nenhuma tecla de atalho.</value>
+  </data>
+  <data name="RetryDownloadButton.Text" xml:space="preserve">
+    <value>Tentar baixar novamente</value>
+  </data>
+  <data name="ToolsButton.Text" xml:space="preserve">
+    <value>Ferramentas</value>
+  </data>
+  <data name="ToolsButton-SoundRecorder.Text" xml:space="preserve">
+    <value>Gravador de som</value>
+  </data>
+  <data name="ToolsButton-EffectManager.Text" xml:space="preserve">
+    <value>Gerenciador de efeitos</value>
+  </data>
+  <data name="EffectManager-Title" xml:space="preserve">
+    <value>Gerenciador de efeitos</value>
+  </data>
+  <data name="EffectManagerPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Gerenciador de efeitos - UniversalSoundboard</value>
+  </data>
+  <data name="EffectManagerPage-DecayTextBlock.Text" xml:space="preserve">
+    <value>Decaimento (s)</value>
+  </data>
+  <data name="EffectManagerPage-DelayTextBlock.Text" xml:space="preserve">
+    <value>Atraso (ms)</value>
+  </data>
+  <data name="EffectManagerPage-DurationTextBlock.Text" xml:space="preserve">
+    <value>Duração (ms)</value>
+  </data>
+  <data name="EffectManagerPage-LoudnessTextBlock.Text" xml:space="preserve">
+    <value>Intensidade sonora</value>
+  </data>
+  <data name="PropertiesDialog-Source" xml:space="preserve">
+    <value>Origem</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Description" xml:space="preserve">
+    <value>Selecione as categorias às quais deseja adicionar o som.</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Title" xml:space="preserve">
+    <value>Adicionar ao painel de sons</value>
+  </data>
+  <data name="PublishSoundsButton.Text" xml:space="preserve">
+    <value>Publicar sons</value>
+  </data>
+  <data name="Actions-Login" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Intro" xml:space="preserve">
+    <value>Compartilhe suas criações com a comunidade. Pode ser uma música autoral, uma gravação divertida ou um som ambiente. Seu som merece ser ouvido!</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Title" xml:space="preserve">
+    <value>✨ Solte a criatividade e publique seus próprios sons!</value>
+  </data>
+  <data name="SelectSoundButton.Text" xml:space="preserve">
+    <value>Selecionar som</value>
+  </data>
+  <data name="Actions-Select" xml:space="preserve">
+    <value>Selecionar</value>
+  </data>
+  <data name="SoundSelectionDialog-Title" xml:space="preserve">
+    <value>Selecione um som</value>
+  </data>
+  <data name="SoundSelectionDialog-FilterAutoSuggestBox-Placeholder" xml:space="preserve">
+    <value>Filtrar sons</value>
+  </data>
+  <data name="MyProfileButton.Text" xml:space="preserve">
+    <value>Meu perfil</value>
+  </data>
+  <data name="PublishSoundPage-FilterAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Filtrar sons</value>
+  </data>
+  <data name="PublishSoundPage-PublishButton.Content" xml:space="preserve">
+    <value>Publicar</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionRichEditBox.PlaceholderText" xml:space="preserve">
+    <value>Insira uma descrição do som.</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Adicione uma breve descrição do som.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBlock.Text" xml:space="preserve">
+    <value>Escolha um nome para o som.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBox.PlaceholderText" xml:space="preserve">
+    <value>Nome do som</value>
+  </data>
+  <data name="PublishSoundPage-SoundSelectionDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Escolha no painel um som que deseja publicar.</value>
+  </data>
+  <data name="PublishSoundPage-TitleTextBlock.Text" xml:space="preserve">
+    <value>Publicar som</value>
+  </data>
+  <data name="Store-Title" xml:space="preserve">
+    <value>Catálogo de sons</value>
+  </data>
+  <data name="StoreMenuItem.Content" xml:space="preserve">
+    <value>Catálogo de sons</value>
+  </data>
+  <data name="StorePage-RecentlyAddedSoundsTextBlock.Text" xml:space="preserve">
+    <value>Sons adicionados recentemente</value>
+  </data>
+  <data name="StorePage-SoundsOfTheDayTextBlock.Text" xml:space="preserve">
+    <value>Sons do dia</value>
+  </data>
+  <data name="StoreProfilePage-PublishButton.Content" xml:space="preserve">
+    <value>Publicar</value>
+  </data>
+  <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Pesquisar sons</value>
+  </data>
+  <data name="LoadMoreButton.Content" xml:space="preserve">
+    <value>Carregar mais</value>
+  </data>
+  <data name="StoreProfilePage-NumberOfSounds" xml:space="preserve">
+    <value>{0} sons</value>
+  </data>
+  <data name="StoreSoundPage-AddToSoundboardTextBlock.Text" xml:space="preserve">
+    <value>Adicionar ao painel de sons</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.Header" xml:space="preserve">
+    <value>Escolha até 10 tags para este som.</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.PlaceholderText" xml:space="preserve">
+    <value>Insira uma tag</value>
+  </data>
+  <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
+    <value>Publicando som…</value>
+  </data>
+  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+    <value>Nenhum som encontrado</value>
+  </data>
+  <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">
+    <value>Editar perfil</value>
+  </data>
+  <data name="StoreSoundPage-DeleteSound" xml:space="preserve">
+    <value>Excluindo som…</value>
+  </data>
+  <data name="EditSoundDialog-Title" xml:space="preserve">
+    <value>Editar som</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionHeader" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionPlaceholder" xml:space="preserve">
+    <value>Insira uma descrição do som.</value>
+  </data>
+  <data name="EditSoundDialog-NameHeader" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="EditSoundDialog-NamePlaceholder" xml:space="preserve">
+    <value>Nome do som</value>
+  </data>
+  <data name="EditSoundDialog-TagsHeader" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="EditSoundDialog-TagsPlaceholder" xml:space="preserve">
+    <value>Insira uma tag</value>
+  </data>
+  <data name="StoreSoundPage-UpdateSound" xml:space="preserve">
+    <value>Atualizando som…</value>
+  </data>
+  <data name="PromoteButton.Text" xml:space="preserve">
+    <value>Promover</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Ganhe visibilidade</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Com um toque, destaque seu som na página inicial por três dias para que mais pessoas o descubram.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-HowItWorks" xml:space="preserve">
+    <value>Como funciona:</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Intro" xml:space="preserve">
+    <value>Criou algo que o mundo precisa ouvir? Mostre seu trabalho com o novo recurso de promoção! 🚀</value>
+  </data>
+  <data name="StartSoundPromotionDialog-PrimaryButton" xml:space="preserve">
+    <value>Iniciar promoção</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Amplie seu alcance</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Seja você iniciante ou experiente, conquiste novos ouvintes no catálogo de sons do UniversalSoundboard.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Title" xml:space="preserve">
+    <value>🎉 Promova seu som e ganhe destaque!</value>
+  </data>
+  <data name="StoreSoundPage-CreateSoundPromotionTitle" xml:space="preserve">
+    <value>Promoção de som por três dias</value>
+  </data>
+  <data name="StoreProfilePage-NoSoundsTextBlock.Text" xml:space="preserve">
+    <value>Você ainda não publicou nenhum som</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Compartilhe sons com facilidade</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Mostre seus sons a outros entusiastas.</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-HowItWorks" xml:space="preserve">
+    <value>Veja o que você pode fazer:</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Crie seu perfil de sons</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Mostre a evolução das suas criações no perfil.</value>
+  </data>
+  <data name="Actions-Send" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="ReportSoundDialog-Description" xml:space="preserve">
+    <value>Avise se este som for impróprio e precisar ser removido.</value>
+  </data>
+  <data name="ReportSoundDialog-DescriptionBox-Placeholder" xml:space="preserve">
+    <value>Qual é o problema com este som?</value>
+  </data>
+  <data name="ReportSoundDialog-Title" xml:space="preserve">
+    <value>Denunciar som</value>
+  </data>
+  <data name="StoreSoundPage-MoreButton-ReportMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Denunciar</value>
+  </data>
+  <data name="ShareButton.Text" xml:space="preserve">
+    <value>Compartilhar</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>usd</value>
+  </data>
+  <data name="EffectManagerPage-FactorTextBlock.Text" xml:space="preserve">
+    <value>Fator</value>
+  </data>
+  <data name="EffectManagerPage-EchoTextBlock.Text" xml:space="preserve">
+    <value>Eco</value>
+  </data>
+  <data name="EffectManagerPage-FadeInTextBlock.Text" xml:space="preserve">
+    <value>Aumento gradual</value>
+  </data>
+  <data name="EffectManagerPage-FadeOutTextBlock.Text" xml:space="preserve">
+    <value>Redução gradual</value>
+  </data>
+  <data name="EffectManagerPage-LimiterTextBlock.Text" xml:space="preserve">
+    <value>Limitador</value>
+  </data>
+  <data name="EffectManagerPage-PitchShiftTextBlock.Text" xml:space="preserve">
+    <value>Altura do som</value>
+  </data>
+  <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
+    <value>Reverberação</value>
+  </data>
+  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
+    <value>Origem</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
+    <value>Altere o dispositivo de saída de todo o painel ou de sons individuais.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
+    <value>Atribua teclas de atalho aos seus sons favoritos para reproduzi-los com um só toque.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
+    <value>Tenha acesso a todos os novos recursos Plus assim que forem lançados.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-DavPlusButton.Content" xml:space="preserve">
+    <value>3 € por mês com dav Plus</value>
+  </data>
+  <data name="UpgradePlusContentDialog-IntroTextBlock.Text" xml:space="preserve">
+    <value>Personalize seu painel de sons com recursos exclusivos!</value>
+  </data>
+  <data name="UpgradePlusContentDialog-OrTextBlock.Text" xml:space="preserve">
+    <value>ou</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PriceButtonText" xml:space="preserve">
+    <value>{0} pelo acesso permanente</value>
+  </data>
+  <data name="ManageOutputDevices" xml:space="preserve">
+    <value>Gerenciar dispositivos de saída</value>
+  </data>
+  <data name="OutputDevicesDialog-Title" xml:space="preserve">
+    <value>Dispositivos de saída</value>
+  </data>
+  <data name="OutputDevicesDialog-AllowMultipleOutputDevices" xml:space="preserve">
+    <value>Permitir vários dispositivos de saída</value>
+  </data>
+  <data name="StoreLoadError.Text" xml:space="preserve">
+    <value>Não foi possível carregar parte do conteúdo. Tente novamente.</value>
+  </data>
+  <data name="StoreRetryButton.Content" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>pt-BR</value>
+  </data>
+</root>

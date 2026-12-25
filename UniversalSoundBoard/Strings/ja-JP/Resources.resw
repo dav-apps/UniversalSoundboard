@@ -1,0 +1,1335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddButton-Category.Text" xml:space="preserve">
+    <value>カテゴリを追加</value>
+  </data>
+  <data name="AddButton-Sound.Text" xml:space="preserve">
+    <value>サウンドを追加</value>
+  </data>
+  <data name="AllSounds" xml:space="preserve">
+    <value>すべてのサウンド</value>
+  </data>
+  <data name="Actions-Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DeleteCategoryDialog-Content" xml:space="preserve">
+    <value>カテゴリを削除しますか？サウンドは削除されません。</value>
+  </data>
+  <data name="DeleteCategoryDialog-Title" xml:space="preserve">
+    <value>「{0}」を削除</value>
+  </data>
+  <data name="DeleteSoundDialog-Content" xml:space="preserve">
+    <value>このサウンドを削除しますか？</value>
+  </data>
+  <data name="DeleteSoundDialog-Title" xml:space="preserve">
+    <value>「{0}」を削除</value>
+  </data>
+  <data name="DeleteSoundsDialog-Content" xml:space="preserve">
+    <value>よろしいですか？</value>
+  </data>
+  <data name="DeleteSoundsDialog-Title" xml:space="preserve">
+    <value>サウンドを削除</value>
+  </data>
+  <data name="Drop" xml:space="preserve">
+    <value>ここにドロップしてサウンドを追加</value>
+  </data>
+  <data name="EditCategoryDialog-Title" xml:space="preserve">
+    <value>カテゴリを編集</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="MoreButton-SetCategories.Text" xml:space="preserve">
+    <value>カテゴリを設定</value>
+  </data>
+  <data name="NewCategoryDialog-PrimaryButton" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="NewCategoryDialog-Title" xml:space="preserve">
+    <value>新しいカテゴリ</value>
+  </data>
+  <data name="PlaySoundsSimultaneously" xml:space="preserve">
+    <value>同時に再生</value>
+  </data>
+  <data name="PlaySoundsSuccessively" xml:space="preserve">
+    <value>順番に再生</value>
+  </data>
+  <data name="RenameSoundDialog-PrimaryButton" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="RenameSoundDialog-Title" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="Search.PlaceholderText" xml:space="preserve">
+    <value>サウンドを検索</value>
+  </data>
+  <data name="Settings-Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Categories" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetImage" xml:space="preserve">
+    <value>画像を設定</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Rename" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="MoreButton-Cast.Text" xml:space="preserve">
+    <value>デバイスにキャスト</value>
+  </data>
+  <data name="MoreButton-Repeat" xml:space="preserve">
+    <value>リピート</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetFavourite" xml:space="preserve">
+    <value>お気に入りに追加</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-UnsetFavourite" xml:space="preserve">
+    <value>お気に入りから削除</value>
+  </data>
+  <data name="FavouritesPivotHeader.Header" xml:space="preserve">
+    <value>お気に入り</value>
+  </data>
+  <data name="SoundsPivotHeader.Header" xml:space="preserve">
+    <value>サウンド</value>
+  </data>
+  <data name="SettingsEntry-ShowCategoriesIcons.Header" xml:space="preserve">
+    <value>サウンドにカテゴリのアイコンを表示する</value>
+  </data>
+  <data name="SettingsHeader-Data.Text" xml:space="preserve">
+    <value>データ</value>
+  </data>
+  <data name="SettingsHeader-Design.Text" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="SettingsHeader-General.Text" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="SettingsSoundBoardSize" xml:space="preserve">
+    <value>サウンドボードのサイズは {0} です。</value>
+  </data>
+  <data name="SettingsEntry-ShowSoundsPivot.Header" xml:space="preserve">
+    <value>お気に入りタブを表示する</value>
+  </data>
+  <data name="SettingsEntry-ExportDataButton.Content" xml:space="preserve">
+    <value>サウンドボードをエクスポート</value>
+  </data>
+  <data name="SettingsEntry-ImportDataButton.Content" xml:space="preserve">
+    <value>サウンドボードをインポート</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text1" xml:space="preserve">
+    <value>サウンドボードをエクスポートすると、バックアップを作成したり、別のデバイスにサウンドを取り込んだりできます。
+
+ファイルの保存先フォルダーを選択してください。</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text2" xml:space="preserve">
+    <value>処理中もアプリを使用できますが、完了するまで閉じないでください。
+サウンドボードのサイズによっては時間がかかります。</value>
+  </data>
+  <data name="ExportSoundboardDialog-Title" xml:space="preserve">
+    <value>サウンドボードをエクスポート</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text1" xml:space="preserve">
+    <value>既存のサウンドボードを取り込むには、エクスポート時に作成したファイルを選択してください。</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text2" xml:space="preserve">
+    <value>このサウンドボードに新しいサウンドが追加されます。
+
+処理中もアプリを使用できますが、完了するまで閉じないでください。
+ファイルのサイズによっては時間がかかります。</value>
+  </data>
+  <data name="ImportSoundboardDialog-Title" xml:space="preserve">
+    <value>サウンドボードをインポート</value>
+  </data>
+  <data name="ExportImportMessage-TidyUp" xml:space="preserve">
+    <value>整理中…</value>
+  </data>
+  <data name="ExportMessage-1" xml:space="preserve">
+    <value>フォルダーを作成中…</value>
+  </data>
+  <data name="ExportMessage-2" xml:space="preserve">
+    <value>ファイルを収集中…</value>
+  </data>
+  <data name="ExportMessage-3" xml:space="preserve">
+    <value>ZIP ファイルを作成中…</value>
+  </data>
+  <data name="ExportMessage-4" xml:space="preserve">
+    <value>ZIP ファイルを移動中…</value>
+  </data>
+  <data name="ImportMessage-1" xml:space="preserve">
+    <value>ZIP ファイルをコピー中…</value>
+  </data>
+  <data name="ImportMessage-2" xml:space="preserve">
+    <value>サウンドボードを展開中…</value>
+  </data>
+  <data name="ImportMessage-3" xml:space="preserve">
+    <value>新しいサウンドを追加中…</value>
+  </data>
+  <data name="MoreButton-Cancel.Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="AddButton.Text" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="SearchButton.Text" xml:space="preserve">
+    <value>サウンドを検索</value>
+  </data>
+  <data name="SelectButton.Text" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="VolumeButton.Text" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-PrimaryButton" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Title" xml:space="preserve">
+    <value>サウンドを順番に再生</value>
+  </data>
+  <data name="Shuffle" xml:space="preserve">
+    <value>シャッフル</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Dark.Content" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Light.Content" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-System.Content" xml:space="preserve">
+    <value>Windows の既定値</value>
+  </data>
+  <data name="SettingsEntry-Theme.Header" xml:space="preserve">
+    <value>アプリのテーマ</value>
+  </data>
+  <data name="ShareTarget-AddButton.Content" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="ShareTarget-SelectCategoryTextBlock.Text" xml:space="preserve">
+    <value>サウンドの追加先カテゴリを選択してください。</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>共有</value>
+  </data>
+  <data name="MoreButton-Share.Text" xml:space="preserve">
+    <value>共有</value>
+  </data>
+  <data name="ShareDialog-MultipleSounds" xml:space="preserve">
+    <value>複数のサウンド</value>
+  </data>
+  <data name="ShareDialog-Error" xml:space="preserve">
+    <value>サウンドの共有を準備できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="ShareDialog-Title" xml:space="preserve">
+    <value>UniversalSoundboard で共有</value>
+  </data>
+  <data name="SettingsEntry-SavePlayingSounds.Header" xml:space="preserve">
+    <value>開いているサウンドを記憶する</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>スタートにピン留め</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>スタートからピン留めを外す</value>
+  </data>
+  <data name="Account-UpgradeLink.Content" xml:space="preserve">
+    <value>もっと機能が必要ですか？</value>
+  </data>
+  <data name="Account-Title" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="LoginButton.Content" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="Account-GetStartedButton.Content" xml:space="preserve">
+    <value>始める</value>
+  </data>
+  <data name="Account-UsedStorage" xml:space="preserve">
+    <value>{1} 中 {0} を使用中</value>
+  </data>
+  <data name="Account-LogoutMessage" xml:space="preserve">
+    <value>ログアウトしますか？</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="LogoutButton.Content" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="Account-LandingText1.Text" xml:space="preserve">
+    <value>すべてのデバイスで同じサウンドボードを使用</value>
+  </data>
+  <data name="Account-LandingText2.Text" xml:space="preserve">
+    <value>大切なサウンドの紛失を防止</value>
+  </data>
+  <data name="Account-LandingText-Header.Text" xml:space="preserve">
+    <value>サウンドボードを保存してどこからでもアクセス</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Message" xml:space="preserve">
+    <value>インターネット接続を確認して、もう一度お試しください。</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Title" xml:space="preserve">
+    <value>ファイルのダウンロードエラー</value>
+  </data>
+  <data name="MoreButton-Volume.Text" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="MoreButton-Export.Text" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="ExportSoundsDialog-Title" xml:space="preserve">
+    <value>サウンドをエクスポート</value>
+  </data>
+  <data name="SaveAsZip" xml:space="preserve">
+    <value>ZIP ファイルとして保存</value>
+  </data>
+  <data name="ExportSoundsMessage" xml:space="preserve">
+    <value>サウンドをエクスポート中…</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-DeselectAll" xml:space="preserve">
+    <value>すべて選択解除</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-SelectAll" xml:space="preserve">
+    <value>すべて選択</value>
+  </data>
+  <data name="Github-Link.Content" xml:space="preserve">
+    <value>GitHub で UniversalSoundboard を見る</value>
+  </data>
+  <data name="PrivacyPolicy-Link.Content" xml:space="preserve">
+    <value>プライバシー ポリシー</value>
+  </data>
+  <data name="Drop-FileTypeNotSupported" xml:space="preserve">
+    <value>このファイル形式には対応していません</value>
+  </data>
+  <data name="AddSoundsMessage" xml:space="preserve">
+    <value>サウンドを追加中…</value>
+  </data>
+  <data name="DeleteSoundsMessage" xml:space="preserve">
+    <value>サウンドを削除中…</value>
+  </data>
+  <data name="SettingsEntry-ShowAcrylicBackground.Header" xml:space="preserve">
+    <value>透明効果</value>
+  </data>
+  <data name="Actions-Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="SetCategoriesDialog-Title" xml:space="preserve">
+    <value>「{0}」のカテゴリを設定</value>
+  </data>
+  <data name="SetCategoriesDialog-MultipleSounds-Title" xml:space="preserve">
+    <value>{0} 件のサウンドのカテゴリを設定</value>
+  </data>
+  <data name="SetCategoriesDialog-NoCategories" xml:space="preserve">
+    <value>＋ボタンをクリックして最初のカテゴリを追加しましょう。</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateAscending.Content" xml:space="preserve">
+    <value>作成日が古い順</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateDescending.Content" xml:space="preserve">
+    <value>作成日が新しい順</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-Custom.Content" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameAscending.Content" xml:space="preserve">
+    <value>名前の昇順</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameDescending.Content" xml:space="preserve">
+    <value>名前の降順</value>
+  </data>
+  <data name="SettingsEntry-SoundOrder.Header" xml:space="preserve">
+    <value>サウンドの並び順</value>
+  </data>
+  <data name="UpdateSoundsMessage" xml:space="preserve">
+    <value>サウンドを更新中…</value>
+  </data>
+  <data name="SettingsEntry-ShowListView.Header" xml:space="preserve">
+    <value>サウンドを一覧表示する</value>
+  </data>
+  <data name="CategoryOptionsFlyout-AddSubCategory" xml:space="preserve">
+    <value>サブカテゴリを追加</value>
+  </data>
+  <data name="NewCategoryDialog-SubCategory-Title" xml:space="preserve">
+    <value>新しいサブカテゴリ</value>
+  </data>
+  <data name="DeleteSoundsButton.Text" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="PlaySoundsButton.Text" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveDown" xml:space="preserve">
+    <value>下へ移動</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryAbove" xml:space="preserve">
+    <value>上のカテゴリに移動</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryBelow" xml:space="preserve">
+    <value>下のカテゴリに移動</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToParentCategory" xml:space="preserve">
+    <value>親カテゴリに移動</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveUp" xml:space="preserve">
+    <value>上へ移動</value>
+  </data>
+  <data name="StartMessageAddFirstSoundButton.Text" xml:space="preserve">
+    <value>最初のサウンドを追加</value>
+  </data>
+  <data name="StartMessageExistingSoundboardTitleTextBlock.Text" xml:space="preserve">
+    <value>すでにサウンドボードをお持ちですか？</value>
+  </data>
+  <data name="StartMessageImportExistingSoundboardButton.Text" xml:space="preserve">
+    <value>サウンドボードをインポート</value>
+  </data>
+  <data name="StartMessageLoginButton.Text" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="StartMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>UniversalSoundboard へようこそ！</value>
+  </data>
+  <data name="ImportSoundboardDialog-StartMessage-Text2" xml:space="preserve">
+    <value>サウンドボードのサイズによっては、インポートに時間がかかります。</value>
+  </data>
+  <data name="ImportMessage-0" xml:space="preserve">
+    <value>サウンドボードをインポート中</value>
+  </data>
+  <data name="MoreButton.Text" xml:space="preserve">
+    <value>その他のオプション</value>
+  </data>
+  <data name="NextButton.Text" xml:space="preserve">
+    <value>次の曲</value>
+  </data>
+  <data name="PauseButtonToolTip" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="PlayButtonToolTip" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="PreviousButton.Text" xml:space="preserve">
+    <value>前の曲</value>
+  </data>
+  <data name="RemoveButton.Text" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Blog-Link.Content" xml:space="preserve">
+    <value>ニュースと更新情報</value>
+  </data>
+  <data name="SettingsEntry-MultiSoundPlayback.Header" xml:space="preserve">
+    <value>複数のサウンドの同時再生を許可する</value>
+  </data>
+  <data name="SettingsEntry-LiveTile.Header" xml:space="preserve">
+    <value>ライブ タイル</value>
+  </data>
+  <data name="SettingsEntry-OpenMultipleSounds.Header" xml:space="preserve">
+    <value>複数のサウンドを同時に開けるようにする</value>
+  </data>
+  <data name="DeleteButton.Text" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="EditButton.Text" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="CategoryPlayAllButton.Text" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="CollapseButtonTooltip" xml:space="preserve">
+    <value>サウンドを非表示</value>
+  </data>
+  <data name="ExpandButtonTooltip" xml:space="preserve">
+    <value>サウンドを表示</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Properties" xml:space="preserve">
+    <value>プロパティ</value>
+  </data>
+  <data name="Actions-Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="PropertiesDialog-FileType" xml:space="preserve">
+    <value>ファイルの種類：</value>
+  </data>
+  <data name="PropertiesDialog-Name" xml:space="preserve">
+    <value>名前：</value>
+  </data>
+  <data name="PropertiesDialog-Size" xml:space="preserve">
+    <value>サイズ：</value>
+  </data>
+  <data name="Sizes-GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Sizes-KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Sizes-MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="PropertiesDialog-ImageSize" xml:space="preserve">
+    <value>画像サイズ：</value>
+  </data>
+  <data name="PropertiesDialog-ImageFileType" xml:space="preserve">
+    <value>画像ファイルの種類：</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Volume" xml:space="preserve">
+    <value>音量：</value>
+  </data>
+  <data name="EmptyCategoryMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>このカテゴリは空です…</value>
+  </data>
+  <data name="DownloadFilesDialog-Title" xml:space="preserve">
+    <value>ファイルをダウンロード中…</value>
+  </data>
+  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
+    <value>15 GB のオンライン ストレージ</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
+    <value>アプリの開発を支援</value>
+  </data>
+  <data name="Account-PlusCard-PriceTextBlock.Text" xml:space="preserve">
+    <value>月額 3 ユーロ</value>
+  </data>
+  <data name="AddSoundErrorDialog-Content" xml:space="preserve">
+    <value>サウンドを追加できませんでした。</value>
+  </data>
+  <data name="AddSoundErrorDialog-Title" xml:space="preserve">
+    <value>サウンドの追加エラー</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Content" xml:space="preserve">
+    <value>次のサウンドを追加できませんでした：{0}</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Title" xml:space="preserve">
+    <value>サウンドの追加エラー</value>
+  </data>
+  <data name="MoreButton-OutputDevice" xml:space="preserve">
+    <value>出力デバイス</value>
+  </data>
+  <data name="StandardOutputDevice" xml:space="preserve">
+    <value>既定の出力デバイス</value>
+  </data>
+  <data name="ResetButton.Content" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="OutputDeviceButtonToolTip.Text" xml:space="preserve">
+    <value>このサウンドは別のデバイスで再生中です。</value>
+  </data>
+  <data name="OutputDeviceFlyoutText.Text" xml:space="preserve">
+    <value>このサウンドは次のデバイスで再生中です：</value>
+  </data>
+  <data name="MoreButton-RepeatWithNumber" xml:space="preserve">
+    <value>リピート（{0}）</value>
+  </data>
+  <data name="MoreButton-OpenSoundSeparately.Text" xml:space="preserve">
+    <value>このサウンドを個別に開く</value>
+  </data>
+  <data name="Actions-Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Keys-Control" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Keys-Add" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="Keys-Delete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Keys-Divide" xml:space="preserve">
+    <value>除算</value>
+  </data>
+  <data name="Keys-Down" xml:space="preserve">
+    <value>下</value>
+  </data>
+  <data name="Keys-End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Keys-Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Keys-Insert" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Keys-Left" xml:space="preserve">
+    <value>左</value>
+  </data>
+  <data name="Keys-Multiply" xml:space="preserve">
+    <value>乗算</value>
+  </data>
+  <data name="Keys-PageDown" xml:space="preserve">
+    <value>PgDn</value>
+  </data>
+  <data name="Keys-PageUp" xml:space="preserve">
+    <value>PgUp</value>
+  </data>
+  <data name="Keys-Right" xml:space="preserve">
+    <value>右</value>
+  </data>
+  <data name="Keys-Subtract" xml:space="preserve">
+    <value>減算</value>
+  </data>
+  <data name="Keys-Up" xml:space="preserve">
+    <value>上</value>
+  </data>
+  <data name="PlaybackSpeed" xml:space="preserve">
+    <value>再生速度</value>
+  </data>
+  <data name="PlaybackSpeedButtonToolTip" xml:space="preserve">
+    <value>このサウンドは通常の {0} 倍の速度で再生されます。</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
+    <value>再生速度：</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+    <value>サウンドにショートカット キーを割り当てると、アプリ内で探さなくてもいつでも再生できます。</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
+    <value>サウンドにホットキーを割り当てる</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
+    <value>アプリ全体の出力デバイスと、開いているサウンドごとの出力デバイスを設定できます。</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
+    <value>複数の出力デバイスで同時に再生することもできます。</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
+    <value>出力デバイスを変更</value>
+  </data>
+  <data name="Actions-LearnMore" xml:space="preserve">
+    <value>詳細を見る</value>
+  </data>
+  <data name="Export-Image" xml:space="preserve">
+    <value>画像をエクスポート</value>
+  </data>
+  <data name="Export-Sound" xml:space="preserve">
+    <value>サウンドをエクスポート</value>
+  </data>
+  <data name="Actions-OpenFolder" xml:space="preserve">
+    <value>フォルダーを開く</value>
+  </data>
+  <data name="InAppNotification-ImageExportSuccessful" xml:space="preserve">
+    <value>画像をエクスポートしました</value>
+  </data>
+  <data name="InAppNotification-SoundExportSuccessful" xml:space="preserve">
+    <value>サウンドをエクスポートしました</value>
+  </data>
+  <data name="InAppNotification-SoundsExportSuccessful" xml:space="preserve">
+    <value>サウンドをエクスポートしました</value>
+  </data>
+  <data name="InAppNotification-SoundboardExport" xml:space="preserve">
+    <value>サウンドボードをエクスポート中…</value>
+  </data>
+  <data name="InAppNotification-SoundboardExportSuccessful" xml:space="preserve">
+    <value>サウンドボードをエクスポートしました</value>
+  </data>
+  <data name="InAppNotification-SoundboardImport" xml:space="preserve">
+    <value>サウンドボードをインポート中…</value>
+  </data>
+  <data name="InAppNotification-SoundboardImportSuccessful" xml:space="preserve">
+    <value>サウンドボードをインポートしました</value>
+  </data>
+  <data name="AddSoundsDialog-PrimaryButton" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="AddSoundsDialog-SelectFiles" xml:space="preserve">
+    <value>ファイルを選択</value>
+  </data>
+  <data name="AddSoundsDialog-Title" xml:space="preserve">
+    <value>サウンドを追加</value>
+  </data>
+  <data name="AddSoundsDialog-NoFilesSelected" xml:space="preserve">
+    <value>ファイルが選択されていません</value>
+  </data>
+  <data name="InAppNotification-AddSounds" xml:space="preserve">
+    <value>{1} 件中 {0} 件のサウンドを追加しました</value>
+  </data>
+  <data name="InAppNotification-AddSoundsSuccessful" xml:space="preserve">
+    <value>{0} 件のサウンドを追加しました</value>
+  </data>
+  <data name="Actions-ShowDetails" xml:space="preserve">
+    <value>詳細を表示</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} 件のサウンドを追加できませんでした</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorOneSound" xml:space="preserve">
+    <value>1 件のサウンドを追加できませんでした</value>
+  </data>
+  <data name="AddButton-Download.Text" xml:space="preserve">
+    <value>サウンドをダウンロード</value>
+  </data>
+  <data name="SoundDownloadDialog-Title" xml:space="preserve">
+    <value>サウンドをダウンロード</value>
+  </data>
+  <data name="SoundDownloadDialog-Description" xml:space="preserve">
+    <value>ウェブから直接サウンドをダウンロードできます。下にリンクを入力してください。</value>
+  </data>
+  <data name="SoundDownloadDialog-RetrievingInfo" xml:space="preserve">
+    <value>情報を取得中…</value>
+  </data>
+  <data name="SoundDownloadDialog-UrlTextBoxPlaceholder" xml:space="preserve">
+    <value>音声または動画のリンク</value>
+  </data>
+  <data name="InAppNotification-DownloadSound" xml:space="preserve">
+    <value>サウンドをダウンロード中…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundSuccessful" xml:space="preserve">
+    <value>サウンドをダウンロードしました</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundError" xml:space="preserve">
+    <value>サウンドをダウンロードできませんでした</value>
+  </data>
+  <data name="SoundDownloadDialog-DefaultSoundName" xml:space="preserve">
+    <value>ダウンロードしたサウンド</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>ファイル名</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>ファイル サイズ</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>ファイルの種類</value>
+  </data>
+  <data name="InAppNotification-DownloadSounds" xml:space="preserve">
+    <value>サウンドをダウンロード中（{1} 件中 {0} 件目）…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsSuccessful" xml:space="preserve">
+    <value>{0} 件のサウンドをダウンロードしました</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Description" xml:space="preserve">
+    <value>次のサウンドをダウンロードできませんでした：</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Title" xml:space="preserve">
+    <value>サウンドのダウンロードエラー</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} 件のサウンドをダウンロードできませんでした</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorOneSound" xml:space="preserve">
+    <value>1 件のサウンドをダウンロードできませんでした</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsPlaylistError" xml:space="preserve">
+    <value>プレイリストの読み込みに失敗しました。インターネット接続を確認してください。</value>
+  </data>
+  <data name="SoundDownloadDialog-CreateCategoryForPlaylist" xml:space="preserve">
+    <value>プレイリスト用のカテゴリを作成</value>
+  </data>
+  <data name="LocalFileButtonToolTip.Text" xml:space="preserve">
+    <value>このサウンドはローカル ファイルです</value>
+  </data>
+  <data name="LocalFileFlyoutAddButton.Content" xml:space="preserve">
+    <value>サウンドボードに追加</value>
+  </data>
+  <data name="LocalFileFlyoutText.Text" xml:space="preserve">
+    <value>このサウンドはサウンドボードに含まれていないローカル ファイルです。</value>
+  </data>
+  <data name="SettingsEntry-CreateIssueButton.Content" xml:space="preserve">
+    <value>GitHub で Issue を作成</value>
+  </data>
+  <data name="SettingsEntry-FeedbackHeader.Text" xml:space="preserve">
+    <value>不具合の報告や機能のご要望はありますか？</value>
+  </data>
+  <data name="SettingsEntry-ReviewButton.Content" xml:space="preserve">
+    <value>レビューを書く</value>
+  </data>
+  <data name="SettingsEntry-ReviewHeader.Text" xml:space="preserve">
+    <value>UniversalSoundboard は気に入りましたか？</value>
+  </data>
+  <data name="SettingsEntry-SendFeedbackButton.Content" xml:space="preserve">
+    <value>フィードバックを送信</value>
+  </data>
+  <data name="SettingsHeader-About.Text" xml:space="preserve">
+    <value>このアプリについて</value>
+  </data>
+  <data name="SettingsEntry-ImportExportDescription.Text" xml:space="preserve">
+    <value>サウンドボードをアプリの外に保存して、別のデバイスでも使用できます。</value>
+  </data>
+  <data name="NewCategoryDialog-NewCategoryTextBoxPlaceholder" xml:space="preserve">
+    <value>カテゴリ名</value>
+  </data>
+  <data name="RenameSoundDialog-RenameSoundTextBoxPlaceholder" xml:space="preserve">
+    <value>サウンド名</value>
+  </data>
+  <data name="InAppNotification-Sync" xml:space="preserve">
+    <value>データをダウンロード中です。しばらくお待ちください…</value>
+  </data>
+  <data name="Actions-WriteReview" xml:space="preserve">
+    <value>レビューを書く</value>
+  </data>
+  <data name="InAppNotification-WriteReview" xml:space="preserve">
+    <value>UniversalSoundboard は気に入りましたか？</value>
+  </data>
+  <data name="InAppNotification-AddSoundSuccessful" xml:space="preserve">
+    <value>サウンドを追加しました</value>
+  </data>
+  <data name="Drop-AlreadyAddingSounds" xml:space="preserve">
+    <value>すでにサウンドを追加中です</value>
+  </data>
+  <data name="UpgradeErrorDialog-Message" xml:space="preserve">
+    <value>インターネット接続を確認して、もう一度お試しください。</value>
+  </data>
+  <data name="UpgradeErrorDialog-Title" xml:space="preserve">
+    <value>エラーが発生しました</value>
+  </data>
+  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
+    <value>サブスクリプションを管理</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
+    <value>サウンドを再生するにはオーディオ デバイスを接続してください。</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Title" xml:space="preserve">
+    <value>オーディオ デバイスが見つかりません</value>
+  </data>
+  <data name="OutputDeviceButton.Text" xml:space="preserve">
+    <value>出力デバイス</value>
+  </data>
+  <data name="AddButton-SoundFiles.Text" xml:space="preserve">
+    <value>ファイルを選択</value>
+  </data>
+  <data name="SoundRecorderPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>サウンド レコーダー - UniversalSoundboard</value>
+  </data>
+  <data name="SoundRecorder-Title" xml:space="preserve">
+    <value>サウンド レコーダー</value>
+  </data>
+  <data name="StartRecording" xml:space="preserve">
+    <value>録音開始</value>
+  </data>
+  <data name="StopRecording" xml:space="preserve">
+    <value>録音停止</value>
+  </data>
+  <data name="InputDeviceComboBox.PlaceholderText" xml:space="preserve">
+    <value>入力デバイスを選択</value>
+  </data>
+  <data name="Recording" xml:space="preserve">
+    <value>録音 {0}</value>
+  </data>
+  <data name="AddToSoundboardButton.Text" xml:space="preserve">
+    <value>サウンドボードに追加</value>
+  </data>
+  <data name="Actions-Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Actions-Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Message" xml:space="preserve">
+    <value>この録音を削除しますか？</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Title" xml:space="preserve">
+    <value>「{0}」を削除しますか？</value>
+  </data>
+  <data name="AddRecordedSoundToSoundboardDialog-Title" xml:space="preserve">
+    <value>サウンドボードに追加</value>
+  </data>
+  <data name="Actions-CloseWindow" xml:space="preserve">
+    <value>ウィンドウを閉じる</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Message" xml:space="preserve">
+    <value>よろしいですか？保存していない録音はすべて失われます。</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Title" xml:space="preserve">
+    <value>サウンド レコーダーを閉じる</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Description" xml:space="preserve">
+    <value>このサウンドを個別に再生するときに次の設定が適用されます。</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Title" xml:space="preserve">
+    <value>「{0}」の既定の設定</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-DefaultSettings" xml:space="preserve">
+    <value>既定の設定</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Repetitions" xml:space="preserve">
+    <value>繰り返し回数：</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Hotkeys" xml:space="preserve">
+    <value>ホットキー</value>
+  </data>
+  <data name="HotkeysDialog-Title" xml:space="preserve">
+    <value>「{0}」のホットキー</value>
+  </data>
+  <data name="HotkeysDialog-Description" xml:space="preserve">
+    <value>次のいずれかのキーの組み合わせを押すと、このサウンドが再生されます。</value>
+  </data>
+  <data name="HotkeysDialog-FlyoutText" xml:space="preserve">
+    <value>キーの組み合わせを押してください</value>
+  </data>
+  <data name="HotkeyItem-RemoveButtonTooltip.Text" xml:space="preserve">
+    <value>ホットキーを削除</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-OutputDevice" xml:space="preserve">
+    <value>出力デバイス：</value>
+  </data>
+  <data name="Actions-ContinueDownload" xml:space="preserve">
+    <value>ダウンロードを再開</value>
+  </data>
+  <data name="Actions-StopDownload" xml:space="preserve">
+    <value>ダウンロードを停止</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Message" xml:space="preserve">
+    <value>プレイリストのダウンロードをキャンセルしますか？</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Title" xml:space="preserve">
+    <value>プレイリストのダウンロードをキャンセル</value>
+  </data>
+  <data name="Actions-DeselectAll" xml:space="preserve">
+    <value>すべて選択解除</value>
+  </data>
+  <data name="Actions-SelectAll" xml:space="preserve">
+    <value>すべて選択</value>
+  </data>
+  <data name="SoundDownloadDialog-SelectedSounds" xml:space="preserve">
+    <value>{1} 件中 {0} 件のサウンドを選択中</value>
+  </data>
+  <data name="SoundDownloadDialog-DescriptionLink" xml:space="preserve">
+    <value>サウンドのダウンロードについて</value>
+  </data>
+  <data name="InAppNotification-ContinuePlaylistDownload" xml:space="preserve">
+    <value>前回のプレイリストのダウンロードが中断されました。再開しますか？</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Message" xml:space="preserve">
+    <value>アプリを最小化すると録音できません。</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Title" xml:space="preserve">
+    <value>録音中はこのウィンドウを開いたままにしてください。</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Repetitions" xml:space="preserve">
+    <value>繰り返し回数：</value>
+  </data>
+  <data name="UntitledSound" xml:space="preserve">
+    <value>無題のサウンド</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys.Header" xml:space="preserve">
+    <value>ホットキー</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys-NoHotkeysTextBlock.Text" xml:space="preserve">
+    <value>ホットキーが登録されていません。</value>
+  </data>
+  <data name="RetryDownloadButton.Text" xml:space="preserve">
+    <value>ダウンロードを再試行</value>
+  </data>
+  <data name="ToolsButton.Text" xml:space="preserve">
+    <value>ツール</value>
+  </data>
+  <data name="ToolsButton-SoundRecorder.Text" xml:space="preserve">
+    <value>サウンド レコーダー</value>
+  </data>
+  <data name="ToolsButton-EffectManager.Text" xml:space="preserve">
+    <value>エフェクト管理</value>
+  </data>
+  <data name="EffectManager-Title" xml:space="preserve">
+    <value>エフェクト管理</value>
+  </data>
+  <data name="EffectManagerPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>エフェクト管理 - UniversalSoundboard</value>
+  </data>
+  <data name="EffectManagerPage-DecayTextBlock.Text" xml:space="preserve">
+    <value>減衰時間（秒）</value>
+  </data>
+  <data name="EffectManagerPage-DelayTextBlock.Text" xml:space="preserve">
+    <value>遅延（ミリ秒）</value>
+  </data>
+  <data name="EffectManagerPage-DurationTextBlock.Text" xml:space="preserve">
+    <value>長さ（ミリ秒）</value>
+  </data>
+  <data name="EffectManagerPage-LoudnessTextBlock.Text" xml:space="preserve">
+    <value>ラウドネス</value>
+  </data>
+  <data name="PropertiesDialog-Source" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Description" xml:space="preserve">
+    <value>サウンドを追加するカテゴリを選択してください。</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Title" xml:space="preserve">
+    <value>サウンドボードに追加</value>
+  </data>
+  <data name="PublishSoundsButton.Text" xml:space="preserve">
+    <value>サウンドを公開</value>
+  </data>
+  <data name="Actions-Login" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Intro" xml:space="preserve">
+    <value>自作の音楽、面白い録音、雰囲気のある環境音など、あなたならではのサウンドをコミュニティで共有しましょう！</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Title" xml:space="preserve">
+    <value>✨ オリジナルのサウンドを公開しよう！</value>
+  </data>
+  <data name="SelectSoundButton.Text" xml:space="preserve">
+    <value>サウンドを選択</value>
+  </data>
+  <data name="Actions-Select" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="SoundSelectionDialog-Title" xml:space="preserve">
+    <value>サウンドを選択してください</value>
+  </data>
+  <data name="SoundSelectionDialog-FilterAutoSuggestBox-Placeholder" xml:space="preserve">
+    <value>サウンドを絞り込む</value>
+  </data>
+  <data name="MyProfileButton.Text" xml:space="preserve">
+    <value>マイプロフィール</value>
+  </data>
+  <data name="PublishSoundPage-FilterAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>サウンドを絞り込む</value>
+  </data>
+  <data name="PublishSoundPage-PublishButton.Content" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionRichEditBox.PlaceholderText" xml:space="preserve">
+    <value>サウンドの説明を入力してください。</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionTextBlock.Text" xml:space="preserve">
+    <value>サウンドに短い説明を追加してください。</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBlock.Text" xml:space="preserve">
+    <value>サウンドに名前を付けてください。</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBox.PlaceholderText" xml:space="preserve">
+    <value>サウンド名</value>
+  </data>
+  <data name="PublishSoundPage-SoundSelectionDescriptionTextBlock.Text" xml:space="preserve">
+    <value>サウンドボードから公開するサウンドを選択してください。</value>
+  </data>
+  <data name="PublishSoundPage-TitleTextBlock.Text" xml:space="preserve">
+    <value>サウンドを公開</value>
+  </data>
+  <data name="Store-Title" xml:space="preserve">
+    <value>サウンドカタログ</value>
+  </data>
+  <data name="StoreMenuItem.Content" xml:space="preserve">
+    <value>サウンドカタログ</value>
+  </data>
+  <data name="StorePage-RecentlyAddedSoundsTextBlock.Text" xml:space="preserve">
+    <value>最近追加されたサウンド</value>
+  </data>
+  <data name="StorePage-SoundsOfTheDayTextBlock.Text" xml:space="preserve">
+    <value>今日のサウンド</value>
+  </data>
+  <data name="StoreProfilePage-PublishButton.Content" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
+    <value>タグ</value>
+  </data>
+  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>サウンドを検索</value>
+  </data>
+  <data name="LoadMoreButton.Content" xml:space="preserve">
+    <value>さらに読み込む</value>
+  </data>
+  <data name="StoreProfilePage-NumberOfSounds" xml:space="preserve">
+    <value>サウンド {0} 件</value>
+  </data>
+  <data name="StoreSoundPage-AddToSoundboardTextBlock.Text" xml:space="preserve">
+    <value>サウンドボードに追加</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.Header" xml:space="preserve">
+    <value>このサウンドのタグを 10 個まで選択してください。</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.PlaceholderText" xml:space="preserve">
+    <value>タグを入力</value>
+  </data>
+  <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
+    <value>サウンドを公開中…</value>
+  </data>
+  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+    <value>サウンドが見つかりません</value>
+  </data>
+  <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">
+    <value>プロフィールを編集</value>
+  </data>
+  <data name="StoreSoundPage-DeleteSound" xml:space="preserve">
+    <value>サウンドを削除中…</value>
+  </data>
+  <data name="EditSoundDialog-Title" xml:space="preserve">
+    <value>サウンドを編集</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionHeader" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionPlaceholder" xml:space="preserve">
+    <value>サウンドの説明を入力してください。</value>
+  </data>
+  <data name="EditSoundDialog-NameHeader" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="EditSoundDialog-NamePlaceholder" xml:space="preserve">
+    <value>サウンド名</value>
+  </data>
+  <data name="EditSoundDialog-TagsHeader" xml:space="preserve">
+    <value>タグ</value>
+  </data>
+  <data name="EditSoundDialog-TagsPlaceholder" xml:space="preserve">
+    <value>タグを入力</value>
+  </data>
+  <data name="StoreSoundPage-UpdateSound" xml:space="preserve">
+    <value>サウンドを更新中…</value>
+  </data>
+  <data name="PromoteButton.Text" xml:space="preserve">
+    <value>宣伝する</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Head" xml:space="preserve">
+    <value>注目度をアップ</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Text" xml:space="preserve">
+    <value>：タップするだけで、サウンドがホームページに 3 日間掲載され、多くの人の目に留まります。</value>
+  </data>
+  <data name="StartSoundPromotionDialog-HowItWorks" xml:space="preserve">
+    <value>仕組み</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Intro" xml:space="preserve">
+    <value>自信作を世界に届けませんか？新しいプロモーション機能で、より多くの人に聴いてもらいましょう！🚀</value>
+  </data>
+  <data name="StartSoundPromotionDialog-PrimaryButton" xml:space="preserve">
+    <value>プロモーションを開始</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Head" xml:space="preserve">
+    <value>リスナーを増やす</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Text" xml:space="preserve">
+    <value>：初心者も経験者も、UniversalSoundboard のサウンドカタログで新しいリスナーに出会えます。</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Title" xml:space="preserve">
+    <value>🎉 サウンドを宣伝して注目を集めよう！</value>
+  </data>
+  <data name="StoreSoundPage-CreateSoundPromotionTitle" xml:space="preserve">
+    <value>サウンドの 3 日間のプロモーション</value>
+  </data>
+  <data name="StoreProfilePage-NoSoundsTextBlock.Text" xml:space="preserve">
+    <value>公開したサウンドはありません</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Head" xml:space="preserve">
+    <value>手軽にサウンドを共有</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Text" xml:space="preserve">
+    <value>：同じ趣味を持つ仲間と簡単にサウンドを共有できます。</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-HowItWorks" xml:space="preserve">
+    <value>できることが広がります</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Head" xml:space="preserve">
+    <value>プロフィールを作成</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Text" xml:space="preserve">
+    <value>：これまでの作品をプロフィールで紹介しましょう。</value>
+  </data>
+  <data name="Actions-Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="ReportSoundDialog-Description" xml:space="preserve">
+    <value>このサウンドが不適切で削除すべき場合はお知らせください。</value>
+  </data>
+  <data name="ReportSoundDialog-DescriptionBox-Placeholder" xml:space="preserve">
+    <value>このサウンドにはどのような問題がありますか？</value>
+  </data>
+  <data name="ReportSoundDialog-Title" xml:space="preserve">
+    <value>サウンドを報告</value>
+  </data>
+  <data name="StoreSoundPage-MoreButton-ReportMenuFlyoutItem.Text" xml:space="preserve">
+    <value>報告</value>
+  </data>
+  <data name="ShareButton.Text" xml:space="preserve">
+    <value>共有</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>usd</value>
+  </data>
+  <data name="EffectManagerPage-FactorTextBlock.Text" xml:space="preserve">
+    <value>係数</value>
+  </data>
+  <data name="EffectManagerPage-EchoTextBlock.Text" xml:space="preserve">
+    <value>エコー</value>
+  </data>
+  <data name="EffectManagerPage-FadeInTextBlock.Text" xml:space="preserve">
+    <value>フェードイン</value>
+  </data>
+  <data name="EffectManagerPage-FadeOutTextBlock.Text" xml:space="preserve">
+    <value>フェードアウト</value>
+  </data>
+  <data name="EffectManagerPage-LimiterTextBlock.Text" xml:space="preserve">
+    <value>リミッター</value>
+  </data>
+  <data name="EffectManagerPage-PitchShiftTextBlock.Text" xml:space="preserve">
+    <value>ピッチ</value>
+  </data>
+  <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
+    <value>リバーブ</value>
+  </data>
+  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
+    <value>サウンドボード全体または個々のサウンドの出力デバイスを変更できます。</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
+    <value>お気に入りのサウンドにホットキーを割り当てると、キーを押すだけですぐに再生できます。</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
+    <value>今後追加されるすべての Plus 機能をリリース直後から利用できます。</value>
+  </data>
+  <data name="UpgradePlusContentDialog-DavPlusButton.Content" xml:space="preserve">
+    <value>dav Plus で月額 3 ユーロ</value>
+  </data>
+  <data name="UpgradePlusContentDialog-IntroTextBlock.Text" xml:space="preserve">
+    <value>限定機能でサウンドボードをもっと便利に！</value>
+  </data>
+  <data name="UpgradePlusContentDialog-OrTextBlock.Text" xml:space="preserve">
+    <value>または</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PriceButtonText" xml:space="preserve">
+    <value>{0} で無期限に利用</value>
+  </data>
+  <data name="ManageOutputDevices" xml:space="preserve">
+    <value>出力デバイスを管理</value>
+  </data>
+  <data name="OutputDevicesDialog-Title" xml:space="preserve">
+    <value>出力デバイス</value>
+  </data>
+  <data name="OutputDevicesDialog-AllowMultipleOutputDevices" xml:space="preserve">
+    <value>複数の出力デバイスを許可する</value>
+  </data>
+  <data name="StoreLoadError.Text" xml:space="preserve">
+    <value>一部のコンテンツを読み込めませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="StoreRetryButton.Content" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>ja-JP</value>
+  </data>
+</root>

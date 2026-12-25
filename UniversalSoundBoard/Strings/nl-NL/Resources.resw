@@ -1,0 +1,1335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddButton-Category.Text" xml:space="preserve">
+    <value>Categorie toevoegen</value>
+  </data>
+  <data name="AddButton-Sound.Text" xml:space="preserve">
+    <value>Geluiden toevoegen</value>
+  </data>
+  <data name="AllSounds" xml:space="preserve">
+    <value>Alle geluiden</value>
+  </data>
+  <data name="Actions-Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="DeleteCategoryDialog-Content" xml:space="preserve">
+    <value>Wil je de categorie verwijderen? Al je geluiden blijven behouden.</value>
+  </data>
+  <data name="DeleteCategoryDialog-Title" xml:space="preserve">
+    <value>‘{0}’ verwijderen</value>
+  </data>
+  <data name="DeleteSoundDialog-Content" xml:space="preserve">
+    <value>Wil je dit geluid verwijderen?</value>
+  </data>
+  <data name="DeleteSoundDialog-Title" xml:space="preserve">
+    <value>‘{0}’ verwijderen</value>
+  </data>
+  <data name="DeleteSoundsDialog-Content" xml:space="preserve">
+    <value>Weet je het zeker?</value>
+  </data>
+  <data name="DeleteSoundsDialog-Title" xml:space="preserve">
+    <value>Geluiden verwijderen</value>
+  </data>
+  <data name="Drop" xml:space="preserve">
+    <value>Zet hier neer om geluiden toe te voegen</value>
+  </data>
+  <data name="EditCategoryDialog-Title" xml:space="preserve">
+    <value>Categorie bewerken</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="MoreButton-SetCategories.Text" xml:space="preserve">
+    <value>Categorieën toewijzen</value>
+  </data>
+  <data name="NewCategoryDialog-PrimaryButton" xml:space="preserve">
+    <value>Maken</value>
+  </data>
+  <data name="NewCategoryDialog-Title" xml:space="preserve">
+    <value>Nieuwe categorie</value>
+  </data>
+  <data name="PlaySoundsSimultaneously" xml:space="preserve">
+    <value>Tegelijk afspelen</value>
+  </data>
+  <data name="PlaySoundsSuccessively" xml:space="preserve">
+    <value>Na elkaar afspelen</value>
+  </data>
+  <data name="RenameSoundDialog-PrimaryButton" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="RenameSoundDialog-Title" xml:space="preserve">
+    <value>Naam wijzigen</value>
+  </data>
+  <data name="Search.PlaceholderText" xml:space="preserve">
+    <value>Geluiden zoeken</value>
+  </data>
+  <data name="Settings-Title" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Categories" xml:space="preserve">
+    <value>Categorieën</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetImage" xml:space="preserve">
+    <value>Afbeelding instellen</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Delete" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Rename" xml:space="preserve">
+    <value>Naam wijzigen</value>
+  </data>
+  <data name="MoreButton-Cast.Text" xml:space="preserve">
+    <value>Casten naar apparaat</value>
+  </data>
+  <data name="MoreButton-Repeat" xml:space="preserve">
+    <value>Herhalen</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-SetFavourite" xml:space="preserve">
+    <value>Aan favorieten toevoegen</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-UnsetFavourite" xml:space="preserve">
+    <value>Uit favorieten verwijderen</value>
+  </data>
+  <data name="FavouritesPivotHeader.Header" xml:space="preserve">
+    <value>Favorieten</value>
+  </data>
+  <data name="SoundsPivotHeader.Header" xml:space="preserve">
+    <value>Geluiden</value>
+  </data>
+  <data name="SettingsEntry-ShowCategoriesIcons.Header" xml:space="preserve">
+    <value>Categoriepictogrammen bij elk geluid tonen</value>
+  </data>
+  <data name="SettingsHeader-Data.Text" xml:space="preserve">
+    <value>Gegevens</value>
+  </data>
+  <data name="SettingsHeader-Design.Text" xml:space="preserve">
+    <value>Vormgeving</value>
+  </data>
+  <data name="SettingsHeader-General.Text" xml:space="preserve">
+    <value>Algemeen</value>
+  </data>
+  <data name="SettingsSoundBoardSize" xml:space="preserve">
+    <value>Je soundboard neemt {0} in beslag.</value>
+  </data>
+  <data name="SettingsEntry-ShowSoundsPivot.Header" xml:space="preserve">
+    <value>Tabblad Favorieten tonen</value>
+  </data>
+  <data name="SettingsEntry-ExportDataButton.Content" xml:space="preserve">
+    <value>Soundboard exporteren</value>
+  </data>
+  <data name="SettingsEntry-ImportDataButton.Content" xml:space="preserve">
+    <value>Soundboard importeren</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Exporteer je soundboard als back-up of om je geluiden op een ander apparaat te importeren.
+
+Kies de map waarin je het bestand wilt opslaan.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Text2" xml:space="preserve">
+    <value>Je kunt de app blijven gebruiken, maar sluit deze pas als het proces is voltooid.
+Dit kan even duren, afhankelijk van de grootte van je soundboard.</value>
+  </data>
+  <data name="ExportSoundboardDialog-Title" xml:space="preserve">
+    <value>Soundboard exporteren</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Importeren</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text1" xml:space="preserve">
+    <value>Je kunt een bestaand soundboard importeren. Kies het bestand dat je bij het exporteren hebt gemaakt.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Text2" xml:space="preserve">
+    <value>De nieuwe geluiden worden aan dit soundboard toegevoegd.
+
+Je kunt de app blijven gebruiken, maar sluit deze pas als het proces is voltooid.
+Dit kan even duren, afhankelijk van de bestandsgrootte.</value>
+  </data>
+  <data name="ImportSoundboardDialog-Title" xml:space="preserve">
+    <value>Soundboard importeren</value>
+  </data>
+  <data name="ExportImportMessage-TidyUp" xml:space="preserve">
+    <value>Opruimen…</value>
+  </data>
+  <data name="ExportMessage-1" xml:space="preserve">
+    <value>Mappen maken…</value>
+  </data>
+  <data name="ExportMessage-2" xml:space="preserve">
+    <value>Bestanden verzamelen…</value>
+  </data>
+  <data name="ExportMessage-3" xml:space="preserve">
+    <value>Zipbestand maken…</value>
+  </data>
+  <data name="ExportMessage-4" xml:space="preserve">
+    <value>Zipbestand verplaatsen…</value>
+  </data>
+  <data name="ImportMessage-1" xml:space="preserve">
+    <value>Zipbestand kopiëren…</value>
+  </data>
+  <data name="ImportMessage-2" xml:space="preserve">
+    <value>Soundboard uitpakken…</value>
+  </data>
+  <data name="ImportMessage-3" xml:space="preserve">
+    <value>Nieuwe geluiden toevoegen…</value>
+  </data>
+  <data name="MoreButton-Cancel.Text" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="AddButton.Text" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="SearchButton.Text" xml:space="preserve">
+    <value>Geluiden zoeken</value>
+  </data>
+  <data name="SelectButton.Text" xml:space="preserve">
+    <value>Selecteren</value>
+  </data>
+  <data name="VolumeButton.Text" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-PrimaryButton" xml:space="preserve">
+    <value>Afspelen</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Title" xml:space="preserve">
+    <value>Geluiden na elkaar afspelen</value>
+  </data>
+  <data name="Shuffle" xml:space="preserve">
+    <value>Willekeurig afspelen</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Dark.Content" xml:space="preserve">
+    <value>Donker</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-Light.Content" xml:space="preserve">
+    <value>Licht</value>
+  </data>
+  <data name="SettingsEntry-ThemeComboBox-System.Content" xml:space="preserve">
+    <value>Windows-standaard</value>
+  </data>
+  <data name="SettingsEntry-Theme.Header" xml:space="preserve">
+    <value>App-thema</value>
+  </data>
+  <data name="ShareTarget-AddButton.Content" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="ShareTarget-SelectCategoryTextBlock.Text" xml:space="preserve">
+    <value>Selecteer de categorieën waaraan je de geluiden wilt toevoegen.</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Delen</value>
+  </data>
+  <data name="MoreButton-Share.Text" xml:space="preserve">
+    <value>Delen</value>
+  </data>
+  <data name="ShareDialog-MultipleSounds" xml:space="preserve">
+    <value>Meerdere geluiden</value>
+  </data>
+  <data name="ShareDialog-Error" xml:space="preserve">
+    <value>De geluiden konden niet worden voorbereid om te delen. Probeer het opnieuw.</value>
+  </data>
+  <data name="ShareDialog-Title" xml:space="preserve">
+    <value>Gedeeld met UniversalSoundboard</value>
+  </data>
+  <data name="SettingsEntry-SavePlayingSounds.Header" xml:space="preserve">
+    <value>Geopende geluiden onthouden</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Aan Start vastmaken</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Van Start losmaken</value>
+  </data>
+  <data name="Account-UpgradeLink.Content" xml:space="preserve">
+    <value>Meer nodig?</value>
+  </data>
+  <data name="Account-Title" xml:space="preserve">
+    <value>Je account</value>
+  </data>
+  <data name="LoginButton.Content" xml:space="preserve">
+    <value>Aanmelden</value>
+  </data>
+  <data name="Account-GetStartedButton.Content" xml:space="preserve">
+    <value>Aan de slag</value>
+  </data>
+  <data name="Account-UsedStorage" xml:space="preserve">
+    <value>{0} van {1} gebruikt</value>
+  </data>
+  <data name="Account-LogoutMessage" xml:space="preserve">
+    <value>Wil je je afmelden?</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Afmelden</value>
+  </data>
+  <data name="LogoutButton.Content" xml:space="preserve">
+    <value>Afmelden</value>
+  </data>
+  <data name="Account-LandingText1.Text" xml:space="preserve">
+    <value>Gebruik hetzelfde soundboard op al je apparaten</value>
+  </data>
+  <data name="Account-LandingText2.Text" xml:space="preserve">
+    <value>Voorkom dat je geluiden verloren gaan</value>
+  </data>
+  <data name="Account-LandingText-Header.Text" xml:space="preserve">
+    <value>Sla je soundboard op en open het overal</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Message" xml:space="preserve">
+    <value>Controleer je internetverbinding en probeer het opnieuw.</value>
+  </data>
+  <data name="DownloadFileErrorDialog-Title" xml:space="preserve">
+    <value>Fout bij het downloaden van het bestand</value>
+  </data>
+  <data name="MoreButton-Volume.Text" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Exporteren</value>
+  </data>
+  <data name="MoreButton-Export.Text" xml:space="preserve">
+    <value>Exporteren</value>
+  </data>
+  <data name="ExportSoundsDialog-Title" xml:space="preserve">
+    <value>Geluiden exporteren</value>
+  </data>
+  <data name="SaveAsZip" xml:space="preserve">
+    <value>Opslaan als zipbestand</value>
+  </data>
+  <data name="ExportSoundsMessage" xml:space="preserve">
+    <value>Geluiden exporteren…</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-DeselectAll" xml:space="preserve">
+    <value>Selectie opheffen</value>
+  </data>
+  <data name="MoreButton_SelectAllFlyout-SelectAll" xml:space="preserve">
+    <value>Alles selecteren</value>
+  </data>
+  <data name="Github-Link.Content" xml:space="preserve">
+    <value>UniversalSoundboard op GitHub</value>
+  </data>
+  <data name="PrivacyPolicy-Link.Content" xml:space="preserve">
+    <value>Privacybeleid</value>
+  </data>
+  <data name="Drop-FileTypeNotSupported" xml:space="preserve">
+    <value>Dit bestandstype wordt niet ondersteund</value>
+  </data>
+  <data name="AddSoundsMessage" xml:space="preserve">
+    <value>Geluiden toevoegen…</value>
+  </data>
+  <data name="DeleteSoundsMessage" xml:space="preserve">
+    <value>Geluiden verwijderen…</value>
+  </data>
+  <data name="SettingsEntry-ShowAcrylicBackground.Header" xml:space="preserve">
+    <value>Transparantie-effecten</value>
+  </data>
+  <data name="Actions-Save" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="SetCategoriesDialog-Title" xml:space="preserve">
+    <value>Categorieën toewijzen aan ‘{0}’</value>
+  </data>
+  <data name="SetCategoriesDialog-MultipleSounds-Title" xml:space="preserve">
+    <value>Categorieën toewijzen aan {0} geluiden</value>
+  </data>
+  <data name="SetCategoriesDialog-NoCategories" xml:space="preserve">
+    <value>Klik op de plusknop om je eerste categorie toe te voegen.</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateAscending.Content" xml:space="preserve">
+    <value>Aanmaakdatum, oudste eerst</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-CreationDateDescending.Content" xml:space="preserve">
+    <value>Aanmaakdatum, nieuwste eerst</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-Custom.Content" xml:space="preserve">
+    <value>Aangepast</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameAscending.Content" xml:space="preserve">
+    <value>Naam, A → Z</value>
+  </data>
+  <data name="SettingsEntry-SoundOrderComboBox-NameDescending.Content" xml:space="preserve">
+    <value>Naam, Z → A</value>
+  </data>
+  <data name="SettingsEntry-SoundOrder.Header" xml:space="preserve">
+    <value>Volgorde van geluiden</value>
+  </data>
+  <data name="UpdateSoundsMessage" xml:space="preserve">
+    <value>Geluiden bijwerken…</value>
+  </data>
+  <data name="SettingsEntry-ShowListView.Header" xml:space="preserve">
+    <value>Geluiden als lijst weergeven</value>
+  </data>
+  <data name="CategoryOptionsFlyout-AddSubCategory" xml:space="preserve">
+    <value>Subcategorie toevoegen</value>
+  </data>
+  <data name="NewCategoryDialog-SubCategory-Title" xml:space="preserve">
+    <value>Nieuwe subcategorie</value>
+  </data>
+  <data name="DeleteSoundsButton.Text" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="PlaySoundsButton.Text" xml:space="preserve">
+    <value>Afspelen</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position" xml:space="preserve">
+    <value>Positie</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveDown" xml:space="preserve">
+    <value>Omlaag</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryAbove" xml:space="preserve">
+    <value>Naar bovenstaande categorie</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToCategoryBelow" xml:space="preserve">
+    <value>Naar onderstaande categorie</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveToParentCategory" xml:space="preserve">
+    <value>Naar bovenliggende categorie</value>
+  </data>
+  <data name="CategoryOptionsFlyout-Position-MoveUp" xml:space="preserve">
+    <value>Omhoog</value>
+  </data>
+  <data name="StartMessageAddFirstSoundButton.Text" xml:space="preserve">
+    <value>Voeg je eerste geluid toe</value>
+  </data>
+  <data name="StartMessageExistingSoundboardTitleTextBlock.Text" xml:space="preserve">
+    <value>Heb je al een soundboard?</value>
+  </data>
+  <data name="StartMessageImportExistingSoundboardButton.Text" xml:space="preserve">
+    <value>Een soundboard importeren</value>
+  </data>
+  <data name="StartMessageLoginButton.Text" xml:space="preserve">
+    <value>Aanmelden</value>
+  </data>
+  <data name="StartMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Welkom bij UniversalSoundboard!</value>
+  </data>
+  <data name="ImportSoundboardDialog-StartMessage-Text2" xml:space="preserve">
+    <value>Het importeren kan even duren, afhankelijk van de grootte van je soundboard.</value>
+  </data>
+  <data name="ImportMessage-0" xml:space="preserve">
+    <value>Je soundboard importeren</value>
+  </data>
+  <data name="MoreButton.Text" xml:space="preserve">
+    <value>Meer opties</value>
+  </data>
+  <data name="NextButton.Text" xml:space="preserve">
+    <value>Volgend nummer</value>
+  </data>
+  <data name="PauseButtonToolTip" xml:space="preserve">
+    <value>Pauzeren</value>
+  </data>
+  <data name="PlayButtonToolTip" xml:space="preserve">
+    <value>Afspelen</value>
+  </data>
+  <data name="PreviousButton.Text" xml:space="preserve">
+    <value>Vorig nummer</value>
+  </data>
+  <data name="RemoveButton.Text" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Blog-Link.Content" xml:space="preserve">
+    <value>Nieuws en updates</value>
+  </data>
+  <data name="SettingsEntry-MultiSoundPlayback.Header" xml:space="preserve">
+    <value>Meerdere geluiden tegelijk afspelen toestaan</value>
+  </data>
+  <data name="SettingsEntry-LiveTile.Header" xml:space="preserve">
+    <value>Live-tegel</value>
+  </data>
+  <data name="SettingsEntry-OpenMultipleSounds.Header" xml:space="preserve">
+    <value>Meerdere geluiden tegelijk openen toestaan</value>
+  </data>
+  <data name="DeleteButton.Text" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="EditButton.Text" xml:space="preserve">
+    <value>Bewerken</value>
+  </data>
+  <data name="CategoryPlayAllButton.Text" xml:space="preserve">
+    <value>Afspelen</value>
+  </data>
+  <data name="CollapseButtonTooltip" xml:space="preserve">
+    <value>Geluiden verbergen</value>
+  </data>
+  <data name="ExpandButtonTooltip" xml:space="preserve">
+    <value>Geluiden tonen</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Properties" xml:space="preserve">
+    <value>Eigenschappen</value>
+  </data>
+  <data name="Actions-Close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="PropertiesDialog-FileType" xml:space="preserve">
+    <value>Bestandstype:</value>
+  </data>
+  <data name="PropertiesDialog-Name" xml:space="preserve">
+    <value>Naam:</value>
+  </data>
+  <data name="PropertiesDialog-Size" xml:space="preserve">
+    <value>Grootte:</value>
+  </data>
+  <data name="Sizes-GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Sizes-KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Sizes-MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="PropertiesDialog-ImageSize" xml:space="preserve">
+    <value>Afbeeldingsgrootte:</value>
+  </data>
+  <data name="PropertiesDialog-ImageFileType" xml:space="preserve">
+    <value>Bestandstype van afbeelding:</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Volume" xml:space="preserve">
+    <value>Volume:</value>
+  </data>
+  <data name="EmptyCategoryMessageTitleTextBlock.Text" xml:space="preserve">
+    <value>Deze categorie is leeg…</value>
+  </data>
+  <data name="DownloadFilesDialog-Title" xml:space="preserve">
+    <value>Bestanden downloaden…</value>
+  </data>
+  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
+    <value>Selecteren</value>
+  </data>
+  <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
+    <value>15 GB online opslag</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
+    <value>Steun de verdere ontwikkeling van de app</value>
+  </data>
+  <data name="Account-PlusCard-PriceTextBlock.Text" xml:space="preserve">
+    <value>€ 3 per maand</value>
+  </data>
+  <data name="AddSoundErrorDialog-Content" xml:space="preserve">
+    <value>Het geluid kon niet worden toegevoegd.</value>
+  </data>
+  <data name="AddSoundErrorDialog-Title" xml:space="preserve">
+    <value>Fout bij het toevoegen van het geluid</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Content" xml:space="preserve">
+    <value>De volgende geluiden konden niet worden toegevoegd:{0}</value>
+  </data>
+  <data name="AddSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Fout bij het toevoegen van geluiden</value>
+  </data>
+  <data name="MoreButton-OutputDevice" xml:space="preserve">
+    <value>Uitvoerapparaat</value>
+  </data>
+  <data name="StandardOutputDevice" xml:space="preserve">
+    <value>Standaarduitvoerapparaat</value>
+  </data>
+  <data name="ResetButton.Content" xml:space="preserve">
+    <value>Opnieuw instellen</value>
+  </data>
+  <data name="OutputDeviceButtonToolTip.Text" xml:space="preserve">
+    <value>Dit geluid wordt op een ander apparaat afgespeeld.</value>
+  </data>
+  <data name="OutputDeviceFlyoutText.Text" xml:space="preserve">
+    <value>Dit geluid wordt op het volgende apparaat afgespeeld:</value>
+  </data>
+  <data name="MoreButton-RepeatWithNumber" xml:space="preserve">
+    <value>Herhalen ({0})</value>
+  </data>
+  <data name="MoreButton-OpenSoundSeparately.Text" xml:space="preserve">
+    <value>Dit geluid apart openen</value>
+  </data>
+  <data name="Actions-Add" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="Keys-Control" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Keys-Add" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="Keys-Delete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Keys-Divide" xml:space="preserve">
+    <value>Delen</value>
+  </data>
+  <data name="Keys-Down" xml:space="preserve">
+    <value>Omlaag</value>
+  </data>
+  <data name="Keys-End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Keys-Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Keys-Insert" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Keys-Left" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="Keys-Multiply" xml:space="preserve">
+    <value>Vermenigvuldigen</value>
+  </data>
+  <data name="Keys-PageDown" xml:space="preserve">
+    <value>PgDn</value>
+  </data>
+  <data name="Keys-PageUp" xml:space="preserve">
+    <value>PgUp</value>
+  </data>
+  <data name="Keys-Right" xml:space="preserve">
+    <value>Rechts</value>
+  </data>
+  <data name="Keys-Subtract" xml:space="preserve">
+    <value>Aftrekken</value>
+  </data>
+  <data name="Keys-Up" xml:space="preserve">
+    <value>Omhoog</value>
+  </data>
+  <data name="PlaybackSpeed" xml:space="preserve">
+    <value>Afspeelsnelheid</value>
+  </data>
+  <data name="PlaybackSpeedButtonToolTip" xml:space="preserve">
+    <value>Dit geluid wordt afgespeeld op {0} keer de normale snelheid.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
+    <value>Afspeelsnelheid:</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+    <value>Wijs sneltoetsen toe aan geluiden om ze op elk moment af te spelen zonder ze eerst in de app te zoeken.</value>
+  </data>
+  <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
+    <value>Sneltoetsen aan geluiden toewijzen</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
+    <value>Kies een uitvoerapparaat voor de hele app en voor elk geopend geluid afzonderlijk.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
+    <value>Je kunt geluiden ook op meerdere uitvoerapparaten tegelijk afspelen.</value>
+  </data>
+  <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
+    <value>Uitvoerapparaat wijzigen</value>
+  </data>
+  <data name="Actions-LearnMore" xml:space="preserve">
+    <value>Meer informatie</value>
+  </data>
+  <data name="Export-Image" xml:space="preserve">
+    <value>Afbeelding exporteren</value>
+  </data>
+  <data name="Export-Sound" xml:space="preserve">
+    <value>Geluid exporteren</value>
+  </data>
+  <data name="Actions-OpenFolder" xml:space="preserve">
+    <value>Map openen</value>
+  </data>
+  <data name="InAppNotification-ImageExportSuccessful" xml:space="preserve">
+    <value>Afbeelding geëxporteerd</value>
+  </data>
+  <data name="InAppNotification-SoundExportSuccessful" xml:space="preserve">
+    <value>Geluid geëxporteerd</value>
+  </data>
+  <data name="InAppNotification-SoundsExportSuccessful" xml:space="preserve">
+    <value>Geluiden geëxporteerd</value>
+  </data>
+  <data name="InAppNotification-SoundboardExport" xml:space="preserve">
+    <value>Je soundboard wordt geëxporteerd…</value>
+  </data>
+  <data name="InAppNotification-SoundboardExportSuccessful" xml:space="preserve">
+    <value>Soundboard geëxporteerd</value>
+  </data>
+  <data name="InAppNotification-SoundboardImport" xml:space="preserve">
+    <value>Je soundboard wordt geïmporteerd…</value>
+  </data>
+  <data name="InAppNotification-SoundboardImportSuccessful" xml:space="preserve">
+    <value>Soundboard geïmporteerd</value>
+  </data>
+  <data name="AddSoundsDialog-PrimaryButton" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="AddSoundsDialog-SelectFiles" xml:space="preserve">
+    <value>Bestanden selecteren</value>
+  </data>
+  <data name="AddSoundsDialog-Title" xml:space="preserve">
+    <value>Geluiden toevoegen</value>
+  </data>
+  <data name="AddSoundsDialog-NoFilesSelected" xml:space="preserve">
+    <value>Geen bestanden geselecteerd</value>
+  </data>
+  <data name="InAppNotification-AddSounds" xml:space="preserve">
+    <value>{0} van {1} geluiden toegevoegd</value>
+  </data>
+  <data name="InAppNotification-AddSoundsSuccessful" xml:space="preserve">
+    <value>{0} geluiden toegevoegd</value>
+  </data>
+  <data name="Actions-ShowDetails" xml:space="preserve">
+    <value>Details tonen</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} geluiden konden niet worden toegevoegd</value>
+  </data>
+  <data name="InAppNotification-AddSoundsErrorOneSound" xml:space="preserve">
+    <value>Eén geluid kon niet worden toegevoegd</value>
+  </data>
+  <data name="AddButton-Download.Text" xml:space="preserve">
+    <value>Geluiden downloaden</value>
+  </data>
+  <data name="SoundDownloadDialog-Title" xml:space="preserve">
+    <value>Geluiden downloaden</value>
+  </data>
+  <data name="SoundDownloadDialog-Description" xml:space="preserve">
+    <value>Download geluiden rechtstreeks van internet. Voer hieronder een link in.</value>
+  </data>
+  <data name="SoundDownloadDialog-RetrievingInfo" xml:space="preserve">
+    <value>Informatie ophalen…</value>
+  </data>
+  <data name="SoundDownloadDialog-UrlTextBoxPlaceholder" xml:space="preserve">
+    <value>Link naar audio of video</value>
+  </data>
+  <data name="InAppNotification-DownloadSound" xml:space="preserve">
+    <value>Geluid downloaden…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundSuccessful" xml:space="preserve">
+    <value>Geluid gedownload</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundError" xml:space="preserve">
+    <value>Geluid kon niet worden gedownload</value>
+  </data>
+  <data name="SoundDownloadDialog-DefaultSoundName" xml:space="preserve">
+    <value>Gedownload geluid</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Bestandsnaam</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>Bestandsgrootte</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>Bestandstype</value>
+  </data>
+  <data name="InAppNotification-DownloadSounds" xml:space="preserve">
+    <value>Geluid {0} van {1} downloaden…</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsSuccessful" xml:space="preserve">
+    <value>{0} geluiden gedownload</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Description" xml:space="preserve">
+    <value>De volgende geluiden konden niet worden gedownload:</value>
+  </data>
+  <data name="DownloadSoundsErrorDialog-Title" xml:space="preserve">
+    <value>Fout bij het downloaden van geluiden</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorMultipleSounds" xml:space="preserve">
+    <value>{0} geluiden konden niet worden gedownload</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsErrorOneSound" xml:space="preserve">
+    <value>Eén geluid kon niet worden gedownload</value>
+  </data>
+  <data name="InAppNotification-DownloadSoundsPlaylistError" xml:space="preserve">
+    <value>Fout bij het laden van de afspeellijst. Controleer je internetverbinding.</value>
+  </data>
+  <data name="SoundDownloadDialog-CreateCategoryForPlaylist" xml:space="preserve">
+    <value>Nieuwe categorie voor afspeellijst maken</value>
+  </data>
+  <data name="LocalFileButtonToolTip.Text" xml:space="preserve">
+    <value>Dit geluid is een lokaal bestand</value>
+  </data>
+  <data name="LocalFileFlyoutAddButton.Content" xml:space="preserve">
+    <value>Aan soundboard toevoegen</value>
+  </data>
+  <data name="LocalFileFlyoutText.Text" xml:space="preserve">
+    <value>Dit geluid is een lokaal bestand dat geen deel uitmaakt van je soundboard.</value>
+  </data>
+  <data name="SettingsEntry-CreateIssueButton.Content" xml:space="preserve">
+    <value>Een issue aanmaken op GitHub</value>
+  </data>
+  <data name="SettingsEntry-FeedbackHeader.Text" xml:space="preserve">
+    <value>Een fout gevonden of een idee voor een functie?</value>
+  </data>
+  <data name="SettingsEntry-ReviewButton.Content" xml:space="preserve">
+    <value>Een beoordeling schrijven</value>
+  </data>
+  <data name="SettingsEntry-ReviewHeader.Text" xml:space="preserve">
+    <value>Vind je UniversalSoundboard leuk?</value>
+  </data>
+  <data name="SettingsEntry-SendFeedbackButton.Content" xml:space="preserve">
+    <value>Feedback sturen</value>
+  </data>
+  <data name="SettingsHeader-About.Text" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="SettingsEntry-ImportExportDescription.Text" xml:space="preserve">
+    <value>Je kunt je soundboard buiten de app opslaan en op andere apparaten gebruiken.</value>
+  </data>
+  <data name="NewCategoryDialog-NewCategoryTextBoxPlaceholder" xml:space="preserve">
+    <value>Categorienaam</value>
+  </data>
+  <data name="RenameSoundDialog-RenameSoundTextBoxPlaceholder" xml:space="preserve">
+    <value>Naam van het geluid</value>
+  </data>
+  <data name="InAppNotification-Sync" xml:space="preserve">
+    <value>Je gegevens worden gedownload. Dit kan even duren…</value>
+  </data>
+  <data name="Actions-WriteReview" xml:space="preserve">
+    <value>Een beoordeling schrijven</value>
+  </data>
+  <data name="InAppNotification-WriteReview" xml:space="preserve">
+    <value>Vind je UniversalSoundboard leuk?</value>
+  </data>
+  <data name="InAppNotification-AddSoundSuccessful" xml:space="preserve">
+    <value>Geluid toegevoegd</value>
+  </data>
+  <data name="Drop-AlreadyAddingSounds" xml:space="preserve">
+    <value>Er worden al geluiden toegevoegd</value>
+  </data>
+  <data name="UpgradeErrorDialog-Message" xml:space="preserve">
+    <value>Controleer je internetverbinding en probeer het opnieuw.</value>
+  </data>
+  <data name="UpgradeErrorDialog-Title" xml:space="preserve">
+    <value>Er is een fout opgetreden</value>
+  </data>
+  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
+    <value>Abonnement beheren</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
+    <value>Sluit een audioapparaat aan om geluiden af te spelen.</value>
+  </data>
+  <data name="NoAudioDeviceDialog-Title" xml:space="preserve">
+    <value>Geen audioapparaat gevonden</value>
+  </data>
+  <data name="OutputDeviceButton.Text" xml:space="preserve">
+    <value>Uitvoerapparaat</value>
+  </data>
+  <data name="AddButton-SoundFiles.Text" xml:space="preserve">
+    <value>Bestanden selecteren</value>
+  </data>
+  <data name="SoundRecorderPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Geluidsrecorder - UniversalSoundboard</value>
+  </data>
+  <data name="SoundRecorder-Title" xml:space="preserve">
+    <value>Geluidsrecorder</value>
+  </data>
+  <data name="StartRecording" xml:space="preserve">
+    <value>Opname starten</value>
+  </data>
+  <data name="StopRecording" xml:space="preserve">
+    <value>Opname stoppen</value>
+  </data>
+  <data name="InputDeviceComboBox.PlaceholderText" xml:space="preserve">
+    <value>Selecteer een invoerapparaat</value>
+  </data>
+  <data name="Recording" xml:space="preserve">
+    <value>Opname {0}</value>
+  </data>
+  <data name="AddToSoundboardButton.Text" xml:space="preserve">
+    <value>Aan soundboard toevoegen</value>
+  </data>
+  <data name="Actions-Delete" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Actions-Remove" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Message" xml:space="preserve">
+    <value>Wil je deze opname verwijderen?</value>
+  </data>
+  <data name="RemoveRecordedSoundDialog-Title" xml:space="preserve">
+    <value>‘{0}’ verwijderen?</value>
+  </data>
+  <data name="AddRecordedSoundToSoundboardDialog-Title" xml:space="preserve">
+    <value>Aan soundboard toevoegen</value>
+  </data>
+  <data name="Actions-CloseWindow" xml:space="preserve">
+    <value>Venster sluiten</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Message" xml:space="preserve">
+    <value>Weet je het zeker? Alle niet-opgeslagen opnamen gaan verloren.</value>
+  </data>
+  <data name="SoundRecorderCloseWarningDialog-Title" xml:space="preserve">
+    <value>Geluidsrecorder sluiten</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Description" xml:space="preserve">
+    <value>Deze instellingen gelden als je dit geluid apart afspeelt.</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Title" xml:space="preserve">
+    <value>Standaardinstellingen voor ‘{0}’</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-DefaultSettings" xml:space="preserve">
+    <value>Standaardinstellingen</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-Repetitions" xml:space="preserve">
+    <value>Herhalingen:</value>
+  </data>
+  <data name="SoundItemOptionsFlyout-Hotkeys" xml:space="preserve">
+    <value>Sneltoetsen</value>
+  </data>
+  <data name="HotkeysDialog-Title" xml:space="preserve">
+    <value>Sneltoetsen voor ‘{0}’</value>
+  </data>
+  <data name="HotkeysDialog-Description" xml:space="preserve">
+    <value>Dit geluid wordt afgespeeld als je een van de volgende toetscombinaties indrukt.</value>
+  </data>
+  <data name="HotkeysDialog-FlyoutText" xml:space="preserve">
+    <value>Druk op een toetscombinatie</value>
+  </data>
+  <data name="HotkeyItem-RemoveButtonTooltip.Text" xml:space="preserve">
+    <value>Sneltoets verwijderen</value>
+  </data>
+  <data name="DefaultSoundSettingsDialog-OutputDevice" xml:space="preserve">
+    <value>Uitvoerapparaat:</value>
+  </data>
+  <data name="Actions-ContinueDownload" xml:space="preserve">
+    <value>Download hervatten</value>
+  </data>
+  <data name="Actions-StopDownload" xml:space="preserve">
+    <value>Download stoppen</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Message" xml:space="preserve">
+    <value>Wil je het downloaden van de afspeellijst annuleren?</value>
+  </data>
+  <data name="CancelYouTubePlaylistDownloadDialog-Title" xml:space="preserve">
+    <value>Download van afspeellijst annuleren</value>
+  </data>
+  <data name="Actions-DeselectAll" xml:space="preserve">
+    <value>Selectie opheffen</value>
+  </data>
+  <data name="Actions-SelectAll" xml:space="preserve">
+    <value>Alles selecteren</value>
+  </data>
+  <data name="SoundDownloadDialog-SelectedSounds" xml:space="preserve">
+    <value>{0} van {1} geluiden geselecteerd</value>
+  </data>
+  <data name="SoundDownloadDialog-DescriptionLink" xml:space="preserve">
+    <value>Meer over het downloaden van geluiden</value>
+  </data>
+  <data name="InAppNotification-ContinuePlaylistDownload" xml:space="preserve">
+    <value>De vorige download van de afspeellijst werd onderbroken. Wil je doorgaan?</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Message" xml:space="preserve">
+    <value>De app kan geen geluid opnemen als het venster is geminimaliseerd.</value>
+  </data>
+  <data name="SoundRecorderPage-MinimizeWarningInfoBar.Title" xml:space="preserve">
+    <value>Houd dit venster open tijdens de opname.</value>
+  </data>
+  <data name="PlaySoundsSuccessivelyDialog-Repetitions" xml:space="preserve">
+    <value>Herhalingen:</value>
+  </data>
+  <data name="UntitledSound" xml:space="preserve">
+    <value>Naamloos geluid</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys.Header" xml:space="preserve">
+    <value>Sneltoetsen</value>
+  </data>
+  <data name="SettingsEntry-Hotkeys-NoHotkeysTextBlock.Text" xml:space="preserve">
+    <value>Je hebt geen sneltoetsen ingesteld.</value>
+  </data>
+  <data name="RetryDownloadButton.Text" xml:space="preserve">
+    <value>Opnieuw downloaden</value>
+  </data>
+  <data name="ToolsButton.Text" xml:space="preserve">
+    <value>Hulpmiddelen</value>
+  </data>
+  <data name="ToolsButton-SoundRecorder.Text" xml:space="preserve">
+    <value>Geluidsrecorder</value>
+  </data>
+  <data name="ToolsButton-EffectManager.Text" xml:space="preserve">
+    <value>Effectenbeheer</value>
+  </data>
+  <data name="EffectManager-Title" xml:space="preserve">
+    <value>Effectenbeheer</value>
+  </data>
+  <data name="EffectManagerPage-WindowTitleTextBlock.Text" xml:space="preserve">
+    <value>Effectenbeheer - UniversalSoundboard</value>
+  </data>
+  <data name="EffectManagerPage-DecayTextBlock.Text" xml:space="preserve">
+    <value>Uitsterftijd (s)</value>
+  </data>
+  <data name="EffectManagerPage-DelayTextBlock.Text" xml:space="preserve">
+    <value>Vertraging (ms)</value>
+  </data>
+  <data name="EffectManagerPage-DurationTextBlock.Text" xml:space="preserve">
+    <value>Duur (ms)</value>
+  </data>
+  <data name="EffectManagerPage-LoudnessTextBlock.Text" xml:space="preserve">
+    <value>Luidheid</value>
+  </data>
+  <data name="PropertiesDialog-Source" xml:space="preserve">
+    <value>Bron</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Description" xml:space="preserve">
+    <value>Selecteer de categorieën waaraan je het geluid wilt toevoegen.</value>
+  </data>
+  <data name="StoreAddToSoundboardDialog-Title" xml:space="preserve">
+    <value>Aan soundboard toevoegen</value>
+  </data>
+  <data name="PublishSoundsButton.Text" xml:space="preserve">
+    <value>Geluiden publiceren</value>
+  </data>
+  <data name="Actions-Login" xml:space="preserve">
+    <value>Aanmelden</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Intro" xml:space="preserve">
+    <value>Deel je eigen geluiden met de community. Laat anderen genieten van je muziek, een grappige opname of een sfeervol geluidsfragment!</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-Title" xml:space="preserve">
+    <value>✨ Laat je creativiteit horen en publiceer je eigen geluiden!</value>
+  </data>
+  <data name="SelectSoundButton.Text" xml:space="preserve">
+    <value>Geluid selecteren</value>
+  </data>
+  <data name="Actions-Select" xml:space="preserve">
+    <value>Selecteren</value>
+  </data>
+  <data name="SoundSelectionDialog-Title" xml:space="preserve">
+    <value>Selecteer een geluid</value>
+  </data>
+  <data name="SoundSelectionDialog-FilterAutoSuggestBox-Placeholder" xml:space="preserve">
+    <value>Geluiden filteren</value>
+  </data>
+  <data name="MyProfileButton.Text" xml:space="preserve">
+    <value>Mijn profiel</value>
+  </data>
+  <data name="PublishSoundPage-FilterAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Geluiden filteren</value>
+  </data>
+  <data name="PublishSoundPage-PublishButton.Content" xml:space="preserve">
+    <value>Publiceren</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionRichEditBox.PlaceholderText" xml:space="preserve">
+    <value>Voer een beschrijving van je geluid in.</value>
+  </data>
+  <data name="PublishSoundPage-SoundDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Voeg een korte beschrijving van je geluid toe.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBlock.Text" xml:space="preserve">
+    <value>Kies een naam voor het geluid.</value>
+  </data>
+  <data name="PublishSoundPage-SoundNameTextBox.PlaceholderText" xml:space="preserve">
+    <value>Naam van het geluid</value>
+  </data>
+  <data name="PublishSoundPage-SoundSelectionDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Kies op je soundboard een geluid dat je wilt publiceren.</value>
+  </data>
+  <data name="PublishSoundPage-TitleTextBlock.Text" xml:space="preserve">
+    <value>Geluid publiceren</value>
+  </data>
+  <data name="Store-Title" xml:space="preserve">
+    <value>Geluidencatalogus</value>
+  </data>
+  <data name="StoreMenuItem.Content" xml:space="preserve">
+    <value>Geluidencatalogus</value>
+  </data>
+  <data name="StorePage-RecentlyAddedSoundsTextBlock.Text" xml:space="preserve">
+    <value>Onlangs toegevoegde geluiden</value>
+  </data>
+  <data name="StorePage-SoundsOfTheDayTextBlock.Text" xml:space="preserve">
+    <value>Geluiden van de dag</value>
+  </data>
+  <data name="StoreProfilePage-PublishButton.Content" xml:space="preserve">
+    <value>Publiceren</value>
+  </data>
+  <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
+    <value>Geluiden zoeken</value>
+  </data>
+  <data name="LoadMoreButton.Content" xml:space="preserve">
+    <value>Meer laden</value>
+  </data>
+  <data name="StoreProfilePage-NumberOfSounds" xml:space="preserve">
+    <value>{0} geluiden</value>
+  </data>
+  <data name="StoreSoundPage-AddToSoundboardTextBlock.Text" xml:space="preserve">
+    <value>Aan soundboard toevoegen</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.Header" xml:space="preserve">
+    <value>Kies maximaal 10 tags voor dit geluid.</value>
+  </data>
+  <data name="PublishSoundPage-TagsTokenBox.PlaceholderText" xml:space="preserve">
+    <value>Voer een tag in</value>
+  </data>
+  <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
+    <value>Geluid publiceren…</value>
+  </data>
+  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+    <value>Geen geluiden gevonden</value>
+  </data>
+  <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">
+    <value>Profiel bewerken</value>
+  </data>
+  <data name="StoreSoundPage-DeleteSound" xml:space="preserve">
+    <value>Geluid verwijderen…</value>
+  </data>
+  <data name="EditSoundDialog-Title" xml:space="preserve">
+    <value>Geluid bewerken</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionHeader" xml:space="preserve">
+    <value>Beschrijving</value>
+  </data>
+  <data name="EditSoundDialog-DescriptionPlaceholder" xml:space="preserve">
+    <value>Voer een beschrijving van je geluid in.</value>
+  </data>
+  <data name="EditSoundDialog-NameHeader" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="EditSoundDialog-NamePlaceholder" xml:space="preserve">
+    <value>Naam van het geluid</value>
+  </data>
+  <data name="EditSoundDialog-TagsHeader" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="EditSoundDialog-TagsPlaceholder" xml:space="preserve">
+    <value>Voer een tag in</value>
+  </data>
+  <data name="StoreSoundPage-UpdateSound" xml:space="preserve">
+    <value>Geluid bijwerken…</value>
+  </data>
+  <data name="PromoteButton.Text" xml:space="preserve">
+    <value>Promoten</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Val meer op</value>
+  </data>
+  <data name="StartSoundPromotionDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Met één tik zet je je geluid drie dagen op de startpagina. Zo ontdekken meer mensen je werk.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-HowItWorks" xml:space="preserve">
+    <value>Zo werkt het:</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Intro" xml:space="preserve">
+    <value>Heb je iets gemaakt dat iedereen moet horen? Breng het onder de aandacht met de nieuwe promotiefunctie! 🚀</value>
+  </data>
+  <data name="StartSoundPromotionDialog-PrimaryButton" xml:space="preserve">
+    <value>Promotie starten</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Vergroot je bereik</value>
+  </data>
+  <data name="StartSoundPromotionDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Of je nu net begint of al ervaring hebt, bereik meer luisteraars in de geluidencatalogus van UniversalSoundboard.</value>
+  </data>
+  <data name="StartSoundPromotionDialog-Title" xml:space="preserve">
+    <value>🎉 Promoot je geluid en zet het in de schijnwerpers!</value>
+  </data>
+  <data name="StoreSoundPage-CreateSoundPromotionTitle" xml:space="preserve">
+    <value>Geluid drie dagen promoten</value>
+  </data>
+  <data name="StoreProfilePage-NoSoundsTextBlock.Text" xml:space="preserve">
+    <value>Je hebt nog geen geluiden gepubliceerd</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Head" xml:space="preserve">
+    <value>Eenvoudig geluiden delen</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-FirstPoint-Text" xml:space="preserve">
+    <value>: Deel je geluiden met andere liefhebbers.</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-HowItWorks" xml:space="preserve">
+    <value>Ontdek wat er mogelijk is:</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Head" xml:space="preserve">
+    <value>Maak je geluidsprofiel</value>
+  </data>
+  <data name="PublishSoundsLoginDialog-SecondPoint-Text" xml:space="preserve">
+    <value>: Laat in je profiel zien hoe je werk zich ontwikkelt.</value>
+  </data>
+  <data name="Actions-Send" xml:space="preserve">
+    <value>Verzenden</value>
+  </data>
+  <data name="ReportSoundDialog-Description" xml:space="preserve">
+    <value>Laat ons weten of dit geluid ongepast is en verwijderd moet worden.</value>
+  </data>
+  <data name="ReportSoundDialog-DescriptionBox-Placeholder" xml:space="preserve">
+    <value>Wat is er mis met dit geluid?</value>
+  </data>
+  <data name="ReportSoundDialog-Title" xml:space="preserve">
+    <value>Geluid melden</value>
+  </data>
+  <data name="StoreSoundPage-MoreButton-ReportMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Melden</value>
+  </data>
+  <data name="ShareButton.Text" xml:space="preserve">
+    <value>Delen</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>usd</value>
+  </data>
+  <data name="EffectManagerPage-FactorTextBlock.Text" xml:space="preserve">
+    <value>Factor</value>
+  </data>
+  <data name="EffectManagerPage-EchoTextBlock.Text" xml:space="preserve">
+    <value>Echo</value>
+  </data>
+  <data name="EffectManagerPage-FadeInTextBlock.Text" xml:space="preserve">
+    <value>Fade-in</value>
+  </data>
+  <data name="EffectManagerPage-FadeOutTextBlock.Text" xml:space="preserve">
+    <value>Fade-out</value>
+  </data>
+  <data name="EffectManagerPage-LimiterTextBlock.Text" xml:space="preserve">
+    <value>Limiter</value>
+  </data>
+  <data name="EffectManagerPage-PitchShiftTextBlock.Text" xml:space="preserve">
+    <value>Toonhoogte</value>
+  </data>
+  <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
+    <value>Galm</value>
+  </data>
+  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
+    <value>Bron</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
+    <value>Wijzig het uitvoerapparaat voor het hele soundboard of voor afzonderlijke geluiden.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
+    <value>Wijs sneltoetsen toe aan je favoriete geluiden om ze met één druk op de knop af te spelen.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
+    <value>Krijg toegang tot alle nieuwe Plus-functies zodra ze beschikbaar zijn.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-DavPlusButton.Content" xml:space="preserve">
+    <value>€ 3 per maand met dav Plus</value>
+  </data>
+  <data name="UpgradePlusContentDialog-IntroTextBlock.Text" xml:space="preserve">
+    <value>Haal meer uit je soundboard met exclusieve functies!</value>
+  </data>
+  <data name="UpgradePlusContentDialog-OrTextBlock.Text" xml:space="preserve">
+    <value>of</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PriceButtonText" xml:space="preserve">
+    <value>{0} voor blijvende toegang</value>
+  </data>
+  <data name="ManageOutputDevices" xml:space="preserve">
+    <value>Uitvoerapparaten beheren</value>
+  </data>
+  <data name="OutputDevicesDialog-Title" xml:space="preserve">
+    <value>Uitvoerapparaten</value>
+  </data>
+  <data name="OutputDevicesDialog-AllowMultipleOutputDevices" xml:space="preserve">
+    <value>Meerdere uitvoerapparaten toestaan</value>
+  </data>
+  <data name="StoreLoadError.Text" xml:space="preserve">
+    <value>Sommige inhoud kon niet worden geladen. Probeer het opnieuw.</value>
+  </data>
+  <data name="StoreRetryButton.Content" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>nl-NL</value>
+  </data>
+</root>

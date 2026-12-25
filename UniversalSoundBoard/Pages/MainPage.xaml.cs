@@ -731,6 +731,8 @@ namespace UniversalSoundboard.Pages
 
             var appStartDict = new Dictionary<string, string>
             {
+                { "SystemLanguage", Windows.System.UserProfile.GlobalizationPreferences.Languages.FirstOrDefault() ?? "unknown" },
+                { "AppLanguage", FileManager.loader.GetString("AppLanguage") },
                 { "Number of sounds", numberOfSoundsArea },
                 { "Number of categories", numberOfCategoriesArea },
                 { "Screen resolution", $"{screenWidth}x{screenHeight}" },

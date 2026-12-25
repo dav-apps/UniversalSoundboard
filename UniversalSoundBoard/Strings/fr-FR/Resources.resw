@@ -1331,4 +1331,7 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="StoreRetryButton.Content" xml:space="preserve">
     <value>Réessayer</value>
   </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>fr-FR</value>
+  </data>
 </root>

@@ -1332,4 +1332,7 @@ This may take some time, depending on how large the import file is.</value>
   <data name="Version.Text" xml:space="preserve">
     <value>2.5.13</value>
   </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>en-US</value>
+  </data>
 </root>

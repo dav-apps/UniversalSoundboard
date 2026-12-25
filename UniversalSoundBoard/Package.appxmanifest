@@ -14,6 +14,12 @@
     <Resource Language="en-US" />
     <Resource Language="de-DE" />
     <Resource Language="fr-FR" />
+    <Resource Language="es-ES" />
+    <Resource Language="ru-RU" />
+    <Resource Language="nl-NL" />
+    <Resource Language="ja-JP" />
+    <Resource Language="pt-BR" />
+    <Resource Language="it-IT" />
   </Resources>
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="UniversalSoundboard.App">

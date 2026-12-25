@@ -1330,4 +1330,7 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="StoreRetryButton.Content" xml:space="preserve">
     <value>Erneut versuchen</value>
   </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>de-DE</value>
+  </data>
 </root>
