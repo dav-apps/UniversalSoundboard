@@ -28,21 +28,18 @@
         <RelativePanel
             Margin="0,4,0,4">
 
-            <Image
-                Name="SoundListItemImage"
-                Height="50"
-                Width="75"
-                Stretch="Uniform"
-                RelativePanel.AlignLeftWithPanel="True">
-
-                <Image.Source>
-                    <BitmapImage UriSource="{x:Bind Sound.Image.UriSource}" />
-                </Image.Source>
-            </Image>
+            <Grid Name="Preview" Height="50" Width="75" RelativePanel.AlignLeftWithPanel="True">
+                <Image Name="SoundListItemImage" Stretch="Uniform" />
+                <Path Name="WaveformPath" Width="43" Height="23"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                      Stroke="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
+                      StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Stretch="None" IsHitTestVisible="False" />
+            </Grid>
 
             <RelativePanel
                 Margin="13,0,0,0"
-                RelativePanel.RightOf="SoundListItemImage"
+                RelativePanel.RightOf="Preview"
                 RelativePanel.AlignRightWithPanel="True"
                 RelativePanel.AlignVerticalCenterWithPanel="True">
 

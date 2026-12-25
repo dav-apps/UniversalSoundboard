@@ -34,6 +34,8 @@
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
     <Compile Include="Common\Constants.cs" />
+    <Compile Include="Common\Waveform.cs" />
+    <Compile Include="Common\WaveformCache.cs" />
     <Compile Include="Common\BrowserLogin.cs" />
     <Compile Include="Common\BrowserLoginProtocol.cs" />
     <Compile Include="Common\SessionTracking.cs" />
@@ -204,6 +206,7 @@
     <Compile Include="Pages\SoundPage.xaml.cs">
       <DependentUpon>SoundPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Components\SoundPreview.cs" />
     <Compile Include="Components\SoundTileTemplate.xaml.cs">
       <DependentUpon>SoundTileTemplate.xaml</DependentUpon>
     </Compile>

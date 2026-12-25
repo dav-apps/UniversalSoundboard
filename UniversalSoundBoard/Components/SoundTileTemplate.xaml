@@ -55,15 +55,16 @@
         PointerEntered="ContentRoot_PointerEntered"
         PointerExited="ContentRoot_PointerExited">
 
-        <Image
-            Name="SoundTileImage"
-            Height="200"
-            Width="{x:Bind soundTileWidth}">
-
-            <Image.Source>
-                <BitmapImage UriSource="{x:Bind Sound.Image.UriSource}" />
-            </Image.Source>
-        </Image>
+        <Grid Name="SoundTileImage" Height="200" Width="{x:Bind soundTileWidth}">
+            <Image Name="TileImage" Stretch="Uniform" />
+            <Viewbox Width="86" Height="46" HorizontalAlignment="Center"
+                     VerticalAlignment="Center" IsHitTestVisible="False">
+                <Path Name="WaveformPath" Width="43" Height="23"
+                      Stroke="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
+                      StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Stretch="None" />
+            </Viewbox>
+        </Grid>
 
         <SymbolIcon
             Name="FavouriteSymbol"

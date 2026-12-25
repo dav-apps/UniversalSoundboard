@@ -34,6 +34,7 @@ namespace UniversalSoundboard.Models
         public StorageFile ImageFile { get; set; }
 
         public event EventHandler<EventArgs> ImageDownloaded;
+        public event EventHandler AudioDownloaded;
 
         public Sound(Guid uuid, string name)
         {
@@ -59,6 +60,8 @@ namespace UniversalSoundboard.Models
                 try
                 {
                     AudioFile = await StorageFile.GetFileFromPathAsync(e.File.FullName);
+                    await CoreApplication.MainView.CoreWindow.Dispatcher.RunAsync(CoreDispatcherPriority.Normal,
+                        () => AudioDownloaded?.Invoke(this, EventArgs.Empty));
                 }
                 catch { }
             }

@@ -4,7 +4,6 @@ using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Input;
 using CommunityToolkit.WinUI.Animations;
 using Windows.Foundation;
-using Windows.UI.Xaml.Media.Imaging;
 using System.Threading.Tasks;
 using UniversalSoundboard.Models;
 using UniversalSoundboard.DataAccess;
@@ -17,6 +16,7 @@ namespace UniversalSoundboard.Components
     {
         Sound Sound { get; set; }
         SoundItem soundItem;
+        private readonly SoundPreview preview;
         private double visibleNameMarginBottom = 0;
         double soundTileNameContainerHeight = 0;
         int soundTileNameLines = 0;
@@ -27,24 +27,31 @@ namespace UniversalSoundboard.Components
             InitializeComponent();
             ContentRoot.DataContext = FileManager.itemViewHolder;
 
+            preview = new SoundPreview(TileImage, WaveformPath);
             DataContextChanged += SoundTileTemplate_DataContextChanged;
-            FileManager.itemViewHolder.PropertyChanged += ItemViewHolder_PropertyChanged;
-            FileManager.itemViewHolder.SoundTileSizeChanged += ItemViewHolder_SoundTileSizeChanged;
+            Unloaded += (sender, args) =>
+            {
+                FileManager.itemViewHolder.PropertyChanged -= ItemViewHolder_PropertyChanged;
+                FileManager.itemViewHolder.SoundTileSizeChanged -= ItemViewHolder_SoundTileSizeChanged;
+                preview.SetSound(null);
+            };
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
+            FileManager.itemViewHolder.PropertyChanged += ItemViewHolder_PropertyChanged;
+            FileManager.itemViewHolder.SoundTileSizeChanged += ItemViewHolder_SoundTileSizeChanged;
             UpdateSizes();
             SetThemeColors();
+            preview.SetSound(Sound);
         }
 
         private async void SoundTileTemplate_DataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
         {
-            if (DataContext == null) return;
-
             Sound = DataContext as Sound;
-            soundItem = new SoundItem(Sound);
-            soundItem.ImageUpdated += SoundItem_ImageUpdated;
+            soundItem = null;
+            if (IsLoaded) preview.SetSound(Sound);
+            if (Sound == null) return;
 
             Bindings.Update();
 
@@ -57,18 +64,13 @@ namespace UniversalSoundboard.Components
             if (e.PropertyName.Equals(ItemViewHolder.CurrentThemeKey))
             {
                 SetThemeColors();
-                LoadImage();
+                preview.UpdateTheme();
             }
         }
 
         private void ItemViewHolder_SoundTileSizeChanged(object sender, SizeChangedEventArgs e)
         {
             UpdateSizes();
-        }
-
-        private void SoundItem_ImageUpdated(object sender, EventArgs e)
-        {
-            LoadImage();
         }
 
         private void UpdateSizes()
@@ -104,25 +106,14 @@ namespace UniversalSoundboard.Components
             SoundTileNameContainerAcrylicBrush.TintColor = FileManager.GetApplicationThemeColor();
         }
 
-        private void LoadImage()
-        {
-            if (Sound == null) return;
-
-            // Set the appropriate default image
-            if (Sound.ImageFileTableObject == null)
-                Sound.Image = new BitmapImage { UriSource = Sound.GetDefaultImageUri() };
-
-            Bindings.Update();
-        }
-
         private void ContentRoot_RightTapped(object sender, RightTappedRoutedEventArgs e)
         {
-            soundItem.ShowFlyout(sender, e.GetPosition(sender as UIElement));
+            (soundItem ??= new SoundItem(Sound)).ShowFlyout(sender, e.GetPosition(sender as UIElement));
         }
 
         private void ContentRoot_Holding(object sender, HoldingRoutedEventArgs e)
         {
-            soundItem.ShowFlyout(sender, e.GetPosition(sender as UIElement));
+            (soundItem ??= new SoundItem(Sound)).ShowFlyout(sender, e.GetPosition(sender as UIElement));
         }
 
         private async void ContentRoot_PointerEntered(object sender, PointerRoutedEventArgs e)

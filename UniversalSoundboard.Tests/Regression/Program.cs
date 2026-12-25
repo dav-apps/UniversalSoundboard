@@ -7,6 +7,34 @@ void Check(bool condition, string description)
     checks++;
 }
 
+using (var wav = new MemoryStream())
+{
+    using var writer = new BinaryWriter(wav);
+    writer.Write("RIFF"u8);
+    writer.Write(4 + 10 + 8 + Waveform.BarCount * 8);
+    writer.Write("WAVEJUNK"u8);
+    writer.Write(1);
+    writer.Write((short)0); // Odd chunk plus padding.
+    writer.Write("data"u8);
+    writer.Write(Waveform.BarCount * 8);
+    for (int i = 0; i < Waveform.BarCount; i++)
+    {
+        writer.Write((short)(i == 0 ? 16384 : 0));
+        writer.Write((short)0);
+        writer.Write((short)0);
+        writer.Write(i == Waveform.BarCount - 1 ? short.MinValue : (short)0);
+    }
+    var peaks = Waveform.ReadPeaks(wav);
+    Check(peaks.Length == Waveform.BarCount && peaks[0] == 127 && peaks[^1] == 255,
+        "waveform preserves peaks from both channels and normalizes negative full scale");
+    Check(peaks[1..^1].All(value => value == 0), "waveform keeps silent intervals");
+    wav.SetLength(wav.Length - 1);
+    bool rejected = false;
+    try { Waveform.ReadPeaks(wav); }
+    catch (InvalidDataException) { rejected = true; }
+    Check(rejected, "waveform rejects truncated audio");
+}
+
 var loginStarted = DateTimeOffset.UtcNow;
 var loginRequest = BrowserLoginProtocol.CreateRequest("https://dav-apps.tech", 1, "key+&=", false, "nonce");
 var loginQuery = System.Web.HttpUtility.ParseQueryString(loginRequest.Query);
