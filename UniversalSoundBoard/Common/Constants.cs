@@ -55,6 +55,7 @@ namespace UniversalSoundboard.Common
         public const string SoundTableDefaultMutedPropertyName = "default_muted";
         public const string SoundTableDefaultPlaybackSpeedPropertyName = "default_playback_speed";
         public const string SoundTableDefaultRepetitionsPropertyName = "default_repetitions";
+        public const string SoundTableDefaultSeamlessLoopsPropertyName = "default_seamless_loops";
         public const string SoundTableDefaultOutputDevicePropertyName = "default_output_device";
         public const string SoundTableHotkeysPropertyName = "hotkeys";
         public const string SoundTableSourcePropertyName = "source";

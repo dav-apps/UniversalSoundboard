@@ -1,23 +1,16 @@
 using System;
-using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
-using System.Threading;
 using System.Threading.Tasks;
 using UniversalSoundboard.Common;
 using Windows.Media;
 using Windows.Media.Audio;
-using Windows.Media.Editing;
-using Windows.Storage;
 using WinRT;
 
 namespace UniversalSoundboard.Models
 {
     internal sealed partial class LoopInput : IDisposable
     {
-        private static readonly SemaphoreSlim Decoder = new(1);
-        // Bound decoded stereo PCM to about 66 MiB per active loop.
-        private const int MaxSeconds = 360;
         private readonly LoopCursor cursor;
         private readonly AudioLoop loop;
         private bool ended;
@@ -36,36 +29,6 @@ namespace UniversalSoundboard.Models
         }
         public event Action<int> Repeated;
         public event Action Completed;
-
-        public static Task<AudioLoop> AnalyzeAsync(StorageFile file) => Task.Run(async () =>
-        {
-            await Decoder.WaitAsync();
-            try
-            {
-                // Library files use extensionless UUIDs. Shell music properties
-                // report zero duration for these even though the media decodes.
-                var clip = await MediaClip.CreateFromFileAsync(file);
-                if (clip.OriginalDuration.TotalSeconds is < 2 or > MaxSeconds) return null;
-                return await WaveformCache.DecodePcmAsync(file, ApplicationData.Current.TemporaryFolder,
-                    AudioLoop.Rate, ReadLoop);
-            }
-            catch (Exception)
-            {
-                // Optional analysis must never prevent normal file playback.
-                return null;
-            }
-            finally { Decoder.Release(); }
-        });
-
-        internal static AudioLoop ReadLoop(Stream stream)
-        {
-            using var reader = new BinaryReader(stream, System.Text.Encoding.ASCII, leaveOpen: true);
-            long bytes = Waveform.FindData(reader);
-            if (bytes > MaxSeconds * AudioLoop.Rate * 4 || bytes % 4 != 0) return null;
-            var samples = new short[bytes / 2];
-            stream.ReadExactly(MemoryMarshal.AsBytes(samples.AsSpan()));
-            return AudioLoop.Detect(samples);
-        }
 
         public LoopInput(AudioGraph graph, AudioLoop loop, int repetitions)
         {

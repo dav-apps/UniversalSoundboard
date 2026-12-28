@@ -1,12 +1,14 @@
 ﻿using davClassLibrary;
 using System;
 using System.Collections.Generic;
+using UniversalSoundboard.Common;
 using UniversalSoundboard.Components;
 using UniversalSoundboard.DataAccess;
 using UniversalSoundboard.Models;
 using UniversalSoundboard.Pages;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Controls.Primitives;
 
@@ -17,6 +19,7 @@ namespace UniversalSoundboard.Dialogs
         private Sound sound;
         private VolumeControl VolumeControl;
         private ComboBox RepetitionsComboBox;
+        private ToggleSwitch seamlessLoopsSwitch;
         private ComboBox PlaybackSpeedComboBox;
         private ComboBox OutputDeviceComboBox;
         private bool volumeChanged = false;
@@ -143,7 +146,6 @@ namespace UniversalSoundboard.Dialogs
             {
                 IsEditable = true
             };
-            RepetitionsComboBox.SelectionChanged += RepetitionsComboBox_SelectionChanged;
             RepetitionsComboBox.TextSubmitted += RepetitionsComboBox_TextSubmitted;
 
             foreach (int value in defaultRepetitionsValues)
@@ -156,12 +158,38 @@ namespace UniversalSoundboard.Dialogs
             else
                 RepetitionsComboBox.SelectedValue = sound.DefaultRepetitions.ToString();
 
+            RepetitionsComboBox.SelectionChanged += RepetitionsComboBox_SelectionChanged;
             RelativePanel.SetAlignVerticalCenterWithPanel(RepetitionsComboBox, true);
             repetitionsDataRelativePanel.Children.Add(RepetitionsComboBox);
 
             row++;
             contentGrid.Children.Add(repetitionsHeaderStackPanel);
             contentGrid.Children.Add(repetitionsDataRelativePanel);
+            #endregion
+
+            #region Seamless loops
+            contentGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            string loopTitle = FileManager.loader.GetString("SeamlessLoops");
+            var loopHeader = GenerateTableCell(row, 0, loopTitle, fontSize, false, new Thickness(0, 16, 8, 0));
+            loopHeader.Visibility = Visibility.Collapsed;
+            seamlessLoopsSwitch = new ToggleSwitch
+            {
+                Visibility = Visibility.Collapsed,
+                Margin = new Thickness(0, 10, 0, 0)
+            };
+            AutomationProperties.SetName(seamlessLoopsSwitch, loopTitle);
+            ToolTipService.SetToolTip(seamlessLoopsSwitch, FileManager.loader.GetString("SeamlessLoopsDescription"));
+            Grid.SetRow(seamlessLoopsSwitch, row++);
+            Grid.SetColumn(seamlessLoopsSwitch, 1);
+            contentGrid.Children.Add(loopHeader);
+            contentGrid.Children.Add(seamlessLoopsSwitch);
+
+            ContentDialog.Opened += async (sender, args) =>
+            {
+                if (!FileManager.IsUserOnPlus() || !await AudioLoopCache.HasLoopAsync(sound.AudioFile)) return;
+                seamlessLoopsSwitch.IsOn = sound.DefaultSeamlessLoops;
+                loopHeader.Visibility = seamlessLoopsSwitch.Visibility = Visibility.Visible;
+            };
             #endregion
 
             #region Playback speed
@@ -401,11 +429,16 @@ namespace UniversalSoundboard.Dialogs
 
         private async void ContentDialog_CloseButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
         {
-            if (
-                !volumeChanged
-                && !mutedChanged
-                && !repetitionsChanged
-            ) return;
+            bool loopsChanged = seamlessLoopsSwitch.Visibility == Visibility.Visible
+                && seamlessLoopsSwitch.IsOn != sound.DefaultSeamlessLoops
+                && FileManager.IsUserOnPlus();
+            if (!volumeChanged && !mutedChanged && !repetitionsChanged && !loopsChanged) return;
+
+            if (loopsChanged)
+            {
+                sound.DefaultSeamlessLoops = seamlessLoopsSwitch.IsOn;
+                await FileManager.SetDefaultSeamlessLoopsOfSoundAsync(sound.Uuid, sound.DefaultSeamlessLoops);
+            }
 
             if (volumeChanged || mutedChanged)
             {

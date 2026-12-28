@@ -24,6 +24,37 @@ namespace UniversalSoundboard.Tests.DataAccess
         }
         #endregion
 
+        [TestMethod]
+        public async Task SeamlessLoopDefaultAppliesOnlyToNewPlayback()
+        {
+            var id = Guid.NewGuid();
+            await DatabaseOperations.CreateSoundAsync(id, "Loop", false, Guid.Empty, null, null);
+
+            // Loading a sound also creates its XAML thumbnail.
+            async Task<Sound> LoadAsync()
+            {
+                Task<Sound> load = null;
+                var dispatcher = Windows.ApplicationModel.Core.CoreApplication.MainView.CoreWindow.Dispatcher;
+                await dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal,
+                    () => load = FileManager.GetSoundAsync(id));
+                return await load;
+            }
+
+            var sound = await LoadAsync();
+            Assert.IsTrue(sound.DefaultSeamlessLoops);
+            await FileManager.SetDefaultSeamlessLoopsOfSoundAsync(id, false);
+            sound = await LoadAsync();
+            var playback = new PlayingSoundItem(new PlayingSound(null, sound));
+            Assert.IsFalse(playback.SeamlessLoopsEnabled);
+            await playback.SetSeamlessLoopsAsync(true);
+            Assert.IsFalse((await LoadAsync()).DefaultSeamlessLoops);
+
+            await FileManager.SetDefaultSeamlessLoopsOfSoundAsync(id, true);
+            sound = await LoadAsync();
+            Assert.IsTrue(new PlayingSoundItem(new PlayingSound(null, sound)).SeamlessLoopsEnabled);
+            Assert.AreEqual(0, sound.DefaultRepetitions);
+        }
+
         #region SortSoundsListByCustomOrderAsync
         [TestMethod]
         public async Task SortSoundsListByCustomOrderAsyncShouldCreateNewOrder()

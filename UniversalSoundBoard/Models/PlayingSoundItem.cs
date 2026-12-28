@@ -85,6 +85,8 @@ namespace UniversalSoundboard.Models
         public PlayingSoundItem(PlayingSound playingSound)
         {
             PlayingSound = playingSound;
+            if (playingSound.Sounds.Count == 1)
+                SeamlessLoopsEnabled = playingSound.Sounds[0].DefaultSeamlessLoops;
         }
 
         public static PlayingSoundItem Subscribe(PlayingSound playingSound)

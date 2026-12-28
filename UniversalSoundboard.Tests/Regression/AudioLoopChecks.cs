@@ -22,6 +22,7 @@ internal static class AudioLoopChecks
         Array.Copy(samples, rate / 2, samples, rate / 2 + 2 * period, 2 * period);
         var loop = AudioLoop.Detect(samples);
         check(loop != null && loop.End - loop.Start == period, "sample-accurate stereo period");
+        CheckCache(loop, check);
         var cursor = new LoopCursor(loop) { Remaining = 2 };
         var output = new float[2 * (loop.Length + period * 2 + 3)];
         for (int i = 0; i < output.Length; i += 958)
@@ -62,5 +63,27 @@ internal static class AudioLoopChecks
             cursor.Read(batch.AsSpan(0, 2 * Math.Min(rate / 20, period - frame)));
         check(cursor.Remaining == 0 && cursor.Position == expected,
             "changing from unlimited to one repeat keeps the playhead");
+    }
+
+    private static void CheckCache(AudioLoop loop, Action<bool, string> check)
+    {
+        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        var cache = new LoopCacheFile(path, 123, 456);
+        try
+        {
+            check(cache.Read() == null, "unanalysed sound has no loop result");
+            cache.Write(null);
+            check(cache.Read() is { Available: false }, "negative detection is cached");
+            cache.Write(loop);
+            check(cache.Read() == new LoopPoints(loop.Length, loop.Start, loop.End),
+                "positive detection preserves exact loop points");
+            check((cache with { Size = 124 }).Read() == null && (cache with { Modified = 457 }).Read() == null,
+                "changed audio invalidates the cached result");
+            cache.Write(loop with { Start = 0 });
+            check(cache.Read() == null, "unsafe blend offsets are rejected");
+            File.WriteAllBytes(path, new byte[10]);
+            check(cache.Read() == null, "truncated loop cache is ignored");
+        }
+        finally { File.Delete(path); }
     }
 }

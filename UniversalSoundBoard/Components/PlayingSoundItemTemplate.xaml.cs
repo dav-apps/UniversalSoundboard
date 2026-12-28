@@ -467,14 +467,31 @@ namespace UniversalSoundboard.Components
                 await PlayingSoundItem.SetPosition(Convert.ToInt32(e.NewValue));
         }
 
-        private async void MenuFlyout_Opening(object sender, object e)
+        private async Task UpdateLoopOptionAsync()
         {
+            LoopSeparator.Visibility = SeamlessLoopsItem.Visibility = Visibility.Collapsed;
+            var item = PlayingSoundItem;
+            if (item == null || PlayingSound?.Sounds.Count != 1) return;
+
+            var sound = PlayingSound.Sounds[0];
+            var file = sound.AudioFile;
+            if (!await AudioLoopCache.HasLoopAsync(file)) return;
+
+            // The template can be reused while a previously unseen file is decoded.
+            if (item != PlayingSoundItem || PlayingSound?.Sounds.Count != 1
+                || PlayingSound.Sounds[0] != sound || sound.AudioFile != file) return;
+
             bool plus = FileManager.IsUserOnPlus();
-            LoopSeparator.Visibility = SeamlessLoopsItem.Visibility =
-                PlayingSound.Sounds.Count == 1 ? Visibility.Visible : Visibility.Collapsed;
             SeamlessLoopsItem.Text = FileManager.loader.GetString("SeamlessLoops") + (plus ? "" : "  ·  PLUS");
             SeamlessLoopsItem.IsChecked = plus && PlayingSoundItem.SeamlessLoopsEnabled;
             ToolTipService.SetToolTip(SeamlessLoopsItem, FileManager.loader.GetString("SeamlessLoopsDescription"));
+
+            LoopSeparator.Visibility = SeamlessLoopsItem.Visibility = Visibility.Visible;
+        }
+
+        private async void MenuFlyout_Opening(object sender, object e)
+        {
+            var loopOption = UpdateLoopOptionAsync();
 
             // First insert the items
             int index = MoreButtonMenuFlyout.Items.ToList().FindIndex(item => item.Name == MoreButtonOutputDeviceFlyoutSubItemName);
@@ -571,6 +588,8 @@ namespace UniversalSoundboard.Components
             playbackSpeedItem_2_0.Click += MoreButton_PlaybackSpeed_2_0x_Click;
             playbackSpeedFlyoutItem.Items.Add(playbackSpeedItem_2_0);
             #endregion
+
+            await loopOption;
         }
 
         private void MenuFlyout_Opened(object sender, object e)

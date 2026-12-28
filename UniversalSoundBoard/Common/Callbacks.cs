@@ -55,6 +55,9 @@ namespace UniversalSoundboard.Common
                 )
             )
             {
+                if (tableObject.TableId == Constants.SoundFileTableId)
+                    _ = AudioLoopCache.PrepareAsync(tableObject.File);
+
                 FileManager.itemViewHolder.TriggerTableObjectFileDownloadCompletedEvent(
                     this,
                     new TableObjectFileDownloadCompletedEventArgs(

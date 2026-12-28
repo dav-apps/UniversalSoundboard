@@ -209,7 +209,7 @@ namespace UniversalSoundboard.Models
                 if (repetitions > 0 && !analyzed)
                 {
                     var source = audioFile;
-                    var detected = await LoopInput.AnalyzeAsync(source);
+                    var detected = await AudioLoopCache.LoadForPlaybackAsync(source);
                     if (source != audioFile) return;
                     analyzed = detected == null || repetitions > 0;
                     if (detected != null && repetitions > 0)

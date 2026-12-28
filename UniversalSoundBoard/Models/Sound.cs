@@ -24,6 +24,7 @@ namespace UniversalSoundboard.Models
         public bool DefaultMuted { get; set; }
         public int DefaultPlaybackSpeed { get; set; }
         public int DefaultRepetitions { get; set; }
+        public bool DefaultSeamlessLoops { get; set; } = true;
         public string DefaultOutputDevice { get; set; }
         public List<Hotkey> Hotkeys { get; set; }
         public string Source { get; set; }

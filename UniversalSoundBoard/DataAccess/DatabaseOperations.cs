@@ -532,6 +532,8 @@ namespace UniversalSoundboard.DataAccess
 
                                 await Dav.Database.CreateTableObjectWithPropertiesAsync(tableObject);
                                 await tableObject.SetFileAsync(new FileInfo(tableObjectFile.Path));
+                                if (tableObject.TableId == Constants.SoundFileTableId)
+                                    _ = AudioLoopCache.PrepareAsync(tableObject.File);
                             }
                             else
                             {

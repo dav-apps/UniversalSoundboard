@@ -726,6 +726,9 @@ namespace UniversalSoundboard.DataAccess
                 int.TryParse(defaultRepetitionsString, out defaultRepetitions);
 
             sound.DefaultRepetitions = defaultRepetitions;
+            if (bool.TryParse(soundTableObject.GetPropertyValue(Constants.SoundTableDefaultSeamlessLoopsPropertyName),
+                out bool seamlessLoops))
+                sound.DefaultSeamlessLoops = seamlessLoops;
 
             // DefaultOutputDevice
             sound.DefaultOutputDevice = soundTableObject.GetPropertyValue(Constants.SoundTableDefaultOutputDevicePropertyName);
@@ -1914,6 +1917,7 @@ namespace UniversalSoundboard.DataAccess
                 source
             );
             await newAudioFile.DeleteAsync();
+            _ = AudioLoopCache.PrepareAsync(soundFileTableObject.File);
 
             if (newImageFile != null)
             {
@@ -1982,6 +1986,14 @@ namespace UniversalSoundboard.DataAccess
             if (soundTableObject == null || soundTableObject.TableId != Constants.SoundTableId) return;
 
             await soundTableObject.SetPropertyValueAsync(Constants.SoundTableDefaultRepetitionsPropertyName, defaultRepetitions.ToString());
+        }
+
+        public static async Task SetDefaultSeamlessLoopsOfSoundAsync(Guid uuid, bool enabled)
+        {
+            var soundTableObject = await Dav.Database.GetTableObjectAsync(uuid);
+            if (soundTableObject == null || soundTableObject.TableId != Constants.SoundTableId) return;
+
+            await soundTableObject.SetPropertyValueAsync(Constants.SoundTableDefaultSeamlessLoopsPropertyName, enabled.ToString());
         }
 
         public static async Task SetDefaultOutputDeviceOfSoundAsync(Guid uuid, string defaultOutputDevice)
