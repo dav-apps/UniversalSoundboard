@@ -1332,4 +1332,19 @@ V závislosti na velikosti souboru to může chvíli trvat.</value>
   <data name="AppLanguage" xml:space="preserve">
     <value>cs-CZ</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Plynulé smyčky</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Běžné opakování</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard u vhodných zvuků rozpozná opakující se části a automaticky je spojí do plynulé smyčky.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Běžné</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Plynulé</value>
+  </data>
 </root>

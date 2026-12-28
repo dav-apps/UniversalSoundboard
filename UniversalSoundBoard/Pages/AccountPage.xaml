@@ -254,6 +254,24 @@
                                 </Button>
                             </Grid>
 
+                            <StackPanel Name="LoopBorder" Style="{StaticResource PlusCardBorder}"
+                                Visibility="{x:Bind outputDevicesFeatureVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <Grid Padding="20,12"
+                                Visibility="{x:Bind outputDevicesFeatureVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind loopTitle}" Style="{StaticResource PlusCardFeatureTextStyle}" VerticalAlignment="Center" />
+                                <Button Style="{StaticResource InfoButtonStyle}">
+                                    <Button.Flyout>
+                                        <Flyout>
+                                            <TextBlock Text="{x:Bind loopDescription}" MaxWidth="300" TextWrapping="WrapWholeWords" />
+                                        </Flyout>
+                                    </Button.Flyout>
+                                </Button>
+                            </Grid>
+
                             <StackPanel Name="PlusCardBorder4" Style="{StaticResource PlusCardBorder}" />
 
                             <StackPanel Padding="20,12">

@@ -1332,4 +1332,19 @@ Proses ini mungkin perlu waktu, tergantung ukuran berkas.</value>
   <data name="AppLanguage" xml:space="preserve">
     <value>id-ID</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Pengulangan tanpa jeda</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Pengulangan biasa</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard mendeteksi bagian yang berulang pada suara yang kompatibel dan otomatis menyambungkannya tanpa jeda.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Biasa</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Tanpa jeda</value>
+  </data>
 </root>

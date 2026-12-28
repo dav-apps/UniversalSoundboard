@@ -1332,4 +1332,19 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="AppLanguage" xml:space="preserve">
     <value>vi-VN</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Vòng lặp liền mạch</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Lặp lại thông thường</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard phát hiện các đoạn lặp lại trong âm thanh phù hợp và tự động nối chúng thành một vòng lặp liền mạch.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Thông thường</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Liền mạch</value>
+  </data>
 </root>

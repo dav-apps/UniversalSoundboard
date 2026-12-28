@@ -912,6 +912,8 @@
                                 <MenuFlyoutItem Name="MoreButton_Repeat_5x" Text="5×" UseLayoutRounding="False" Click="MoreButton_Repeat_5x_Click" />
                                 <MenuFlyoutItem Name="MoreButton_Repeat_10x" Text="10×" UseLayoutRounding="False" Click="MoreButton_Repeat_10x_Click" />
                                 <MenuFlyoutItem Name="MoreButton_Repeat_endless" Text="∞" UseLayoutRounding="False" Click="MoreButton_Repeat_endless_Click" />
+                                <MenuFlyoutSeparator x:Name="LoopSeparator" />
+                                <ToggleMenuFlyoutItem x:Name="SeamlessLoopsItem" Click="SeamlessLoops_Click" />
                             </MenuFlyoutSubItem>
                             
                             <MenuFlyoutItem

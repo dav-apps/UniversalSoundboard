@@ -1334,4 +1334,19 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="AppLanguage" xml:space="preserve">
     <value>fr-FR</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Boucles sans coupure</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Répétition normale</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard détecte les passages qui se répètent dans les sons compatibles et les assemble automatiquement en une boucle fluide.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Sans coupure</value>
+  </data>
 </root>

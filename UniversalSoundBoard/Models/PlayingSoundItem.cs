@@ -126,6 +126,8 @@ namespace UniversalSoundboard.Models
 
             // Subscribe to ItemViewHolder events
             FileManager.itemViewHolder.PropertyChanged += ItemViewHolder_PropertyChanged;
+            FileManager.itemViewHolder.UserSyncFinished += RefreshLoopAccess;
+            FileManager.itemViewHolder.UserPlanChanged += RefreshLoopAccess;
             FileManager.itemViewHolder.SoundDeleted += ItemViewHolder_SoundDeleted;
 
             // Subscribe to MediaPlayer events
@@ -199,6 +201,9 @@ namespace UniversalSoundboard.Models
 
             switch(e.PropertyName)
             {
+                case ItemViewHolder.PlusPurchasedKey:
+                    RefreshLoopAccess(sender, EventArgs.Empty);
+                    break;
                 case ItemViewHolder.VolumeKey:
                     PlayingSound.AudioPlayer.Volume = (double)PlayingSound.Volume / 100 * FileManager.itemViewHolder.Volume / 100;
                     break;
@@ -431,9 +436,29 @@ namespace UniversalSoundboard.Models
         #endregion
 
         #region Functionality
-        private void UpdateLoopCount()
+        public bool SeamlessLoopsEnabled { get; private set; } = true;
+
+        public async Task SetSeamlessLoopsAsync(bool enabled)
         {
-            PlayingSound.AudioPlayer.SetRepetitions(PlayingSound.Sounds.Count == 1 ? PlayingSound.Repetitions : 0);
+            SeamlessLoopsEnabled = enabled;
+            await ApplyLoopSettingsAsync();
+        }
+
+        private async void RefreshLoopAccess(object sender, EventArgs args)
+        {
+            await ApplyLoopSettingsAsync();
+        }
+
+        private bool UpdateLoopCount()
+        {
+            bool enabled = PlayingSound.Sounds.Count == 1 && SeamlessLoopsEnabled && FileManager.IsUserOnPlus();
+            return PlayingSound.AudioPlayer.SetRepetitions(enabled ? PlayingSound.Repetitions : 0);
+        }
+
+        private async Task ApplyLoopSettingsAsync()
+        {
+            if (!removed && PlayingSound.AudioPlayer != null && UpdateLoopCount())
+                await InitAudioPlayer();
         }
 
         private async Task<bool> InitAudioPlayer()
@@ -1044,15 +1069,14 @@ namespace UniversalSoundboard.Models
         public async Task SetRepetitions(int repetitions)
         {
             PlayingSound.Repetitions = repetitions;
-            UpdateLoopCount();
+            var update = ApplyLoopSettingsAsync();
 
             // Update the UI
             RepetitionsChanged?.Invoke(this, new RepetitionsChangedEventArgs(repetitions));
 
             // Save the new repetitions
             await FileManager.SetRepetitionsOfPlayingSoundAsync(PlayingSound.Uuid, repetitions);
-            if (repetitions > 0 && PlayingSound.Sounds.Count == 1 && !removed)
-                await InitAudioPlayer();
+            await update;
         }
 
         public async void SetPlaybackSpeed(int playbackSpeed)
@@ -1192,6 +1216,9 @@ namespace UniversalSoundboard.Models
         {
             if (removed) return;
             removed = true;
+            FileManager.itemViewHolder.UserSyncFinished -= RefreshLoopAccess;
+            FileManager.itemViewHolder.UserPlanChanged -= RefreshLoopAccess;
+            FileManager.itemViewHolder.PropertyChanged -= ItemViewHolder_PropertyChanged;
 
             // Remove the PlayingSound from the list
             FileManager.itemViewHolder.PlayingSounds.Remove(PlayingSound);

@@ -21,6 +21,51 @@ namespace UniversalSoundboard.Dialogs
         private readonly System.Threading.CancellationTokenSource loginCancellation = new System.Threading.CancellationTokenSource();
         private readonly TaskCompletionSource<bool> closed = new TaskCompletionSource<bool>();
         string price = "";
+        private readonly string loopTitle = FileManager.loader.GetString("SeamlessLoops");
+        private readonly string loopDescription = FileManager.loader.GetString("SeamlessLoopsDescription");
+        private readonly string normalTitle = FileManager.loader.GetString("NormalLoop");
+        private readonly string normalLabel = FileManager.loader.GetString("PreviewNormal");
+        private readonly string seamlessLabel = FileManager.loader.GetString("PreviewSeamless");
+        private readonly DispatcherTimer previewTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(80) };
+        private Button activePreview;
+
+        private void UpdatePreviewProgress(object sender, object args)
+        {
+            if (activePreview == null || !Preview.NaturalDuration.HasTimeSpan) return;
+            double seconds = Preview.NaturalDuration.TimeSpan.TotalSeconds;
+            if (seconds <= 0) return;
+            double fraction = Math.Clamp(Preview.Position.TotalSeconds / seconds, 0, 1);
+            var progress = activePreview == LoopPreview ? LoopProgress : NormalProgress;
+            progress.Rect = new Windows.Foundation.Rect(0, 0, 126 * fraction, 18);
+        }
+
+        private void Preview_Click(object sender, RoutedEventArgs e)
+        {
+            var button = (Button)sender;
+            bool stop = button == activePreview;
+            StopPreview();
+            if (stop) return;
+
+            activePreview = button;
+            bool seamless = button == LoopPreview;
+            (seamless ? LoopIcon : NormalIcon).Glyph = "\uE71A";
+            previewTimer.Start();
+            Preview.Source = new Uri(seamless ? "ms-appx:///Assets/SeamlessLoop.wav" : "ms-appx:///Assets/NormalLoop.wav");
+        }
+
+        private void Preview_Ended(object sender, RoutedEventArgs e) => StopPreview();
+        private void Preview_Failed(object sender, ExceptionRoutedEventArgs e) => StopPreview();
+
+        private void StopPreview()
+        {
+            if (activePreview == null) return;
+            activePreview = null;
+            Preview.Stop();
+            Preview.Source = null;
+            previewTimer.Stop();
+            NormalProgress.Rect = LoopProgress.Rect = new Windows.Foundation.Rect(0, 0, 0, 18);
+            NormalIcon.Glyph = LoopIcon.Glyph = "\uE768";
+        }
 
         public event EventHandler<EventArgs> UpgradePlusSucceeded;
 
@@ -28,6 +73,7 @@ namespace UniversalSoundboard.Dialogs
         {
             this.source = source;
             InitializeComponent();
+            previewTimer.Tick += UpdatePreviewProgress;
             UpdatePriceText();
             Opened += OnOpened;
             Closed += OnClosed;
@@ -43,6 +89,7 @@ namespace UniversalSoundboard.Dialogs
         private void OnClosed(ContentDialog sender, ContentDialogClosedEventArgs args)
         {
             isClosed = true;
+            StopPreview();
             loginCancellation.Cancel();
             closed.TrySetResult(true);
             FileManager.itemViewHolder.PropertyChanged -= ItemViewHolder_PropertyChanged;
@@ -64,6 +111,8 @@ namespace UniversalSoundboard.Dialogs
         private void SetBusy(bool busy)
         {
             isBusy = busy;
+            if (busy) StopPreview();
+            NormalPreview.IsEnabled = LoopPreview.IsEnabled = !busy;
             UpgradePlusButton.IsEnabled = DavPlusButton.IsEnabled = !busy;
         }
 

@@ -1332,4 +1332,19 @@
   <data name="AppLanguage" xml:space="preserve">
     <value>ja-JP</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>シームレスループ</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>通常のリピート</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard は対応するサウンドの繰り返し部分を検出し、つなぎ目が目立たないように自動でループ再生します。</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>通常</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>シームレス</value>
+  </data>
 </root>

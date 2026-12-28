@@ -1332,4 +1332,19 @@ Dit kan even duren, afhankelijk van de bestandsgrootte.</value>
   <data name="AppLanguage" xml:space="preserve">
     <value>nl-NL</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Naadloze lussen</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Normaal herhalen</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard herkent terugkerende passages in geschikte geluiden en voegt ze automatisch samen tot een naadloze lus.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Normaal</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Naadloos</value>
+  </data>
 </root>

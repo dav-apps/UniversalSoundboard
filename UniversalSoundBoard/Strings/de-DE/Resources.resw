@@ -1333,4 +1333,19 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="AppLanguage" xml:space="preserve">
     <value>de-DE</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Nahtlose Wiederholungen</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Normale Wiederholung</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard erkennt wiederkehrende Abschnitte in geeigneten Sounds und verbindet sie automatisch zu einer nahtlosen Schleife.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Nahtlos</value>
+  </data>
 </root>

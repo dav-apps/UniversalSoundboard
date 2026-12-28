@@ -1332,4 +1332,19 @@ Potrebbe volerci un po’ di tempo a seconda delle dimensioni del file.</value>
   <data name="AppLanguage" xml:space="preserve">
     <value>it-IT</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Loop senza interruzioni</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Ripetizione normale</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard rileva i passaggi ripetuti nei suoni compatibili e li unisce automaticamente in un loop senza interruzioni.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Continuo</value>
+  </data>
 </root>

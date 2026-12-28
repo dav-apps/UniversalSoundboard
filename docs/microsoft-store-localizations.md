@@ -2,6 +2,12 @@
 
 Each language has a short description followed by the full description. These drafts are based on the Windows app’s features.
 
+## UniversalSoundboard Plus · Seamless Loops
+
+**de-DE** · Endloser Sound. Ohne hörbare Übergänge. UniversalSoundboard Plus erkennt wiederkehrende Abschnitte in geeigneten Sounds und verbindet sie automatisch zu nahtlosen Schleifen. So laufen Hintergrundmusik und Geräuschkulissen weiter, ohne dass du die Datei bearbeiten musst.
+
+**en-US** · Endless sound. Seamless transitions. UniversalSoundboard Plus automatically detects repeated sections in compatible sounds and joins them into seamless loops. Keep background music and ambience going without editing your audio files.
+
 ## es-ES
 
 **Descripción breve**

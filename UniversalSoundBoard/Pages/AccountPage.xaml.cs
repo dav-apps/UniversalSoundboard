@@ -22,6 +22,8 @@ namespace UniversalSoundboard.Pages
     public sealed partial class AccountPage : Page
     {
         bool outputDevicesFeatureVisible = false;
+        readonly string loopTitle = FileManager.loader.GetString("SeamlessLoops");
+        readonly string loopDescription = FileManager.loader.GetString("SeamlessLoopsDescription");
         bool davPlusHotkeyFeatureVisible = false;
 
         public AccountPage()
@@ -92,6 +94,7 @@ namespace UniversalSoundboard.Pages
                 PlusCardBorder1.BorderBrush = borderBrush;
                 PlusCardBorder2.BorderBrush = borderBrush;
                 PlusCardBorder3.BorderBrush = borderBrush;
+                LoopBorder.BorderBrush = borderBrush;
                 PlusCardBorder4.BorderBrush = borderBrush;
                 PlusCardBorder5.BorderBrush = borderBrush;
             }
@@ -104,6 +107,7 @@ namespace UniversalSoundboard.Pages
                 PlusCardBorder1.BorderBrush = borderBrush;
                 PlusCardBorder2.BorderBrush = borderBrush;
                 PlusCardBorder3.BorderBrush = borderBrush;
+                LoopBorder.BorderBrush = borderBrush;
                 PlusCardBorder4.BorderBrush = borderBrush;
                 PlusCardBorder5.BorderBrush = borderBrush;
             }
@@ -170,7 +174,7 @@ namespace UniversalSoundboard.Pages
         private async void LogoutContentDialog_PrimaryButtonClick(Dialog sender, ContentDialogButtonClickEventArgs args)
         {
             Dav.Logout();
-            UpdateUserLayout();
+            FileManager.itemViewHolder.TriggerUserPlanChangedEvent(this, EventArgs.Empty);
 
             // Remove the sounds that are not saved locally
             await FileManager.RemoveNotLocallySavedSoundsAsync();

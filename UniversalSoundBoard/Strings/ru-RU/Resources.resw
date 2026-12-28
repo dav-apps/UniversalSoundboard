@@ -1332,4 +1332,19 @@
   <data name="AppLanguage" xml:space="preserve">
     <value>ru-RU</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Бесшовное повторение</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Обычное повторение</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard находит повторяющиеся фрагменты в подходящих записях и автоматически соединяет их в бесшовный цикл.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Обычное</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Бесшовное</value>
+  </data>
 </root>

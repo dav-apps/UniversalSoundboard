@@ -269,6 +269,8 @@
     <PRIResource Include="Strings\hu-HU\Resources.resw">
       <SubType>Designer</SubType>
     </PRIResource>
+    <Content Include="Assets\NormalLoop.wav" />
+    <Content Include="Assets\SeamlessLoop.wav" />
     <Content Include="Assets\Fonts\SegoeFluentIcons.ttf" />
     <None Include="UniversalSoundBoard_StoreKey.pfx" />
     <None Include="UniversalSoundBoard_TemporaryKey.pfx" />

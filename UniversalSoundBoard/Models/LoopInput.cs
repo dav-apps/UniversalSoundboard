@@ -21,12 +21,18 @@ namespace UniversalSoundboard.Models
         private readonly LoopCursor cursor;
         private readonly AudioLoop loop;
         private bool ended;
+        private AudioGraph pendingGraph;
+        private AudioFileInputNode previous;
 
         public AudioFrameInputNode Node { get; }
         public TimeSpan Duration => TimeSpan.FromSeconds((double)loop.Length / AudioLoop.Rate);
         public TimeSpan Position
         {
-            get { lock (cursor) return TimeSpan.FromSeconds((double)cursor.Position / AudioLoop.Rate); }
+            get
+            {
+                lock (cursor)
+                    return previous?.Position ?? TimeSpan.FromSeconds((double)cursor.Position / AudioLoop.Rate);
+            }
         }
         public event Action<int> Repeated;
         public event Action Completed;
@@ -66,8 +72,43 @@ namespace UniversalSoundboard.Models
             this.loop = loop;
             cursor = new LoopCursor(loop) { Remaining = repetitions };
             Node = graph.CreateFrameInputNode(graph.EncodingProperties);
+            Node.Stop();
             Node.QuantumStarted += SupplyFrame;
         }
+
+        // FileInputNode.Position identifies the next block only at a graph
+        // quantum boundary. Switching from the UI thread can replay a block.
+        public void TakeOver(AudioGraph graph, AudioFileInputNode file, bool playing)
+        {
+            previous = file;
+            if (playing)
+            {
+                pendingGraph = graph;
+                graph.QuantumStarted += SwitchInput;
+            }
+            else SwitchInput(graph, null);
+        }
+
+        private void SwitchInput(AudioGraph graph, object args)
+        {
+            if (pendingGraph != null) graph.QuantumStarted -= SwitchInput;
+            AudioFileInputNode file;
+            lock (cursor)
+            {
+                file = previous;
+                if (file == null) return;
+                pendingGraph = null;
+                previous = null;
+                cursor.Position = FrameIndex(file.Position);
+                Node.Start();
+                file.Stop();
+            }
+            // Closing a decoder can block. Keep it off the render thread.
+            _ = Task.Run(file.Dispose);
+        }
+
+        private int FrameIndex(TimeSpan position) =>
+            Math.Clamp((int)Math.Round(position.TotalSeconds * AudioLoop.Rate), 0, loop.Length);
 
         public void SetRemaining(int count)
         {
@@ -78,7 +119,8 @@ namespace UniversalSoundboard.Models
         {
             lock (cursor)
             {
-                cursor.Position = Math.Clamp((int)Math.Round(position.TotalSeconds * AudioLoop.Rate), 0, loop.Length);
+                previous?.Seek(position);
+                cursor.Position = FrameIndex(position);
                 ended = false;
             }
             Node.DiscardQueuedFrames();
@@ -97,10 +139,13 @@ namespace UniversalSoundboard.Models
             int required = args.RequiredSamples;
             if (required == 0) return;
             bool complete;
+            int frames;
             lock (cursor)
             {
                 if (ended) return;
                 complete = ended = cursor.Position >= loop.Length;
+                // Batch up to 50 ms, keeping the final batch short.
+                frames = Math.Max(required, Math.Min(AudioLoop.Rate / 20, loop.Length - cursor.Position));
             }
             if (complete)
             {
@@ -108,7 +153,7 @@ namespace UniversalSoundboard.Models
                 return;
             }
 
-            var frame = new AudioFrame((uint)(required * 2 * sizeof(float)));
+            var frame = new AudioFrame((uint)(frames * 2 * sizeof(float)));
             int before, after;
             using (var buffer = frame.LockBuffer(AudioBufferAccessMode.Write))
             using (var reference = buffer.CreateReference())
@@ -117,7 +162,7 @@ namespace UniversalSoundboard.Models
                 lock (cursor)
                 {
                     before = cursor.Remaining;
-                    cursor.Read(new Span<float>(data, (int)capacity / sizeof(float))[..(required * 2)]);
+                    cursor.Read(new Span<float>(data, (int)capacity / sizeof(float))[..(frames * 2)]);
                     after = cursor.Remaining;
                 }
             }
@@ -127,6 +172,17 @@ namespace UniversalSoundboard.Models
 
         public void Dispose()
         {
+            AudioFileInputNode file;
+            AudioGraph graph;
+            lock (cursor)
+            {
+                graph = pendingGraph;
+                pendingGraph = null;
+                file = previous;
+                previous = null;
+            }
+            if (graph != null) graph.QuantumStarted -= SwitchInput;
+            file?.Dispose();
             Node.QuantumStarted -= SupplyFrame;
             Node.Dispose();
         }

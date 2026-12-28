@@ -1332,4 +1332,19 @@ Tempoh proses bergantung pada saiz fail.</value>
   <data name="AppLanguage" xml:space="preserve">
     <value>ms-MY</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Gelung tanpa jeda</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Ulangan biasa</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard mengesan bahagian yang berulang dalam bunyi yang sesuai dan menyambungkannya secara automatik tanpa jeda.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Biasa</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Tanpa jeda</value>
+  </data>
 </root>

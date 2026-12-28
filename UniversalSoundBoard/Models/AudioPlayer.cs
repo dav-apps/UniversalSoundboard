@@ -176,11 +176,12 @@ namespace UniversalSoundboard.Models
         private AudioLoop loop;
         internal event Action<int> LoopRepeated;
 
-        internal void SetRepetitions(int count)
+        internal bool SetRepetitions(int count)
         {
             repetitions = count;
             foreach (var container in AudioGraphContainers)
                 container.LoopInput?.SetRemaining(count);
+            return count > 0 && !analyzed;
         }
 
         internal void ReleaseLoop()
@@ -213,16 +214,20 @@ namespace UniversalSoundboard.Models
                     analyzed = detected == null || repetitions > 0;
                     if (detected != null && repetitions > 0)
                     {
-                        // Repeat can be enabled during playback. Freeze the old
-                        // clock before replacing the source and wiring its effects.
-                        if (isPlaying)
-                            foreach (var container in AudioGraphContainers)
-                                container.AudioGraph.Stop();
-                        if (!audioFileChanged) position = Position;
+                        // Prepare the frame input alongside the running file. Keep the
+                        // graph and its output clock alive throughout the handoff.
                         loop = detected;
+                        if (isInitialized && !audioFileChanged && !outputDevicesChanged)
+                        {
+                            await InitFileInputNodes(handoff: true);
+                            return;
+                        }
                         audioFileChanged = true;
                     }
                 }
+
+                if (isInitialized && !audioFileChanged && !outputDevicesChanged && !effectsChanged)
+                    return;
 
                 if (!isInitialized || outputDevicesChanged)
                 {
@@ -323,21 +328,23 @@ namespace UniversalSoundboard.Models
                 AudioGraphContainers.Add(new AudioGraphContainer(await CreateAudioGraph(null)));
         }
 
-        private async Task InitFileInputNodes()
+        private async Task InitFileInputNodes(bool handoff = false)
         {
-            foreach (var audioGraphContainer in AudioGraphContainers)
-                audioGraphContainer.Input?.Stop();
+            if (!handoff)
+                foreach (var audioGraphContainer in AudioGraphContainers)
+                    audioGraphContainer.Input?.Stop();
 
             foreach (var audioGraphContainer in AudioGraphContainers)
             {
                 audioGraphContainer.LoopInput?.Dispose();
                 audioGraphContainer.LoopInput = null;
-                if (audioGraphContainer.FileInputNode != null)
+                var previous = audioGraphContainer.FileInputNode;
+                if (!handoff && previous != null)
                 {
-                    audioGraphContainer.FileInputNode.FileCompleted -= FileInputNode_FileCompleted;
-                    audioGraphContainer.FileInputNode.Dispose();
+                    previous.FileCompleted -= FileInputNode_FileCompleted;
+                    previous.Dispose();
+                    audioGraphContainer.FileInputNode = null;
                 }
-                audioGraphContainer.FileInputNode = null;
 
                 if (loop != null)
                 {
@@ -362,7 +369,7 @@ namespace UniversalSoundboard.Models
                     audioGraphContainer.FileInputNode.FileCompleted += FileInputNode_FileCompleted;
                 }
 
-                audioGraphContainer.Seek(position);
+                if (!handoff) audioGraphContainer.Seek(position);
                 audioGraphContainer.SetRate(playbackRate);
 
                 // Echo effect
@@ -380,6 +387,20 @@ namespace UniversalSoundboard.Models
                 // Pitch shift effect
                 audioGraphContainer.Input.EffectDefinitions.Add(audioGraphContainer.PitchShiftEffectDefinition);
                 UpdatePitchShiftEffect();
+
+                if (handoff)
+                {
+                    var input = audioGraphContainer.LoopInput;
+                    input.Node.OutgoingGain = previous.OutgoingGain;
+                    input.Node.AddOutgoingConnection(audioGraphContainer.DeviceOutputNode);
+                    previous.FileCompleted -= FileInputNode_FileCompleted;
+                    input.TakeOver(audioGraphContainer.AudioGraph, previous, isPlaying);
+                    audioGraphContainer.FileInputNode = null;
+                }
+                else
+                {
+                    audioGraphContainer.LoopInput?.Node.Start();
+                }
             }
 
             // The nodes are new, so volume, muted and a running fade have to be applied again

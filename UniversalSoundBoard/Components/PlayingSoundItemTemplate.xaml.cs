@@ -469,6 +469,13 @@ namespace UniversalSoundboard.Components
 
         private async void MenuFlyout_Opening(object sender, object e)
         {
+            bool plus = FileManager.IsUserOnPlus();
+            LoopSeparator.Visibility = SeamlessLoopsItem.Visibility =
+                PlayingSound.Sounds.Count == 1 ? Visibility.Visible : Visibility.Collapsed;
+            SeamlessLoopsItem.Text = FileManager.loader.GetString("SeamlessLoops") + (plus ? "" : "  ·  PLUS");
+            SeamlessLoopsItem.IsChecked = plus && PlayingSoundItem.SeamlessLoopsEnabled;
+            ToolTipService.SetToolTip(SeamlessLoopsItem, FileManager.loader.GetString("SeamlessLoopsDescription"));
+
             // First insert the items
             int index = MoreButtonMenuFlyout.Items.ToList().FindIndex(item => item.Name == MoreButtonOutputDeviceFlyoutSubItemName);
             if (index != -1) MoreButtonMenuFlyout.Items.RemoveAt(index);
@@ -604,6 +611,21 @@ namespace UniversalSoundboard.Components
         private void UpgradePlusDialog_UpgradePlusSucceeded(object sender, EventArgs e)
         {
             FileManager.itemViewHolder.PlusPurchased = true;
+        }
+
+        private async void SeamlessLoops_Click(object sender, RoutedEventArgs e)
+        {
+            var item = PlayingSoundItem;
+            bool enabled = SeamlessLoopsItem.IsChecked;
+            if (!FileManager.IsUserOnPlus())
+            {
+                SeamlessLoopsItem.IsChecked = false;
+                upgradePlusDialog = new UpgradePlusDialog("seamless_loops");
+                upgradePlusDialog.UpgradePlusSucceeded += UpgradePlusDialog_UpgradePlusSucceeded;
+                await upgradePlusDialog.ShowAsync();
+                if (!FileManager.IsUserOnPlus()) return;
+            }
+            await item.SetSeamlessLoopsAsync(enabled);
         }
 
         private async void MoreButton_Repeat_0x_Click(object sender, RoutedEventArgs e)

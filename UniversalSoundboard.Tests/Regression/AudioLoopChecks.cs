@@ -45,5 +45,22 @@ internal static class AudioLoopChecks
         cursor.Remaining = 0;
         cursor.Read(output.AsSpan(0, 4));
         check(cursor.Position == loop.End + 1, "disabling repeat preserves the ending");
+
+        // Change the count during playback, with the splice inside a batch.
+        cursor.Position = loop.End - 2600;
+        var batch = new float[2 * (rate / 20)];
+        cursor.Read(batch);
+        cursor.Remaining = int.MaxValue;
+        cursor.Read(batch);
+        check(cursor.Position == loop.Start + 2200, "enabling repeat keeps the live playhead");
+        for (int i = 0; i < batch.Length; i++)
+            if (batch[i] != samples[2 * (loop.Start - 200) + i] / 32768f)
+                throw new Exception($"Discontinuity when enabling repeat at sample {i}");
+        cursor.Remaining = 1;
+        int expected = cursor.Position;
+        for (int frame = 0; frame < period; frame += rate / 20)
+            cursor.Read(batch.AsSpan(0, 2 * Math.Min(rate / 20, period - frame)));
+        check(cursor.Remaining == 0 && cursor.Position == expected,
+            "changing from unlimited to one repeat keeps the playhead");
     }
 }

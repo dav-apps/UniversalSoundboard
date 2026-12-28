@@ -1332,4 +1332,19 @@ Puede tardar un poco según el tamaño del archivo.</value>
   <data name="AppLanguage" xml:space="preserve">
     <value>es-ES</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Bucles sin cortes</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Repetición normal</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard detecta las partes que se repiten en sonidos compatibles y las une automáticamente en un bucle sin cortes.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Sin cortes</value>
+  </data>
 </root>

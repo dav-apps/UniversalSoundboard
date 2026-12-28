@@ -1335,4 +1335,19 @@ This may take some time, depending on how large the import file is.</value>
   <data name="AppLanguage" xml:space="preserve">
     <value>en-US</value>
   </data>
+  <data name="SeamlessLoops" xml:space="preserve">
+    <value>Seamless Loops</value>
+  </data>
+  <data name="NormalLoop" xml:space="preserve">
+    <value>Normal loop</value>
+  </data>
+  <data name="SeamlessLoopsDescription" xml:space="preserve">
+    <value>UniversalSoundboard detects repeated sections in compatible sounds and automatically joins them into a seamless loop.</value>
+  </data>
+  <data name="PreviewNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PreviewSeamless" xml:space="preserve">
+    <value>Seamless</value>
+  </data>
 </root>

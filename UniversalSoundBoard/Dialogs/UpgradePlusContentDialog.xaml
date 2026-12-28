@@ -13,6 +13,19 @@
             <Setter Property="FontSize" Value="15" />
             <Setter Property="TextWrapping" Value="WrapWholeWords" />
         </Style>
+        <Style x:Key="PreviewButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12,9" />
+        </Style>
+        <!-- Contrast-enhanced RMS sampled every 250 ms from the bundled previews. -->
+        <Style x:Key="WaveStyle" TargetType="Path">
+            <Setter Property="Stroke" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="StrokeStartLineCap" Value="Round" />
+            <Setter Property="StrokeEndLineCap" Value="Round" />
+        </Style>
     </ContentDialog.Resources>
 
     <StackPanel>
@@ -50,6 +63,84 @@
                 <ColumnDefinition Width="2*" />
             </Grid.ColumnDefinitions>
 
+            <TextBlock Grid.Column="0">🔁</TextBlock>
+            <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                <TextBlock Text="{x:Bind loopTitle}" FontWeight="SemiBold" />
+                <TextBlock Text="{x:Bind loopDescription}" />
+                <Grid ColumnSpacing="8" Margin="0,10,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Name="NormalPreview" Click="Preview_Click"
+                        Style="{StaticResource PreviewButtonStyle}" AutomationProperties.Name="{x:Bind normalTitle}"
+                        ToolTipService.ToolTip="{x:Bind normalTitle}">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Width="30" Height="30" VerticalAlignment="Center">
+                                <Ellipse Fill="{ThemeResource SystemControlHighlightAccentBrush}" Opacity="0.18" />
+                                <FontIcon x:Name="NormalIcon" Glyph="&#xE768;" FontSize="14" />
+                            </Grid>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock Text="{x:Bind normalLabel}" FontSize="14" FontWeight="SemiBold" />
+                                <Viewbox Height="16" Stretch="Fill">
+                                    <Grid Width="126" Height="18">
+                                        <Path x:Name="NormalWave" Style="{StaticResource WaveStyle}" Opacity="0.42"
+                                            Data="M1,8 V10 M5,5 V13 M9,5 V13 M13,4 V14 M17,1 V17 M21,5 V13 M25,4 V14 M29,7 V11 M33,4 V14 M37,5 V13 M41,5 V13 M45,4 V14 M49,1 V17 M53,5 V13 M57,4 V14 M61,8 V10 M65,8 V10 M69,5 V13 M73,5 V13 M77,4 V14 M81,1 V17 M85,5 V13 M89,4 V14 M93,7 V11 M97,4 V14 M101,5 V13 M105,5 V13 M109,4 V14 M113,1 V17 M117,5 V13 M121,4 V14 M125,8 V10" />
+                                        <Path Style="{StaticResource WaveStyle}" Data="M1,8 V10 M5,5 V13 M9,5 V13 M13,4 V14 M17,1 V17 M21,5 V13 M25,4 V14 M29,7 V11 M33,4 V14 M37,5 V13 M41,5 V13 M45,4 V14 M49,1 V17 M53,5 V13 M57,4 V14 M61,8 V10 M65,8 V10 M69,5 V13 M73,5 V13 M77,4 V14 M81,1 V17 M85,5 V13 M89,4 V14 M93,7 V11 M97,4 V14 M101,5 V13 M105,5 V13 M109,4 V14 M113,1 V17 M117,5 V13 M121,4 V14 M125,8 V10"
+                                            Stroke="{ThemeResource SystemControlHighlightAccentBrush}">
+                                            <Path.Clip>
+                                                <RectangleGeometry x:Name="NormalProgress" Rect="0,0,0,18" />
+                                            </Path.Clip>
+                                        </Path>
+                                    </Grid>
+                                </Viewbox>
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button Grid.Column="1" Name="LoopPreview" Click="Preview_Click"
+                        Style="{StaticResource PreviewButtonStyle}" AutomationProperties.Name="{x:Bind loopTitle}"
+                        ToolTipService.ToolTip="{x:Bind loopTitle}">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Width="30" Height="30" VerticalAlignment="Center">
+                                <Ellipse Fill="{ThemeResource SystemControlHighlightAccentBrush}" Opacity="0.18" />
+                                <FontIcon x:Name="LoopIcon" Glyph="&#xE768;" FontSize="14" />
+                            </Grid>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock Text="{x:Bind seamlessLabel}" FontSize="14" FontWeight="SemiBold" />
+                                <Viewbox Height="16" Stretch="Fill">
+                                    <Grid Width="126" Height="18">
+                                        <Path x:Name="LoopWave" Style="{StaticResource WaveStyle}" Opacity="0.42"
+                                            Data="M1,8 V10 M5,5 V13 M9,5 V13 M13,4 V14 M17,1 V17 M21,5 V13 M25,4 V14 M29,7 V11 M33,4 V14 M37,5 V13 M41,5 V13 M45,4 V14 M49,1 V17 M53,5 V13 M57,4 V14 M61,7 V11 M65,4 V14 M69,5 V13 M73,5 V13 M77,4 V14 M81,1 V17 M85,5 V13 M89,4 V14 M93,7 V11 M97,4 V14 M101,5 V13 M105,5 V13 M109,4 V14 M113,1 V17 M117,5 V13 M121,4 V14 M125,8 V10" />
+                                        <Path Style="{StaticResource WaveStyle}" Data="M1,8 V10 M5,5 V13 M9,5 V13 M13,4 V14 M17,1 V17 M21,5 V13 M25,4 V14 M29,7 V11 M33,4 V14 M37,5 V13 M41,5 V13 M45,4 V14 M49,1 V17 M53,5 V13 M57,4 V14 M61,7 V11 M65,4 V14 M69,5 V13 M73,5 V13 M77,4 V14 M81,1 V17 M85,5 V13 M89,4 V14 M93,7 V11 M97,4 V14 M101,5 V13 M105,5 V13 M109,4 V14 M113,1 V17 M117,5 V13 M121,4 V14 M125,8 V10"
+                                            Stroke="{ThemeResource SystemControlHighlightAccentBrush}">
+                                            <Path.Clip>
+                                                <RectangleGeometry x:Name="LoopProgress" Rect="0,0,0,18" />
+                                            </Path.Clip>
+                                        </Path>
+                                    </Grid>
+                                </Viewbox>
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                </Grid>
+                <MediaElement x:Name="Preview" Height="0" AutoPlay="True"
+                    MediaEnded="Preview_Ended" MediaFailed="Preview_Failed" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Margin="8,6,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0">🚀</TextBlock>
 
             <StackPanel Grid.Column="1" Margin="4,0,0,0">
