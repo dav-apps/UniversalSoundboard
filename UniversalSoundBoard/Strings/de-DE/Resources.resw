@@ -1348,4 +1348,31 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="PreviewSeamless" xml:space="preserve">
     <value>Nahtlos</value>
   </data>
+  <data name="CatalogFavorites.Content" xml:space="preserve">
+    <value>Favoriten</value>
+  </data>
+  <data name="CatalogRecent.Content" xml:space="preserve">
+    <value>Zuletzt angehört</value>
+  </data>
+  <data name="CatalogWeek.Content" xml:space="preserve">
+    <value>Meine Top 10 der letzten 7 Tage</value>
+  </data>
+  <data name="CatalogAdded" xml:space="preserve">
+    <value>Im Soundboard</value>
+  </data>
+  <data name="CatalogRetryAdd" xml:space="preserve">
+    <value>Hinzufügen fehlgeschlagen. Erneut versuchen</value>
+  </data>
+  <data name="CatalogAddError.Text" xml:space="preserve">
+    <value>Der Sound konnte nicht hinzugefügt werden. Bitte versuche es erneut.</value>
+  </data>
+  <data name="CatalogAlternative" xml:space="preserve">
+    <value>Ergebnisse für</value>
+  </data>
+  <data name="CatalogCategories" xml:space="preserve">
+    <value>Kategorien ändern</value>
+  </data>
+  <data name="CatalogUndo" xml:space="preserve">
+    <value>Hinzufügen rückgängig machen</value>
+  </data>
 </root>

@@ -257,6 +257,8 @@ namespace UniversalSoundboard.DataAccess
                                 uuid
                                 name
                                 audioFileUrl
+                                source
+                                type
                                 duration
                             }
                         }

@@ -1350,4 +1350,31 @@ This may take some time, depending on how large the import file is.</value>
   <data name="PreviewSeamless" xml:space="preserve">
     <value>Seamless</value>
   </data>
+  <data name="CatalogFavorites.Content" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="CatalogRecent.Content" xml:space="preserve">
+    <value>Recently played</value>
+  </data>
+  <data name="CatalogWeek.Content" xml:space="preserve">
+    <value>My top 10 over the last 7 days</value>
+  </data>
+  <data name="CatalogAdded" xml:space="preserve">
+    <value>Already in soundboard</value>
+  </data>
+  <data name="CatalogRetryAdd" xml:space="preserve">
+    <value>Could not add sound. Try again</value>
+  </data>
+  <data name="CatalogAddError.Text" xml:space="preserve">
+    <value>Could not add the sound. Please try again.</value>
+  </data>
+  <data name="CatalogAlternative" xml:space="preserve">
+    <value>Results for</value>
+  </data>
+  <data name="CatalogCategories" xml:space="preserve">
+    <value>Change categories</value>
+  </data>
+  <data name="CatalogUndo" xml:space="preserve">
+    <value>Undo adding sound</value>
+  </data>
 </root>

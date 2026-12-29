@@ -66,7 +66,7 @@
                     <TextBlock
                         Name="NameTextBlock"
                         Style="{StaticResource TitleTextBlockStyle}"
-                        Text="{x:Bind soundItem.Name}"
+                        Text="{x:Bind soundItem.DisplayTitle}"
                         TextWrapping="WrapWholeWords"
                         MaxWidth="380"
                         ToolTipService.ToolTip="{x:Bind soundItem.Name}" />
@@ -148,10 +148,12 @@
                     </ToolTipService.ToolTip>
                 </Button>
 
+                <TextBlock Name="AddError" x:Uid="CatalogAddError" Visibility="Collapsed"
+                    HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,8" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
                     <Button
                         Name="AddToSoundboardButton"
-                        IsEnabled="{x:Bind isInSoundboard, Converter={StaticResource InvertBooleanConverter}}"
+                        IsEnabled="{x:Bind canAdd}"
                         Click="AddToSoundboardButton_Click">
 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">

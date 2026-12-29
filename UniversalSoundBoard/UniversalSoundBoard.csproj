@@ -34,6 +34,8 @@
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
     <Compile Include="Common\Constants.cs" />
+    <Compile Include="Common\Catalog.cs" />
+    <Compile Include="DataAccess\CatalogLibrary.cs" />
     <Compile Include="Common\Waveform.cs" />
     <Compile Include="Common\AudioLoop.cs" />
     <Compile Include="Common\AudioLoopCache.cs" />

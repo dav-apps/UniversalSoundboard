@@ -6,6 +6,7 @@
     <Nullable>disable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\..\UniversalSoundBoard\Common\Catalog.cs" Link="Catalog.cs" />
     <Compile Include="..\..\UniversalSoundBoard\Common\LoopCacheFile.cs" Link="LoopCacheFile.cs" />
     <Compile Include="..\..\UniversalSoundBoard\Common\AudioLoop.cs" Link="AudioLoop.cs" />
     <Compile Include="..\..\UniversalSoundBoard\Common\Waveform.cs" Link="Waveform.cs" />

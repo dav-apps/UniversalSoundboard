@@ -3,7 +3,6 @@ using Sentry;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using UniversalSoundboard.Common;
 using UniversalSoundboard.Components;
@@ -13,7 +12,6 @@ using UniversalSoundboard.Models;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Media.Core;
 using Windows.Media.Playback;
-using Windows.Storage;
 using Windows.System;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -35,6 +33,7 @@ namespace UniversalSoundboard.Pages
         private int downloadProgress = 0;
         private bool belongsToUser = false;
         private bool isInSoundboard = true;
+        private bool canAdd => !isInSoundboard && !isDownloading;
         private bool promoteButtonVisible = false;
         private bool moreButtonVisible = false;
         private Task<SoundPromotionResponse> createSoundPromotionTask;
@@ -106,21 +105,10 @@ namespace UniversalSoundboard.Pages
                     sourceUri = new Uri(soundItem.Source);
             }
 
-            // Check if the sound is already in the soundboard
-            var sound = FileManager.itemViewHolder.AllSounds.FirstOrDefault(s =>
-            {
-                if (s.Source == null) return false;
-
-                if (soundItem.Source != null)
-                    return s.Source.Equals(soundItem.Source);
-
-                return s.Source.Equals(soundItem.Uuid);
-            });
-
             if (soundItem.User != null)
                 belongsToUser = soundItem.User.Id == Dav.User.Id;
 
-            isInSoundboard = sound != null;
+            isInSoundboard = CatalogLibrary.Contains(soundItem);
             promoteButtonVisible = belongsToUser && soundItem.Promotion == null;
             moreButtonVisible = soundItem.Source == null && !belongsToUser;
 
@@ -166,7 +154,11 @@ namespace UniversalSoundboard.Pages
             if (isPlaying)
                 mediaPlayer.Pause();
             else
+            {
                 mediaPlayer.Play();
+                CatalogLibrary.RecordPreview(soundItem.Uuid);
+                SentrySdk.CaptureMessage("Catalog-DetailPreview");
+            }
 
             isPlaying = !isPlaying;
             UpdatePlayPauseButtonUI();
@@ -214,64 +206,21 @@ namespace UniversalSoundboard.Pages
             await AddSoundToSoundboard(categoryUuids);
         }
 
-        public async Task AddSoundToSoundboard(List<Guid> categoryUuids)
+        private async Task AddSoundToSoundboard(List<Guid> categoryUuids)
         {
-            // Start downloading the audio file
+            if (isDownloading) return;
             isDownloading = true;
             downloadProgress = 0;
-
-            var progress = new Progress<int>((int value) => DownloadProgress(value));
-            var cancellationTokenSource = new CancellationTokenSource();
-            bool downloadSuccess = false;
-
-            // Create a file in the cache
-            StorageFolder cacheFolder = ApplicationData.Current.LocalCacheFolder;
-            StorageFile targetFile = await cacheFolder.CreateFileAsync(string.Format("storedownload.{0}", soundItem.Type), CreationCollisionOption.GenerateUniqueName);
-
-            await Task.Run(async () =>
+            AddError.Visibility = Visibility.Collapsed;
+            Bindings.Update();
+            await CatalogLibrary.AddAsync(soundItem, categoryUuids, new Progress<int>(value =>
             {
-                downloadSuccess = (
-                    await FileManager.DownloadBinaryDataToFile(
-                        targetFile,
-                        new Uri(soundItem.AudioFileUrl),
-                        progress,
-                        cancellationTokenSource.Token
-                    )
-                ).Key;
-            });
-
+                downloadProgress = value;
+                Bindings.Update();
+            }));
+            isInSoundboard = CatalogLibrary.Contains(soundItem);
             isDownloading = false;
-            Bindings.Update();
-
-            // Save the sound in the database
-            Guid uuid = await FileManager.CreateSoundAsync(
-                null,
-                soundItem.Name,
-                categoryUuids,
-                targetFile,
-                null,
-                soundItem.Source ?? soundItem.Uuid
-            );
-
-            // Add the sound to the list
-            await FileManager.AddSound(uuid);
-
-            SentrySdk.CaptureMessage("StoreSoundPage-AddToSoundboard", scope =>
-            {
-                scope.SetTags(new Dictionary<string, string>
-                {
-                    { "SoundUuid", soundItem.Uuid },
-                    { "SoundName", soundItem.Name }
-                });
-            });
-
-            isInSoundboard = true;
-            Bindings.Update();
-        }
-
-        private void DownloadProgress(int value)
-        {
-            downloadProgress = value;
+            AddError.Visibility = isInSoundboard ? Visibility.Collapsed : Visibility.Visible;
             Bindings.Update();
         }
 

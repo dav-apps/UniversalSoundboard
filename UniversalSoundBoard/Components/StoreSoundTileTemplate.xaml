@@ -11,6 +11,7 @@
     d:DesignHeight="300"
     d:DesignWidth="400"
     Loaded="UserControl_Loaded"
+    Unloaded="UserControl_Unloaded"
     DataContextChanged="UserControl_DataContextChanged">
 
     <UserControl.Resources>
@@ -36,11 +37,17 @@
         </Style>
     </UserControl.Resources>
 
-    <StackPanel
-        Orientation="Horizontal"
+    <Grid
         Width="{x:Bind width}"
-        Padding="12"
+        Padding="4,10"
         Background="Transparent">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
 
         <Button
             x:Name="PlayPauseButton"
@@ -72,10 +79,10 @@
             Orientation="Vertical"
             VerticalAlignment="Center"
             HorizontalAlignment="Left"
-            Margin="12,0,0,0">
+            Grid.Column="1" Margin="6,0">
 
             <TextBlock
-                Text="{x:Bind SoundItem.Name}"
+                Text="{x:Bind SoundItem.DisplayTitle}" TextTrimming="CharacterEllipsis"
                 FontSize="15"
                 ToolTipService.ToolTip="{x:Bind SoundItem.Name}" />
 
@@ -85,5 +92,10 @@
                 FontWeight="ExtraLight"
                 Visibility="{x:Bind durationText, Converter={StaticResource NullToVisibilityConverter}}" />
         </StackPanel>
-    </StackPanel>
+
+        <Button Name="FavoriteButton" Grid.Column="2" Style="{StaticResource ActionButtonStyle}"
+            Click="FavoriteButton_Click" />
+        <Button Name="QuickAddButton" Grid.Column="3" Style="{StaticResource ActionButtonStyle}"
+            Click="QuickAddButton_Click" />
+    </Grid>
 </UserControl>

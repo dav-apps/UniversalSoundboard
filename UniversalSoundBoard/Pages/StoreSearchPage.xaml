@@ -43,7 +43,7 @@
                 <AutoSuggestBox
                     Name="SearchAutoSuggestBox"
                     x:Uid="StoreSearchAutoSuggestBox"
-                    ItemsSource="{Binding Tags}"
+                    TextChanged="SearchAutoSuggestBox_TextChanged"
                     QueryIcon="Find"
                     HorizontalAlignment="Center"
                     Width="400"
@@ -52,6 +52,8 @@
                     Margin="0,24,0,0"
                     QuerySubmitted="SearchAutoSuggestBox_QuerySubmitted" />
 
+                <TextBlock Name="ResultHeading" HorizontalAlignment="Center" Margin="0,12,0,0"
+                    Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
                 <GridView
                     Name="SoundsGridView"
                     ItemTemplate="{StaticResource StoreSoundTileItemTemplate}"

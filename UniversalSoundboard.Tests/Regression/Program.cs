@@ -7,6 +7,18 @@ void Check(bool condition, string description)
     checks++;
 }
 
+Check(Catalog.Title("Blood_Drip_02.WAV") == "Blood Drip 02", "catalog preserves take numbers");
+Check(Catalog.Title("Jump 2.0") == "Jump 2.0" && Catalog.Title(".wav") == ".wav",
+    "catalog preserves meaningful dots and nonempty names");
+Check(Catalog.Alternative("APPLAUS") == "applause" && Catalog.Alternative("voice") == "Stimme"
+    && Catalog.Alternative("unlisted") == null, "catalog alternatives work in both directions");
+Check(Catalog.Suggestions("  appla ", new[] { "crowd applause", "Applause", "applause" })
+    .SequenceEqual(new[] { "Applaus", "Applause", "crowd applause" }),
+    "catalog suggestions prefer prefixes and ignore duplicate casing");
+Check(Catalog.Suggestions(" ", Array.Empty<string>()).Length == 0, "blank catalog query");
+Check(Catalog.Starts("1000001,1000000,invalid,395201,395200", 1000000)
+    .SequenceEqual(new long[] { 1000000, 395201 }), "catalog ignores expired, invalid and future starts");
+
 using (var wav = new MemoryStream())
 {
     using var writer = new BinaryWriter(wav);
