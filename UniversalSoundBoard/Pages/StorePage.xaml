@@ -61,6 +61,23 @@
                     <Button x:Uid="CatalogRecent" Click="Recent_Click" Margin="4" />
                     <Button x:Uid="CatalogWeek" Click="Week_Click" Margin="4" />
                 </controls:WrapPanel>
+                <TextBlock x:Uid="PackHeading" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <GridView ItemsSource="{x:Bind starterPacks}" IsItemClickEnabled="True"
+                    SelectionMode="None" ItemClick="Pack_Click" Margin="0,10,0,24">
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="models:StarterPack">
+                            <Border Width="184" Padding="14" CornerRadius="8"
+                                Background="{ThemeResource SystemControlBackgroundListLowBrush}">
+                                <StackPanel Spacing="6">
+                                    <FontIcon Glyph="{x:Bind Icon}" FontSize="26" HorizontalAlignment="Left"
+                                        Foreground="{ThemeResource SystemControlHighlightAccentBrush}" />
+                                    <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
+                                    <TextBlock Text="{x:Bind Subtitle}" Opacity="0.8" FontSize="13" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
                 <TextBlock
                     x:Uid="StorePage-SoundsOfTheDayTextBlock"
                     Style="{StaticResource SubtitleTextBlockStyle}"

@@ -181,6 +181,10 @@ namespace UniversalSoundboard.Pages
                 case ItemViewHolder.CurrentThemeKey:
                     SetThemeColors();
                     break;
+                case ItemViewHolder.SelectedCategoryKey:
+                    if (FileManager.itemViewHolder.Page == typeof(SoundPage))
+                        SelectCategory(FileManager.itemViewHolder.SelectedCategory);
+                    break;
                 case ItemViewHolder.TitleKey:
                     UpdateTitleWidth();
                     break;

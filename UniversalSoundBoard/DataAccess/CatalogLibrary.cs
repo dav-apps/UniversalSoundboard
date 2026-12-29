@@ -68,7 +68,7 @@ namespace UniversalSoundboard.DataAccess
         }
 
         public static async Task<Sound> AddAsync(SoundResponse item, List<Guid> categories,
-            IProgress<int> progress = null)
+            IProgress<int> progress = null, StarterPack pack = null, string title = null)
         {
             string key = item.Source ?? item.Uuid;
             if (Contains(item) || !Pending.Add(key)) return null;
@@ -77,7 +77,8 @@ namespace UniversalSoundboard.DataAccess
             void Track(string name) => SentrySdk.CaptureMessage(name, scope =>
             {
                 scope.SetTag("SoundUuid", item.Uuid);
-                scope.SetTag("Section", progress == null ? "Tile" : "Details");
+                scope.SetTag("Section", pack != null ? "Pack" : progress == null ? "Tile" : "Details");
+                if (pack != null) scope.SetTag("pack", pack.Id);
                 if (name == "StoreSoundPage-AddToSoundboard") scope.SetTag("SoundName", item.Name);
             });
 
@@ -85,10 +86,14 @@ namespace UniversalSoundboard.DataAccess
             {
                 Changed?.Invoke(null, EventArgs.Empty);
                 Track("Catalog-AddStarted");
+                var audioUri = new Uri(item.AudioFileUrl);
+                // Freesound serves MP3 previews even for WAV and FLAC originals.
+                string extension = audioUri.AbsolutePath.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase)
+                    ? "mp3" : item.Type;
                 file = await ApplicationData.Current.LocalCacheFolder.CreateFileAsync(
-                    $"storedownload.{item.Type}", CreationCollisionOption.GenerateUniqueName);
+                    $"storedownload.{extension}", CreationCollisionOption.GenerateUniqueName);
                 var result = await FileManager.DownloadBinaryDataToFile(file,
-                    new Uri(item.AudioFileUrl), progress, CancellationToken.None);
+                    audioUri, progress, CancellationToken.None);
                 if (!result.Key || (await file.GetBasicPropertiesAsync()).Size == 0)
                 {
                     Track("Catalog-DownloadFailed");
@@ -96,14 +101,15 @@ namespace UniversalSoundboard.DataAccess
                 }
 
                 stage = "Save";
-                var uuid = await FileManager.CreateSoundAsync(null, Catalog.Title(item.Name), categories, file, null, key);
+                if (pack != null) categories = new() { await PackLibrary.EnsureCategoryAsync(pack) };
+                var uuid = await FileManager.CreateSoundAsync(null, title ?? Catalog.Title(item.Name), categories, file, null, key);
                 if (uuid == Guid.Empty) throw new IOException("Catalog sound was not saved.");
                 file = null; // CreateSoundAsync consumed the cache file.
                 await FileManager.AddSound(uuid);
                 var sound = FileManager.itemViewHolder.AllSounds.FirstOrDefault(s => s.Uuid == uuid);
                 if (sound == null)
                     throw new IOException("Catalog sound was not loaded.");
-                Track("StoreSoundPage-AddToSoundboard");
+                Track(pack == null ? "StoreSoundPage-AddToSoundboard" : "Catalog-PackTrackAdded");
                 return sound;
             }
             catch (Exception ex)

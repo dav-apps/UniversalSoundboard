@@ -530,6 +530,7 @@ namespace UniversalSoundboard.Models
 
                 PlayingSound.AudioPlayer.Play();
                 positionChangeTimer.Start();
+                PackLibrary.RecordFirstPlay(CurrentSound);
 
                 // The AudioPlayer ends the fade in on its own once the gain ramp has finished,
                 // no timer needed here

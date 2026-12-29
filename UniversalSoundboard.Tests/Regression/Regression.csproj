@@ -6,6 +6,9 @@
     <Nullable>disable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="..\..\UniversalSoundBoard\Strings\de-DE\Resources.resw" Link="de-DE.resw" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\UniversalSoundBoard\Strings\en-US\Resources.resw" Link="en-US.resw" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="..\..\UniversalSoundBoard\Models\StarterPack.cs" Link="StarterPack.cs" />
     <Compile Include="..\..\UniversalSoundBoard\Common\Catalog.cs" Link="Catalog.cs" />
     <Compile Include="..\..\UniversalSoundBoard\Common\LoopCacheFile.cs" Link="LoopCacheFile.cs" />
     <Compile Include="..\..\UniversalSoundBoard\Common\AudioLoop.cs" Link="AudioLoop.cs" />

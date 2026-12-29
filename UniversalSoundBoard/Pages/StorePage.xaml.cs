@@ -34,6 +34,14 @@ namespace UniversalSoundboard.Pages
         bool loadFailed;
         bool loading;
 
+        private readonly StarterPack[] starterPacks = StarterPack.Create(FileManager.loader.GetString);
+
+        private void Pack_Click(object sender, ItemClickEventArgs e)
+        {
+            MainPage.NavigateToPage(typeof(StorePackPage), ((StarterPack)e.ClickedItem).Id,
+                new DrillInNavigationTransitionInfo());
+        }
+
         public StorePage()
         {
             InitializeComponent();

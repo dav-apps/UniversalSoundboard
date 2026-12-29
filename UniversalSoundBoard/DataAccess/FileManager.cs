@@ -3008,6 +3008,7 @@ namespace UniversalSoundboard.DataAccess
         {
             if (
                 itemViewHolder.Page == typeof(StoreSoundPage)
+                || itemViewHolder.Page == typeof(StorePackPage)
                 || itemViewHolder.Page == typeof(StoreProfilePage)
                 || itemViewHolder.Page == typeof(StoreSearchPage)
                 || itemViewHolder.Page == typeof(PublishSoundPage)

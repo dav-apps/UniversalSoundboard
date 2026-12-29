@@ -102,6 +102,7 @@ namespace UniversalSoundboard.Converters
             var type = value as Type;
             bool isStorePageType =
                 type == typeof(StorePage)
+                || type == typeof(StorePackPage)
                 || type == typeof(StoreSoundPage)
                 || type == typeof(StoreSearchPage)
                 || type == typeof(StoreProfilePage);

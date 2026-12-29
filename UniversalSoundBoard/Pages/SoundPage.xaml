@@ -351,11 +351,17 @@
                         </Button.Flyout>
                     </Button>
 
+                    <Button Name="StarterPacksButton" x:Uid="StarterPacksButton"
+                        Style="{StaticResource StartMessageButtonStyle}" Margin="0,12,0,0"
+                        RelativePanel.Below="StartMessageAddFirstSoundButton"
+                        RelativePanel.AlignHorizontalCenterWithPanel="True"
+                        IsEnabled="{x:Bind startMessageButtonsEnabled}" Click="StarterPacksButton_Click" />
+
                     <TextBlock
                         Name="StartMessageExistingSoundboardTitleTextBlock"
                         x:Uid="StartMessageExistingSoundboardTitleTextBlock"
                         Style="{StaticResource StartMessageTitleStyle}"
-                        RelativePanel.Below="StartMessageAddFirstSoundButton"
+                        RelativePanel.Below="StarterPacksButton"
                         RelativePanel.AlignHorizontalCenterWithPanel="True" />
 
                     <StackPanel

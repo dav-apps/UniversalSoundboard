@@ -597,6 +597,12 @@ namespace UniversalSoundboard.Pages
             FileManager.itemViewHolder.TriggerSoundDownloadEvent(sender as SoundDownloadDialog, EventArgs.Empty);
         }
 
+        private void StarterPacksButton_Click(object sender, RoutedEventArgs e)
+        {
+            SentrySdk.CaptureMessage("Catalog-Pack-Onboarding");
+            FileManager.NavigateToStorePage();
+        }
+
         private async void StartMessageLoginButton_Click(object sender, RoutedEventArgs e)
         {
             bool result = await AccountPage.ShowLoginPage();

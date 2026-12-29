@@ -77,6 +77,11 @@
     <Compile Include="Dialogs\StoreAddToSoundboardDialog.cs" />
     <Compile Include="Dialogs\EditSoundDialog.cs" />
     <Compile Include="Models\ApiModels.cs" />
+    <Compile Include="Models\StarterPack.cs" />
+    <Compile Include="DataAccess\PackLibrary.cs" />
+    <Compile Include="Pages\StorePackPage.xaml.cs">
+      <DependentUpon>StorePackPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Models\AudioGraphContainer.cs" />
     <Compile Include="Models\HotkeyItem.cs" />
     <Compile Include="Components\HotkeyItemTemplate.xaml.cs">
@@ -455,6 +460,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\SoundRecorderPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\StorePackPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

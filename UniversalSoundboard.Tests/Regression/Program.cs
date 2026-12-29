@@ -7,6 +7,8 @@ void Check(bool condition, string description)
     checks++;
 }
 
+StarterPackChecks.Run(Check);
+
 Check(Catalog.Title("Blood_Drip_02.WAV") == "Blood Drip 02", "catalog preserves take numbers");
 Check(Catalog.Title("Jump 2.0") == "Jump 2.0" && Catalog.Title(".wav") == ".wav",
     "catalog preserves meaningful dots and nonempty names");
