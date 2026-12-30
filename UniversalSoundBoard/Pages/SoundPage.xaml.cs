@@ -590,6 +590,8 @@ namespace UniversalSoundboard.Pages
 
             SoundboardHeading.Visibility = showOwnSounds ? Visibility.Visible : Visibility.Collapsed;
             NoOwnSoundsText.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            // The gap separates the catalog from the own sounds above it
+            CatalogSection.Margin = new Thickness(12, showOwnSounds ? 24 : 0, 12, 16);
             CatalogSection.Visibility = SoundboardScopeButton.IsChecked == true ? Visibility.Collapsed : Visibility.Visible;
         }
 
