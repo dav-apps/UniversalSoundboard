@@ -60,11 +60,20 @@
                     Height="150"
                     Visibility="{x:Bind userId, Converter={StaticResource IntToVisibilityConverter}}" />
 
-                <TextBlock
-                    Style="{StaticResource TitleTextBlockStyle}"
-                    Text="{x:Bind userFirstName}"
-                    HorizontalAlignment="Center"
-                    Margin="0,18,0,0" />
+                <Grid Margin="0,18,0,0">
+                    <TextBlock
+                        Style="{StaticResource TitleTextBlockStyle}"
+                        Text="{x:Bind userFirstName}"
+                        HorizontalAlignment="Center" />
+
+                    <components:Skeleton
+                        IsLoading="{x:Bind isUserLoading}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                        <Border Style="{StaticResource SkeletonBarStyle}" Width="160" Height="20" />
+                    </components:Skeleton>
+                </Grid>
 
                 <TextBlock
                     Text="{x:Bind numberOfSoundsText}"
@@ -119,12 +128,29 @@
                     </GridView.ItemsPanel>
                 </GridView>
 
-                <winui:ProgressRing
-                    Width="24"
-                    Height="24"
-                    HorizontalAlignment="Center"
-                    Margin="0,16,0,0"
-                    Visibility="{x:Bind isLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <!-- Placeholders in the shape of the sounds. Each item is the width of its title. -->
+                <components:Skeleton IsLoading="{x:Bind isLoading}" HorizontalAlignment="Center">
+                    <ItemsControl Width="400" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:Double">
+                                <StackPanel Orientation="Horizontal" Spacing="15" Height="62" Margin="0,0,4,4" Padding="13,0">
+                                    <Border Style="{StaticResource SkeletonBarStyle}" Width="24" Height="24" CornerRadius="12" />
+                                    <StackPanel VerticalAlignment="Center" Spacing="8">
+                                        <Border Style="{StaticResource SkeletonBarStyle}" Width="{x:Bind}" Height="12" />
+                                        <Border Style="{StaticResource SkeletonBarStyle}" Width="32" Height="8" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+
+                        <x:Double>160</x:Double>
+                        <x:Double>112</x:Double>
+                        <x:Double>184</x:Double>
+                        <x:Double>136</x:Double>
+                        <x:Double>96</x:Double>
+                        <x:Double>168</x:Double>
+                    </ItemsControl>
+                </components:Skeleton>
 
                 <Button
                     Name="LoadMoreButton"

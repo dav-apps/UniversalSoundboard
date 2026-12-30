@@ -10,7 +10,6 @@ using UniversalSoundboard.Pages;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.UI.Core;
-using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Media.Animation;
@@ -20,7 +19,7 @@ namespace UniversalSoundboard.Components
     /// <summary>Shows the sounds of the catalog that match a search.</summary>
     public sealed partial class CatalogResults : UserControl
     {
-        private const int ItemsPerPage = 15;
+        private const int ItemsPerPage = StorePage.SoundCardCount;
         private const int TypingDelay = 400;
 
         private readonly ObservableCollection<SoundResponse> sounds = new();
@@ -118,20 +117,10 @@ namespace UniversalSoundboard.Components
         private void ShowState(bool loading = false, bool failed = false, bool more = false)
         {
             static Visibility When(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
-            ShowSkeletons(loading);
+            Skeletons.IsLoading = loading;
             ErrorPanel.Visibility = When(failed);
             LoadMoreButton.Visibility = When(more);
             NoResultsText.Visibility = When(!loading && !failed && sounds.Count == 0);
-        }
-
-        private void ShowSkeletons(bool show)
-        {
-            // Every typed character starts a new search, which must not restart the running animation
-            if (show == (SkeletonGridView.Visibility == Visibility.Visible)) return;
-
-            SkeletonGridView.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            if (show && new UISettings().AnimationsEnabled) SkeletonStoryboard.Begin();
-            else SkeletonStoryboard.Stop();
         }
 
         private void StopPreview()
@@ -161,7 +150,7 @@ namespace UniversalSoundboard.Components
             mediaPlayer.Pause();
         }
 
-        private void SoundsGridView_SizeChanged(object sender, SizeChangedEventArgs e) => StorePage.FitSoundCards((GridView)sender);
+        private void SoundsGridView_SizeChanged(object sender, SizeChangedEventArgs e) => StorePage.FitSoundCards(SoundsGridView);
 
         private void SoundsGridView_ItemClick(object sender, ItemClickEventArgs e)
         {

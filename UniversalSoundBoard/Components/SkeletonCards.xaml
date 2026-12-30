@@ -1,0 +1,50 @@
+<UserControl
+    x:Class="UniversalSoundboard.Components.SkeletonCards"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:UniversalSoundboard.Components">
+
+    <components:Skeleton x:Name="Placeholder">
+        <!-- Each item is the width of its title. It carries its gap on the right, so the list extends past the edge by the same amount. -->
+        <GridView
+            Name="CardsGridView"
+            Margin="0,0,-8,0"
+            Padding="0"
+            ItemContainerStyle="{StaticResource CardItemContainerStyle}"
+            SelectionMode="None"
+            IsEnabled="False"
+            SizeChanged="CardsGridView_SizeChanged">
+
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="x:Double">
+                    <Grid
+                        Padding="8"
+                        ColumnSpacing="6"
+                        CornerRadius="4"
+                        BorderThickness="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Style="{StaticResource SkeletonBarStyle}" Width="24" Height="24" Margin="8" CornerRadius="12" />
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
+                            <Border Style="{StaticResource SkeletonBarStyle}" Width="{x:Bind}" Height="12" />
+                            <Border Style="{StaticResource SkeletonBarStyle}" Width="32" Height="8" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+
+            <GridView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </GridView.ItemsPanel>
+        </GridView>
+    </components:Skeleton>
+</UserControl>

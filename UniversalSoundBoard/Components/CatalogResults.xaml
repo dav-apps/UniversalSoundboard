@@ -5,17 +5,6 @@
     xmlns:components="using:UniversalSoundboard.Components"
     xmlns:models="using:UniversalSoundboard.Models">
 
-    <UserControl.Resources>
-        <Storyboard x:Name="SkeletonStoryboard" RepeatBehavior="Forever" AutoReverse="True">
-            <DoubleAnimation Storyboard.TargetName="SkeletonGridView" Storyboard.TargetProperty="Opacity"
-                From="1" To="0.45" Duration="0:0:0.8">
-                <DoubleAnimation.EasingFunction>
-                    <SineEase EasingMode="EaseInOut" />
-                </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-        </Storyboard>
-    </UserControl.Resources>
-
     <StackPanel>
         <TextBlock Name="AlternativeText" Margin="0,0,0,12" TextWrapping="Wrap" Visibility="Collapsed"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -52,60 +41,7 @@
         <TextBlock Name="NoResultsText" x:Uid="CatalogNoResults" Visibility="Collapsed"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
-        <!-- Placeholders in the shape of the sound cards. Each item is the width of its title. -->
-        <GridView
-            Name="SkeletonGridView"
-            Margin="0,0,-8,0"
-            Padding="0"
-            ItemContainerStyle="{StaticResource CardItemContainerStyle}"
-            SelectionMode="None"
-            IsEnabled="False"
-            IsHitTestVisible="False"
-            AutomationProperties.AccessibilityView="Raw"
-            Visibility="Collapsed"
-            SizeChanged="SoundsGridView_SizeChanged">
-
-            <GridView.ItemTemplate>
-                <DataTemplate x:DataType="x:Double">
-                    <Grid
-                        Padding="8"
-                        ColumnSpacing="6"
-                        CornerRadius="4"
-                        BorderThickness="1"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <Border Width="24" Height="24" Margin="8" CornerRadius="12"
-                            Background="{ThemeResource ControlStrongFillColorDisabledBrush}" />
-
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
-                            <Border Width="{x:Bind}" Height="12" CornerRadius="4" HorizontalAlignment="Left"
-                                Background="{ThemeResource ControlStrongFillColorDisabledBrush}" />
-                            <Border Width="32" Height="8" CornerRadius="4" HorizontalAlignment="Left"
-                                Background="{ThemeResource ControlStrongFillColorDisabledBrush}" />
-                        </StackPanel>
-                    </Grid>
-                </DataTemplate>
-            </GridView.ItemTemplate>
-
-            <GridView.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <ItemsWrapGrid Orientation="Horizontal" />
-                </ItemsPanelTemplate>
-            </GridView.ItemsPanel>
-
-            <x:Double>160</x:Double>
-            <x:Double>112</x:Double>
-            <x:Double>184</x:Double>
-            <x:Double>136</x:Double>
-            <x:Double>96</x:Double>
-            <x:Double>168</x:Double>
-        </GridView>
+        <components:SkeletonCards x:Name="Skeletons" Count="6" />
 
         <StackPanel Name="ErrorPanel" Visibility="Collapsed">
             <TextBlock x:Uid="SearchCatalogError" TextWrapping="Wrap"

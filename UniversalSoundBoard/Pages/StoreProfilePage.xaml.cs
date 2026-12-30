@@ -35,6 +35,7 @@ namespace UniversalSoundboard.Pages
         private bool noSoundsTextVisible = false;
         private bool isLoadMoreButtonVisible = false;
         private bool isLoading = true;
+        private bool isUserLoading = false;
         private int currentPage = 0;
 
         public StoreProfilePage()
@@ -91,8 +92,15 @@ namespace UniversalSoundboard.Pages
             if (userId != 0)
             {
                 // Load the user data from the API
+                isUserLoading = true;
                 UserResponse retrieveUserResponse = await ApiManager.RetrieveUser(userId);
-                if (retrieveUserResponse == null) return;
+                isUserLoading = false;
+
+                if (retrieveUserResponse == null)
+                {
+                    Bindings.Update();
+                    return;
+                }
 
                 userFirstName = retrieveUserResponse.FirstName;
                 userProfileImage = retrieveUserResponse.ProfileImage;

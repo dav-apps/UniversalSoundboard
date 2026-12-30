@@ -45,6 +45,7 @@ namespace UniversalSoundboard.Pages
         private bool showsAllTags;
         private bool updatingPosition;
         private bool belongsToUser;
+        private bool detailsLoading = true;
         private Task<SoundPromotionResponse> createSoundPromotionTask;
 
         public StoreSoundPage()
@@ -79,6 +80,8 @@ namespace UniversalSoundboard.Pages
             CatalogLibrary.Changed += CatalogLibrary_Changed;
             if (e.Parameter == null) return;
 
+            DescriptionSkeleton.IsLoading = TagsSkeleton.IsLoading = SimilarSkeletons.IsLoading = true;
+
             // Show what the list already knows, until the entire sound is loaded from the API
             soundItem = e.Parameter as SoundResponse;
             if (soundItem != null)
@@ -86,6 +89,7 @@ namespace UniversalSoundboard.Pages
                 ShowSound();
                 LoadAudio(token);
             }
+            else SoundSkeleton.IsLoading = true;
 
             var sound = await ApiManager.RetrieveSound(soundItem?.Uuid ?? (string)e.Parameter);
             if (token.IsCancellationRequested) return;
@@ -97,9 +101,15 @@ namespace UniversalSoundboard.Pages
 
             bool audioLoaded = soundItem != null;
             soundItem = sound;
+            DescriptionSkeleton.IsLoading = TagsSkeleton.IsLoading = detailsLoading = false;
             ShowSound();
             if (!audioLoaded) LoadAudio(token);
-            await LoadSimilarSounds(token);
+
+            var similarSounds = await LoadSimilarSounds(token);
+            if (token.IsCancellationRequested) return;
+            SimilarSkeletons.IsLoading = false;
+            SimilarSoundsGridView.ItemsSource = similarSounds;
+            SimilarSection.Visibility = VisibleIf(similarSounds.Count > 0);
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
@@ -167,7 +177,7 @@ namespace UniversalSoundboard.Pages
             UpdateAddButton();
 
             bool isHtml = soundItem.Source != null;
-            DescriptionSection.Visibility = VisibleIf(!string.IsNullOrWhiteSpace(soundItem.Description));
+            DescriptionSection.Visibility = VisibleIf(detailsLoading || !string.IsNullOrWhiteSpace(soundItem.Description));
             DescriptionHtml.Visibility = VisibleIf(isHtml);
             DescriptionText.Visibility = VisibleIf(!isHtml);
             DescriptionHtml.Html = isHtml ? soundItem.Description ?? "" : "";
@@ -175,8 +185,8 @@ namespace UniversalSoundboard.Pages
             ShowTags();
             ArrangeSections();
 
-            LoadingRing.IsActive = false;
-            ContentRoot.Visibility = Visibility.Visible;
+            SoundSkeleton.IsLoading = false;
+            SoundHeader.Visibility = SoundCard.Visibility = Visibility.Visible;
         }
 
         private void ShowCreator()
@@ -209,7 +219,7 @@ namespace UniversalSoundboard.Pages
         private void ShowTags()
         {
             var tags = soundItem.Tags ?? new List<string>();
-            TagsSection.Visibility = VisibleIf(tags.Count > 0);
+            TagsSection.Visibility = VisibleIf(detailsLoading || tags.Count > 0);
             TagsGridView.ItemsSource = showsAllTags ? tags : tags.Take(CollapsedTagCount).ToList();
             AllTagsButton.Visibility = VisibleIf(tags.Count > CollapsedTagCount);
             AllTagsButton.Content = showsAllTags ? FileManager.loader.GetString("SoundPageLessTags")
@@ -378,24 +388,24 @@ namespace UniversalSoundboard.Pages
         #endregion
 
         #region Similar sounds
-        private async Task LoadSimilarSounds(CancellationToken token)
+        private async Task<List<SoundResponse>> LoadSimilarSounds(CancellationToken token)
         {
+            var sounds = new List<SoundResponse>();
             string tag = Catalog.MainTag(soundItem.Name, soundItem.Tags);
-            if (tag == null) return;
+            if (tag == null) return sounds;
             try
             {
                 // One more than needed, because the sound itself is usually among the results.
                 var response = await ApiManager.ListSounds(query: tag, limit: StorePage.SoundCardCount + 1);
-                if (token.IsCancellationRequested || response?.Items == null) return;
-                var sounds = response.Items.Where(sound => sound.Uuid != soundItem.Uuid && sound.AudioFileUrl != null)
-                    .Take(StorePage.SoundCardCount).ToList();
-                SimilarSoundsGridView.ItemsSource = sounds;
-                SimilarSection.Visibility = VisibleIf(sounds.Count > 0);
+                if (token.IsCancellationRequested || response?.Items == null) return sounds;
+                sounds.AddRange(response.Items.Where(sound => sound.Uuid != soundItem.Uuid && sound.AudioFileUrl != null)
+                    .Take(StorePage.SoundCardCount));
             }
             catch (Exception ex)
             {
                 SentrySdk.CaptureException(ex, scope => scope.SetTag("store.operation", "Store.Similar"));
             }
+            return sounds;
         }
 
         private void SimilarSoundsGridView_SizeChanged(object sender, SizeChangedEventArgs e)

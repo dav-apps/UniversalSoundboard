@@ -4,7 +4,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:winui="using:Microsoft.UI.Xaml.Controls"
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:animations="using:CommunityToolkit.WinUI.Animations"
     xmlns:converters="using:UniversalSoundboard.Converters"
@@ -57,17 +56,7 @@
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     Margin="0,0,0,12" />
 
-                <RelativePanel
-                    Height="150"
-                    Padding="48,0,0,0"
-                    Visibility="{x:Bind soundsOfTheDayLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
-
-                    <winui:ProgressRing
-                        Height="32"
-                        Width="32"
-                        RelativePanel.AlignVerticalCenterWithPanel="True"
-                        IsActive="True" />
-                </RelativePanel>
+                <components:SkeletonCards Count="12" IsLoading="{x:Bind soundsOfTheDayLoading}" />
 
                 <!-- Each item carries its gap on the right, so the list extends past the edge by the same amount. -->
                 <GridView
@@ -95,17 +84,7 @@
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     Margin="0,18,0,12" />
 
-                <RelativePanel
-                    Height="150"
-                    Padding="48,0,0,0"
-                    Visibility="{x:Bind recentlyAddedSoundsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
-
-                    <winui:ProgressRing
-                        Height="32"
-                        Width="32"
-                        RelativePanel.AlignVerticalCenterWithPanel="True"
-                        IsActive="True" />
-                </RelativePanel>
+                <components:SkeletonCards Count="12" IsLoading="{x:Bind recentlyAddedSoundsLoading}" />
 
                 <GridView
                     Name="RecentlyAddedSoundsGridView"
@@ -132,17 +111,8 @@
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     Margin="0,18,0,12" />
 
-                <RelativePanel
-                    Height="150"
-                    Padding="48,0,0,0"
-                    Visibility="{x:Bind tagsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
-
-                    <winui:ProgressRing
-                        Height="32"
-                        Width="32"
-                        RelativePanel.AlignVerticalCenterWithPanel="True"
-                        IsActive="True" />
-                </RelativePanel>
+                <!-- Enough for three rows in a wide window. -->
+                <components:SkeletonTags Count="80" MaxHeight="112" IsLoading="{x:Bind tagsLoading}" />
 
                 <!-- Shows three rows of tags. -->
                 <GridView

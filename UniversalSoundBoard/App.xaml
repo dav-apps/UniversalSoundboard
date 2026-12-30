@@ -117,6 +117,13 @@
                 <Setter Property="Background" Value="Transparent" />
             </Style>
 
+            <!-- The filled shapes in a Skeleton. -->
+            <Style x:Key="SkeletonBarStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource ControlStrongFillColorDisabledBrush}" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+            </Style>
+
             <!-- For items that draw their own card and hover effect. -->
             <Style x:Key="CardItemContainerStyle" TargetType="GridViewItem" BasedOn="{StaticResource DefaultGridViewItemStyle}">
                 <Setter Property="Margin" Value="0,0,8,8" />
