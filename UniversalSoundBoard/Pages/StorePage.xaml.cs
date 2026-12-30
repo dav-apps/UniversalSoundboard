@@ -1,5 +1,4 @@
-﻿using CommunityToolkit.WinUI;
-using Sentry;
+﻿using Sentry;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,7 +13,6 @@ using Windows.Media.Playback;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Media.Animation;
 using Windows.UI.Xaml.Navigation;
@@ -24,7 +22,7 @@ namespace UniversalSoundboard.Pages
     public sealed partial class StorePage : Page
     {
         // Fills whole rows with one, two, three, four or six columns.
-        private const int SoundsOfTheDayCount = 12;
+        private const int SoundCardCount = 12;
         private const double MinSoundCardWidth = 280;
 
         List<SoundResponse> soundsOfTheDay = new List<SoundResponse>();
@@ -117,7 +115,7 @@ namespace UniversalSoundboard.Pages
 
         private async Task LoadSoundsOfTheDay()
         {
-            var soundsOfTheDayResult = await ApiManager.ListSounds(random: true, limit: SoundsOfTheDayCount);
+            var soundsOfTheDayResult = await ApiManager.ListSounds(random: true, limit: SoundCardCount);
             if (soundsOfTheDayResult?.Items == null) { loadFailed = true; return; }
 
             soundsOfTheDay = soundsOfTheDayResult.Items;
@@ -128,7 +126,7 @@ namespace UniversalSoundboard.Pages
 
         private async Task LoadRecentlyAddedSounds()
         {
-            var recentlyAddedSoundsResult = await ApiManager.ListSounds(latest: true);
+            var recentlyAddedSoundsResult = await ApiManager.ListSounds(latest: true, limit: SoundCardCount);
             if (recentlyAddedSoundsResult?.Items == null) { loadFailed = true; return; }
 
             recentlyAddedSounds = recentlyAddedSoundsResult.Items;
@@ -195,25 +193,12 @@ namespace UniversalSoundboard.Pages
             mediaPlayer.Pause();
         }
 
-        private void SoundsOfTheDayGridView_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void SoundCards_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            if (SoundsOfTheDayGridView.ItemsPanelRoot is not ItemsWrapGrid panel) return;
+            if (((GridView)sender).ItemsPanelRoot is not ItemsWrapGrid panel) return;
             int columns = Math.Clamp((int)(e.NewSize.Width / MinSoundCardWidth), 1, 6);
             if (columns == 5) columns = 4;
             panel.ItemWidth = Math.Floor(e.NewSize.Width / columns);
-        }
-
-        private async void RecentlyAddedSoundsGridView_StoreSoundTileTemplate_PointerWheelChanged(object sender, PointerRoutedEventArgs e)
-        {
-            await Task.Delay(1);
-            var delta = e.GetCurrentPoint((UIElement)sender).Properties.MouseWheelDelta;
-            ScrollHorizontalGridView(RecentlyAddedSoundsGridView, delta);
-        }
-
-        private void ScrollHorizontalGridView(GridView gridView, int delta)
-        {
-            ScrollViewer scrollViewer = gridView.FindDescendant<ScrollViewer>();
-            scrollViewer?.ChangeView(scrollViewer.HorizontalOffset - delta, null, null);
         }
 
         private void SoundsGridView_ItemClick(object sender, ItemClickEventArgs e)

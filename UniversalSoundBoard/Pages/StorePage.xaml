@@ -19,18 +19,11 @@
         <converters:BooleanToInvertedVisibilityConverter x:Name="BooleanToInvertedVisibilityConverter" />
         
         <!-- DataTemplates -->
-        <DataTemplate x:Key="SoundsOfTheDayGridView_StoreSoundTileItemTemplate" x:DataType="models:SoundResponse">
+        <DataTemplate x:Key="SoundCardItemTemplate" x:DataType="models:SoundResponse">
             <components:StoreSoundTileTemplate
                 Play="StoreSoundTileTemplate_Play"
                 IsCard="True"
                 Pause="StoreSoundTileTemplate_Pause" />
-        </DataTemplate>
-
-        <DataTemplate x:Key="RecentlyAddedSoundsGridView_StoreSoundTileItemTemplate" x:DataType="models:SoundResponse">
-            <components:StoreSoundTileTemplate
-                Play="StoreSoundTileTemplate_Play"
-                Pause="StoreSoundTileTemplate_Pause"
-                PointerWheelChanged="RecentlyAddedSoundsGridView_StoreSoundTileTemplate_PointerWheelChanged" />
         </DataTemplate>
 
         <DataTemplate x:Key="StoreTagItemTemplate" x:DataType="x:String">
@@ -88,14 +81,14 @@
                     Name="SoundsOfTheDayGridView"
                     Margin="0,0,-8,0"
                     Padding="0"
-                    ItemTemplate="{StaticResource SoundsOfTheDayGridView_StoreSoundTileItemTemplate}"
+                    ItemTemplate="{StaticResource SoundCardItemTemplate}"
                     ItemContainerStyle="{StaticResource CardItemContainerStyle}"
                     ItemsSource="{x:Bind soundsOfTheDay}"
                     Visibility="{x:Bind soundsOfTheDayLoading, Converter={StaticResource BooleanToInvertedVisibilityConverter}}"
                     SelectionMode="None"
                     IsItemClickEnabled="True"
                     ItemClick="SoundsGridView_ItemClick"
-                    SizeChanged="SoundsOfTheDayGridView_SizeChanged">
+                    SizeChanged="SoundCards_SizeChanged">
 
                     <GridView.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -123,19 +116,20 @@
 
                 <GridView
                     Name="RecentlyAddedSoundsGridView"
-                    ItemTemplate="{StaticResource RecentlyAddedSoundsGridView_StoreSoundTileItemTemplate}"
+                    Margin="0,0,-8,0"
+                    Padding="0"
+                    ItemTemplate="{StaticResource SoundCardItemTemplate}"
+                    ItemContainerStyle="{StaticResource CardItemContainerStyle}"
                     ItemsSource="{x:Bind recentlyAddedSounds}"
                     Visibility="{x:Bind recentlyAddedSoundsLoading, Converter={StaticResource BooleanToInvertedVisibilityConverter}}"
                     SelectionMode="None"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.HorizontalScrollMode="Auto"
-                    animations:ItemsReorderAnimation.Duration="0:0:0.15"
                     IsItemClickEnabled="True"
-                    ItemClick="SoundsGridView_ItemClick">
+                    ItemClick="SoundsGridView_ItemClick"
+                    SizeChanged="SoundCards_SizeChanged">
 
                     <GridView.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <ItemsWrapGrid Orientation="Vertical" MaximumRowsOrColumns="2" />
+                            <ItemsWrapGrid Orientation="Horizontal" />
                         </ItemsPanelTemplate>
                     </GridView.ItemsPanel>
                 </GridView>
