@@ -606,14 +606,38 @@ Dit kan even duren, afhankelijk van de bestandsgrootte.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Bestanden downloaden…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Selecteren</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Eenmalig, voor blijvende toegang</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Eenmalig kopen</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>Inclusief 15 GB online opslag</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Abonneren</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Account beheren</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Online opslag</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Je opslag is bijna vol. Met het Plus-abonnement krijg je 15 GB.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB online opslag</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Inbegrepen bij het abonnement: genoeg ruimte voor je geluiden op al je apparaten.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Je helpt mee om de app verder te verbeteren.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Krijg toegang tot alle premiumpakketten</value>
+    <value>Alle premiumpakketten</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Steun de verdere ontwikkeling van de app</value>
@@ -711,17 +735,14 @@ Dit kan even duren, afhankelijk van de bestandsgrootte.</value>
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Afspeelsnelheid:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Wijs sneltoetsen toe aan geluiden om ze op elk moment af te spelen zonder ze eerst in de app te zoeken.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Sneltoetsen aan geluiden toewijzen</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Kies een uitvoerapparaat voor de hele app en voor elk geopend geluid afzonderlijk.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Je kunt geluiden ook op meerdere uitvoerapparaten tegelijk afspelen.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Voor de hele app of afzonderlijke geluiden, ook op meerdere apparaten tegelijk.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Uitvoerapparaat wijzigen</value>

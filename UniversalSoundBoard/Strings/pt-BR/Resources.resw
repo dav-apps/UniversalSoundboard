@@ -606,14 +606,38 @@ Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Baixando arquivos…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Selecionar</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Pagamento único, acesso permanente</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Comprar uma vez</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>Inclui 15 GB de armazenamento online</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Assinar</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Gerenciar conta</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Armazenamento online</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Seu armazenamento está quase cheio. Com a assinatura Plus, você tem 15 GB.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB de armazenamento online</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Incluído na assinatura: espaço suficiente para seus sons em todos os dispositivos.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Você ajuda a continuar melhorando o aplicativo.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Tenha acesso a todos os pacotes premium</value>
+    <value>Todos os pacotes premium</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Apoie o desenvolvimento do aplicativo</value>
@@ -711,17 +735,14 @@ Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Velocidade de reprodução:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Atribua atalhos de teclado aos sons para reproduzi-los a qualquer momento sem precisar procurá-los no aplicativo.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Atribuir teclas de atalho aos sons</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Escolha um dispositivo de saída para todo o aplicativo e outro para cada som aberto.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Você também pode reproduzir sons em vários dispositivos de saída ao mesmo tempo.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Para todo o aplicativo ou para sons individuais, até em vários dispositivos ao mesmo tempo.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Alterar dispositivo de saída</value>

@@ -606,14 +606,38 @@ Ez a fájl méretétől függően eltarthat egy ideig.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Fájlok letöltése…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Kijelölés</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Egyszeri díj, korlátlan idejű hozzáférés</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Egyszeri vásárlás</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>15 GB online tárhellyel</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Előfizetés</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Fiók kezelése</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Online tárhely</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>A tárhelye majdnem megtelt. A Plus előfizetéssel 15 GB-ot kap.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB online tárhely</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Az előfizetés része: elegendő hely a hangjainak minden eszközén.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Segít az alkalmazás további fejlesztésében.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Hozzáférés az összes prémium csomaghoz</value>
+    <value>Az összes prémium csomag</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Támogassa az alkalmazás fejlesztését</value>
@@ -711,17 +735,14 @@ Ez a fájl méretétől függően eltarthat egy ideig.</value>
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Lejátszási sebesség:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Rendeljen gyorsbillentyűket a hangokhoz, így bármikor lejátszhatja őket keresés nélkül.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Gyorsbillentyűk hozzárendelése hangokhoz</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Állítson be kimeneti eszközt a teljes alkalmazáshoz és külön minden megnyitott hanghoz.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>A hangokat egyszerre több kimeneti eszközön is lejátszhatja.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Az egész alkalmazáshoz vagy egyes hangokhoz, akár több eszközön egyszerre.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Kimeneti eszköz módosítása</value>

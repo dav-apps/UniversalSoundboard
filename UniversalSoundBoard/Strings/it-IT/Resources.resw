@@ -606,14 +606,38 @@ Potrebbe volerci un po’ di tempo a seconda delle dimensioni del file.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Download dei file…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Seleziona</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Pagamento unico, accesso permanente</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Acquista una volta</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>Include 15 GB di spazio online</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Abbonati</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Gestisci account</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Spazio online</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Il tuo spazio è quasi pieno. Con l'abbonamento Plus hai 15 GB.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB di spazio online</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Incluso nell'abbonamento: spazio sufficiente per i tuoi suoni su tutti i dispositivi.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Contribuisci a migliorare l'app.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Accedi a tutti i pacchetti premium</value>
+    <value>Tutti i pacchetti premium</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Sostieni lo sviluppo dell’app</value>
@@ -711,17 +735,14 @@ Potrebbe volerci un po’ di tempo a seconda delle dimensioni del file.</value>
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Velocità di riproduzione:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Assegna scorciatoie da tastiera ai suoni per riprodurli in qualsiasi momento senza doverli cercare nell’app.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Assegna tasti di scelta rapida ai suoni</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Imposta il dispositivo di uscita per l’intera app e per ogni singolo suono aperto.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Puoi anche riprodurre i suoni su più dispositivi di uscita contemporaneamente.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Per tutta l'app o per singoli suoni, anche su più dispositivi contemporaneamente.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Cambia dispositivo di uscita</value>

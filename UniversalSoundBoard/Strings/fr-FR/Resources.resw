@@ -608,14 +608,38 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="Actions-Close" xml:space="preserve">
     <value>Fermer</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Choisir</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Paiement unique, accès permanent</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Acheter une fois</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>15 Go de stockage en ligne inclus</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>S'abonner</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Gérer le compte</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Stockage en ligne</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Votre espace de stockage est presque plein. Avec l'abonnement Plus, vous disposez de 15 Go.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 Go espace de stockage en ligne</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Inclus dans l'abonnement : assez de place pour vos sons sur tous vos appareils.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Vous contribuez à améliorer l'application.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Accédez à tous les packs premium</value>
+    <value>Tous les packs premium</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Soutenir le développement de l’application</value>
@@ -713,17 +737,14 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Vitesse de lecture :</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Ajoutez des raccourcis à vos sons. Ainsi, vous pouvez jouer des sons spécifiques à tout moment sans avoir à les rechercher dans l’application.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Attribuer des raccourcis clavier aux sons</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Cette fonction vous permet de régler le périphérique de sortie pour toute l'application et séparément pour chaque son ouvert.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>De plus, vous pouvez faire jouer vos sons sur plusieurs périphériques de sortie en même temps.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Pour toute l'application ou pour certains sons, même sur plusieurs appareils à la fois.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Modifier le périphérique de sortie</value>

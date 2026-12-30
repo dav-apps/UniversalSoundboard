@@ -606,14 +606,38 @@ V závislosti na velikosti souboru to může chvíli trvat.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Stahování souborů…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Vybrat</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Jednorázově, trvalý přístup</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Koupit jednorázově</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>Včetně 15 GB online úložiště</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Předplatit</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Spravovat účet</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Online úložiště</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Vaše úložiště je téměř plné. S předplatným Plus získáte 15 GB.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB online úložiště</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Součást předplatného: dostatek místa pro vaše zvuky na všech zařízeních.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Pomáháte aplikaci dále vylepšovat.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Získejte přístup ke všem prémiovým balíčkům</value>
+    <value>Všechny prémiové balíčky</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Podpořte další vývoj aplikace</value>
@@ -711,17 +735,14 @@ V závislosti na velikosti souboru to může chvíli trvat.</value>
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Rychlost přehrávání:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Přiřaďte zvukům klávesové zkratky a přehrávejte je kdykoli bez hledání v aplikaci.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Přiřadit zvukům klávesové zkratky</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Nastavte výstupní zařízení pro celou aplikaci i pro každý otevřený zvuk zvlášť.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Zvuky můžete přehrávat i na více výstupních zařízeních současně.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Pro celou aplikaci nebo jednotlivé zvuky, i na více zařízeních současně.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Změnit výstupní zařízení</value>

@@ -606,14 +606,38 @@ Bu işlem dosyanın boyutuna göre biraz sürebilir.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Dosyalar indiriliyor…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Seç</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Tek seferlik ödeme, kalıcı erişim</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Bir kez satın al</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>15 GB çevrimiçi depolama dahil</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Abone ol</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Hesabı yönet</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Çevrimiçi depolama</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Depolama alanınız neredeyse dolu. Plus aboneliğiyle 15 GB alan elde edersiniz.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB çevrimiçi depolama</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Aboneliğe dahil: tüm cihazlarınızda sesleriniz için yeterli alan.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Uygulamanın gelişmeye devam etmesine yardımcı olursunuz.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Tüm premium paketlere erişin</value>
+    <value>Tüm premium paketler</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Uygulamanın geliştirilmesini destekleyin</value>
@@ -711,17 +735,14 @@ Bu işlem dosyanın boyutuna göre biraz sürebilir.</value>
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Çalma hızı:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Seslerinizi uygulamada aramadan istediğiniz an çalmak için klavye kısayolları atayın.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Seslere kısayol tuşları ata</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Uygulamanın tamamı ve açık her ses için ayrı çıkış cihazı belirleyin.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Sesleri aynı anda birden çok çıkış cihazında da çalabilirsiniz.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Uygulamanın tamamı veya tek tek sesler için, aynı anda birden fazla cihazda bile.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Çıkış cihazını değiştir</value>

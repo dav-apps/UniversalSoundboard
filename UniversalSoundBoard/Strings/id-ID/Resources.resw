@@ -606,14 +606,38 @@ Proses ini mungkin perlu waktu, tergantung ukuran berkas.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Mengunduh berkas…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Pilih</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Sekali bayar, akses permanen</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Beli sekali</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>Termasuk penyimpanan online 15 GB</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Berlangganan</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Kelola akun</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Penyimpanan online</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Penyimpanan Anda hampir penuh. Dengan langganan Plus, Anda mendapatkan 15 GB.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>Penyimpanan daring 15 GB</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Termasuk dalam langganan: ruang yang cukup untuk suara Anda di semua perangkat.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Anda membantu agar aplikasi ini terus menjadi lebih baik.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Dapatkan akses ke semua paket premium</value>
+    <value>Semua paket premium</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Dukung pengembangan aplikasi</value>
@@ -711,17 +735,14 @@ Proses ini mungkin perlu waktu, tergantung ukuran berkas.</value>
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Kecepatan pemutaran:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Tetapkan pintasan keyboard untuk memutar suara kapan saja tanpa mencarinya di aplikasi.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Tetapkan tombol pintas untuk suara</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Pilih perangkat keluaran untuk seluruh aplikasi dan untuk setiap suara yang terbuka.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Anda juga bisa memutar suara di beberapa perangkat keluaran sekaligus.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Untuk seluruh aplikasi atau suara tertentu, bahkan di beberapa perangkat sekaligus.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Ganti perangkat keluaran</value>

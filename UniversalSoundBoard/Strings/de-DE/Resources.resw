@@ -607,17 +607,41 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Dateien herunterladen...</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Auswählen</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Einmalig, für dauerhaften Zugriff</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Einmalig kaufen</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>Inklusive 15 GB Online-Speicher</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Abonnieren</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Account verwalten</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Online-Speicher</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Dein Speicher ist fast voll. Mit dem Plus-Abo bekommst du 15 GB.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB Online-Speicher</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Im Abo enthalten: genug Platz für deine Sounds auf allen Geräten.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Du hilfst dabei, dass die App weiter verbessert wird.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Erhalte Zugriff auf alle Premium-Packs</value>
+    <value>Alle Premium-Packs</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
-    <value>Unterstütze die Weiterentwicklung der App</value>
+    <value>Weiterentwicklung unterstützen</value>
   </data>
   <data name="Account-PlusCard-PriceTextBlock.Text" xml:space="preserve">
     <value>3 € pro Monat</value>
@@ -712,20 +736,17 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Wiedergabegeschwindigkeit:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
-    <value>Füge Tastenkombinationen zu deinen Sounds hinzu. So kannst du jederzeit bestimmte Sounds abspielen, ohne sie zuerst in der App zu suchen.</value>
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Spiele deine Sounds jederzeit ab, ohne sie erst in der App zu suchen.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
-    <value>Ordne Tastenkombinationen zu Sounds zu</value>
+    <value>Tastenkombinationen</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Mit dieser Funktion kannst du das Ausgabegerät für die gesamte App und separat für einzelne geöffnete Sounds einstellen.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Zusätzlich dazu kannst du deine Sounds auf mehreren Ausgabegeräten gleichzeitig abspielen lassen.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Für die ganze App oder einzelne Sounds, auch auf mehreren Geräten gleichzeitig.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
-    <value>Ändere das Ausgabegerät</value>
+    <value>Ausgabegerät ändern</value>
   </data>
   <data name="Actions-LearnMore" xml:space="preserve">
     <value>Mehr erfahren</value>

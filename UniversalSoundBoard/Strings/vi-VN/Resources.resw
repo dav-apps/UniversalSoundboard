@@ -606,14 +606,38 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Đang tải tệp xuống…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Chọn</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Thanh toán một lần, sử dụng vĩnh viễn</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Mua một lần</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>Bao gồm 15 GB lưu trữ trực tuyến</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Đăng ký</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Quản lý tài khoản</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Lưu trữ trực tuyến</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Dung lượng của bạn sắp đầy. Với gói đăng ký Plus, bạn có 15 GB.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB lưu trữ trực tuyến</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Có trong gói đăng ký: đủ chỗ cho âm thanh của bạn trên mọi thiết bị.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Bạn giúp ứng dụng tiếp tục được cải thiện.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Truy cập tất cả các gói cao cấp</value>
+    <value>Tất cả các gói cao cấp</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Hỗ trợ phát triển ứng dụng</value>
@@ -711,17 +735,14 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Tốc độ phát:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Gán phím tắt để phát âm thanh bất kỳ lúc nào mà không cần tìm trong ứng dụng.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Gán phím tắt cho âm thanh</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Chọn thiết bị đầu ra cho cả ứng dụng và cho từng âm thanh đang mở.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Bạn cũng có thể phát âm thanh trên nhiều thiết bị đầu ra cùng lúc.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Cho toàn bộ ứng dụng hoặc từng âm thanh, kể cả trên nhiều thiết bị cùng lúc.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Đổi thiết bị đầu ra</value>

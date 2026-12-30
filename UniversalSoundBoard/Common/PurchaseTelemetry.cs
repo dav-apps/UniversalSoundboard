@@ -4,6 +4,7 @@ using Sentry;
 using System;
 using System.Threading.Tasks;
 using UniversalSoundboard.DataAccess;
+using Windows.Services.Store;
 using Windows.System;
 
 namespace UniversalSoundboard.Common
@@ -46,6 +47,30 @@ namespace UniversalSoundboard.Common
             {
                 Track("Plus-EntitlementVerified", "checkout_return", "subscription", null, "exception",
                     $"{exception.GetType().Name}:0x{exception.HResult:X8}");
+            }
+        }
+
+        // Returns null if the purchase could not be started.
+        public static async Task<StorePurchaseStatus?> StartOneTimePurchaseAsync(string source, string attemptId)
+        {
+            Track("Plus-CheckoutStarted", source, "one_time", attemptId);
+            try
+            {
+                var result = await StoreContext.GetDefault().RequestPurchaseAsync(Constants.UniversalSoundboardPlusAddonStoreId);
+                Track("Plus-CheckoutResult", source, "one_time", attemptId,
+                    result.Status.ToString(), result.ExtendedError == null ? null : $"0x{result.ExtendedError.HResult:X8}");
+                if (result.Status == StorePurchaseStatus.Succeeded || result.Status == StorePurchaseStatus.AlreadyPurchased)
+                {
+                    Track(result.Status == StorePurchaseStatus.Succeeded
+                        ? "Plus-PurchaseCompleted" : "Plus-PurchaseRestored", source, "one_time", attemptId);
+                }
+                return result.Status;
+            }
+            catch (Exception exception)
+            {
+                Track("Plus-CheckoutResult", source, "one_time", attemptId, "exception",
+                    $"{exception.GetType().Name}:0x{exception.HResult:X8}");
+                return null;
             }
         }
 

@@ -2,11 +2,13 @@ using davClassLibrary;
 using Sentry;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UniversalSoundboard.Common;
 using UniversalSoundboard.DataAccess;
 using UniversalSoundboard.Dialogs;
 using Windows.Foundation.Metadata;
+using Windows.Services.Store;
 using Windows.System;
 using Windows.UI;
 using Windows.UI.Core;
@@ -21,6 +23,9 @@ namespace UniversalSoundboard.Pages
 {
     public sealed partial class AccountPage : Page
     {
+        private const double MinWideWidth = 640;
+        private const double AlmostFullPercentage = 90;
+
         bool outputDevicesFeatureVisible = false;
         readonly string loopTitle = FileManager.loader.GetString("SeamlessLoops");
         readonly string loopDescription = FileManager.loader.GetString("SeamlessLoopsDescription");
@@ -40,9 +45,6 @@ namespace UniversalSoundboard.Pages
             ContentRoot.DataContext = FileManager.itemViewHolder;
             SetThemeColors();
             UpdateUserLayout();
-
-            SharedShadow.Receivers.Add(TopBackgroundGrid);
-            SharedShadow.Receivers.Add(BottomBackgroundGrid);
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
@@ -58,6 +60,8 @@ namespace UniversalSoundboard.Pages
         {
             if(e.PropertyName.Equals(ItemViewHolder.CurrentThemeKey))
                 SetThemeColors();
+            else if (e.PropertyName.Equals(ItemViewHolder.UpgradePlusPriceKey) || e.PropertyName.Equals(ItemViewHolder.PlusPurchasedKey))
+                UpdateUserLayout();
         }
 
         private void ItemViewHolder_UserSyncFinished(object sender, EventArgs e)
@@ -83,37 +87,6 @@ namespace UniversalSoundboard.Pages
 
             DavLogoImage.Source = davLogoSource;
             DavLogoImage2.Source = davLogoSource;
-
-            // Set the colors for the dav Plus card and logo background
-            if (RequestedTheme == ElementTheme.Dark)
-            {
-                var backgroundColorBrush = new SolidColorBrush((Color)Application.Current.Resources["DarkThemeSecondaryBackgroundColor"]);
-                PlusCardStackPanel.Background = backgroundColorBrush;
-
-                var borderBrush = new SolidColorBrush((Color)Application.Current.Resources["DarkThemeBorderColor"]);
-                PlusCardStackPanel.BorderBrush = backgroundColorBrush;
-                PlusCardBorder1.BorderBrush = borderBrush;
-                PlusCardBorder2.BorderBrush = borderBrush;
-                PlusCardBorder3.BorderBrush = borderBrush;
-                LoopBorder.BorderBrush = borderBrush;
-                PremiumPacksBorder.BorderBrush = borderBrush;
-                PlusCardBorder4.BorderBrush = borderBrush;
-                PlusCardBorder5.BorderBrush = borderBrush;
-            }
-            else
-            {
-                PlusCardStackPanel.Background = new SolidColorBrush(FileManager.GetApplicationThemeColor());
-
-                var borderBrush = new SolidColorBrush((Color)Application.Current.Resources["LightThemeBorderColor"]);
-                PlusCardStackPanel.BorderBrush = borderBrush;
-                PlusCardBorder1.BorderBrush = borderBrush;
-                PlusCardBorder2.BorderBrush = borderBrush;
-                PlusCardBorder3.BorderBrush = borderBrush;
-                LoopBorder.BorderBrush = borderBrush;
-                PremiumPacksBorder.BorderBrush = borderBrush;
-                PlusCardBorder4.BorderBrush = borderBrush;
-                PlusCardBorder5.BorderBrush = borderBrush;
-            }
         }
 
         private void UpdateUserLayout()
@@ -126,10 +99,54 @@ namespace UniversalSoundboard.Pages
             LoggedOutContent.Visibility = Dav.IsLoggedIn ? Visibility.Collapsed : Visibility.Visible;
             ManageSubscriptionButton.Visibility = Dav.IsLoggedIn && Dav.User.Plan > 0 ? Visibility.Visible : Visibility.Collapsed;
 
+            // The one-time purchase does not contain the storage, so the subscription is still offered after it
+            PurchaseOffer.Visibility = FileManager.itemViewHolder.PlusPurchased ? Visibility.Collapsed : Visibility.Visible;
+            PurchasePriceTextBlock.Text = FileManager.itemViewHolder.UpgradePlusPrice;
+
             outputDevicesFeatureVisible = !FileManager.itemViewHolder.PlusPurchased;
             davPlusHotkeyFeatureVisible = ApiInformation.IsApiContractPresent("Windows.ApplicationModel.FullTrustAppContract", 1, 0) && !FileManager.itemViewHolder.PlusPurchased;
             premiumPacksFeatureVisible = PackAccess.TestsEnabled && !FileManager.itemViewHolder.PlusPurchased;
             Bindings.Update();
+            ArrangePlusCard();
+        }
+
+        private void LoggedInContent_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            bool wide = e.NewSize.Width >= MinWideWidth;
+            Grid.SetRow(AccountButtons, wide ? 0 : 1);
+            Grid.SetColumn(AccountButtons, wide ? 2 : 0);
+            Grid.SetColumnSpan(AccountButtons, wide ? 1 : 3);
+
+            // The buttons have a margin below them for when they wrap
+            AccountButtons.Margin = wide ? new Thickness(0, 8, 0, 0) : new Thickness(0, 16, 0, -8);
+            ArrangePlusCard();
+        }
+
+        private void ArrangePlusCard()
+        {
+            int columns = LoggedInContent.ActualWidth >= MinWideWidth ? 2 : 1;
+            ArrangeInColumns(PlusOffers, columns);
+            ArrangeInColumns(PlusFeatures, columns);
+        }
+
+        private static void ArrangeInColumns(Grid grid, int columns)
+        {
+            var items = grid.Children.Cast<FrameworkElement>().Where(f => f.Visibility == Visibility.Visible).ToList();
+
+            // A single item takes the whole width
+            if (items.Count == 1) columns = 1;
+
+            grid.RowDefinitions.Clear();
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (i % columns == 0)
+                    grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+                Grid.SetRow(items[i], i / columns);
+                Grid.SetColumn(items[i], i % columns);
+                Grid.SetColumnSpan(items[i], 3 - columns);
+            }
         }
 
         public static Task<bool> ShowLoginPage(bool showSignup = false, Action<string> reportOutcome = null,
@@ -148,7 +165,11 @@ namespace UniversalSoundboard.Pages
                 string totalStorage = FileManager.GetFormattedSize(Convert.ToUInt64(Dav.User.TotalStorage), true);
                 double percentage = Dav.User.UsedStorage / (double)Dav.User.TotalStorage * 100;
 
+                bool almostFull = percentage >= AlmostFullPercentage;
+
                 StorageProgressBar.Value = percentage;
+                StorageProgressBar.Style = almostFull ? (Style)Resources["StorageFullBarStyle"] : null;
+                StorageFullTextBlock.Visibility = almostFull && Dav.User.Plan == 0 ? Visibility.Visible : Visibility.Collapsed;
                 StorageTextBlock.Text = string.Format(message, usedStorage, totalStorage);
             }
         }
@@ -196,17 +217,38 @@ namespace UniversalSoundboard.Pages
             await Launcher.LaunchUriAsync(new Uri(Constants.WebsiteBaseUrl));
         }
 
-        private async void UsernameTextBlock_Tapped(object sender, TappedRoutedEventArgs e)
+        private async void ManageAccountButton_Click(object sender, RoutedEventArgs e)
         {
             await Launcher.LaunchUriAsync(new Uri($"{Constants.WebsiteBaseUrl}/user"));
         }
 
-        private async void PlusCardSelectButton_Click(object sender, RoutedEventArgs e)
+        private void SetPlusCardBusy(bool busy)
         {
-            if (!PlusCardSelectButton.IsEnabled) return;
-            PlusCardSelectButton.IsEnabled = false;
-            PlusCardSelectButton.Margin = new Thickness(32, 0, 0, 0);
-            PlusCardSelectButtonProgressRing.Visibility = Visibility.Visible;
+            PurchaseButton.IsEnabled = SubscribeButton.IsEnabled = !busy;
+            PlusCardProgressRing.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private async void PurchaseButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!PurchaseButton.IsEnabled) return;
+            SetPlusCardBusy(true);
+
+            string attemptId = Guid.NewGuid().ToString();
+            PurchaseTelemetry.Track("Plus-PurchaseClicked", "account_page", "one_time", attemptId);
+            var status = await PurchaseTelemetry.StartOneTimePurchaseAsync("account_page", attemptId);
+
+            SetPlusCardBusy(false);
+
+            if (status == StorePurchaseStatus.Succeeded || status == StorePurchaseStatus.AlreadyPurchased)
+                FileManager.itemViewHolder.PlusPurchased = true;
+            else if (status != StorePurchaseStatus.NotPurchased)
+                await new UpgradeErrorDialog().ShowAsync();
+        }
+
+        private async void SubscribeButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!SubscribeButton.IsEnabled) return;
+            SetPlusCardBusy(true);
 
             SentrySdk.CaptureMessage("AccountPage-PlusCardSelectButtonClick");
 
@@ -214,9 +256,7 @@ namespace UniversalSoundboard.Pages
             PurchaseTelemetry.Track("Plus-PurchaseClicked", "account_page", "subscription", attemptId);
             bool checkoutStarted = await PurchaseTelemetry.StartSubscriptionCheckoutAsync("account_page", attemptId);
 
-            PlusCardSelectButton.IsEnabled = true;
-            PlusCardSelectButton.Margin = new Thickness(0, 0, 0, 0);
-            PlusCardSelectButtonProgressRing.Visibility = Visibility.Collapsed;
+            SetPlusCardBusy(false);
 
             if (!checkoutStarted)
             {

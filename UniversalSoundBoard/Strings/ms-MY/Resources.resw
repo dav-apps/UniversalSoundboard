@@ -606,14 +606,38 @@ Tempoh proses bergantung pada saiz fail.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Memuat turun fail…</value>
   </data>
-  <data name="Account-Card-SelectButton.Content" xml:space="preserve">
-    <value>Pilih</value>
+  <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
+    <value>Bayaran sekali, akses kekal</value>
+  </data>
+  <data name="Account-PlusCard-PurchaseButton.Content" xml:space="preserve">
+    <value>Beli sekali</value>
+  </data>
+  <data name="Account-PlusCard-SubscriptionTextBlock.Text" xml:space="preserve">
+    <value>Termasuk storan dalam talian 15 GB</value>
+  </data>
+  <data name="Account-PlusCard-SubscribeButton.Content" xml:space="preserve">
+    <value>Langgan</value>
+  </data>
+  <data name="Account-ManageAccountTextBlock.Text" xml:space="preserve">
+    <value>Urus akaun</value>
+  </data>
+  <data name="Account-StorageTextBlock.Text" xml:space="preserve">
+    <value>Storan dalam talian</value>
+  </data>
+  <data name="Account-StorageFullTextBlock.Text" xml:space="preserve">
+    <value>Storan anda hampir penuh. Dengan langganan Plus, anda mendapat 15 GB.</value>
   </data>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>Storan dalam talian 15 GB</value>
   </data>
+  <data name="Account-PlusCardFeature-StorageDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Termasuk dalam langganan: ruang yang mencukupi untuk bunyi anda pada semua peranti.</value>
+  </data>
+  <data name="Account-PlusCardFeature-SupportDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Anda membantu aplikasi ini terus dipertingkatkan.</value>
+  </data>
   <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
-    <value>Dapatkan akses kepada semua pek premium</value>
+    <value>Semua pek premium</value>
   </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Sokong pembangunan aplikasi</value>
@@ -711,17 +735,14 @@ Tempoh proses bergantung pada saiz fail.</value>
   <data name="DefaultSoundSettingsDialog-PlaybackSpeed" xml:space="preserve">
     <value>Kelajuan main balik:</value>
   </data>
-  <data name="Account-PlusCardFeature-HotkeysFlyoutTextBlock.Text" xml:space="preserve">
+  <data name="Account-PlusCardFeature-HotkeysDescriptionTextBlock.Text" xml:space="preserve">
     <value>Tetapkan pintasan papan kekunci untuk memainkan bunyi pada bila-bila masa tanpa mencarinya dalam aplikasi.</value>
   </data>
   <data name="Account-PlusCardFeature-HotkeysTextBlock.Text" xml:space="preserve">
     <value>Tetapkan kekunci pintas untuk bunyi</value>
   </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock1.Text" xml:space="preserve">
-    <value>Pilih peranti output untuk seluruh aplikasi dan secara berasingan bagi setiap bunyi yang dibuka.</value>
-  </data>
-  <data name="Account-PlusCardFeature-OutputDeviceFlyoutTextBlock2.Text" xml:space="preserve">
-    <value>Anda juga boleh memainkan bunyi pada beberapa peranti output serentak.</value>
+  <data name="Account-PlusCardFeature-OutputDeviceDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Untuk seluruh aplikasi atau bunyi tertentu, malah pada beberapa peranti serentak.</value>
   </data>
   <data name="Account-PlusCardFeature-OutputDeviceTextBlock.Text" xml:space="preserve">
     <value>Tukar peranti output</value>

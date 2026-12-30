@@ -124,28 +124,19 @@ namespace UniversalSoundboard.Dialogs
             SetBusy(true);
             string attemptId = Guid.NewGuid().ToString();
             PurchaseTelemetry.Track("Plus-PurchaseClicked", source, "one_time", attemptId, offerId: offerId);
-            PurchaseTelemetry.Track("Plus-CheckoutStarted", source, "one_time", attemptId);
             try
             {
-                var result = await StoreContext.GetDefault().RequestPurchaseAsync(Constants.UniversalSoundboardPlusAddonStoreId);
-                PurchaseTelemetry.Track("Plus-CheckoutResult", source, "one_time", attemptId,
-                    result.Status.ToString(), result.ExtendedError == null ? null : $"0x{result.ExtendedError.HResult:X8}");
-                SentrySdk.CaptureMessage("UpgradePlusDialog-PurchasePlus", scope =>
+                var status = await PurchaseTelemetry.StartOneTimePurchaseAsync(source, attemptId);
+                if (status != null)
                 {
-                    scope.SetTag("succeeded", (result.Status == StorePurchaseStatus.Succeeded).ToString());
-                    scope.SetTag("status", result.Status.ToString());
-                });
-                if (result.Status == StorePurchaseStatus.Succeeded || result.Status == StorePurchaseStatus.AlreadyPurchased)
-                {
-                    PurchaseTelemetry.Track(result.Status == StorePurchaseStatus.Succeeded
-                        ? "Plus-PurchaseCompleted" : "Plus-PurchaseRestored", source, "one_time", attemptId);
-                    UpgradePlusSucceeded?.Invoke(this, EventArgs.Empty);
+                    SentrySdk.CaptureMessage("UpgradePlusDialog-PurchasePlus", scope =>
+                    {
+                        scope.SetTag("succeeded", (status == StorePurchaseStatus.Succeeded).ToString());
+                        scope.SetTag("status", status.ToString());
+                    });
                 }
-            }
-            catch (Exception exception)
-            {
-                PurchaseTelemetry.Track("Plus-CheckoutResult", source, "one_time", attemptId, "exception",
-                    $"{exception.GetType().Name}:0x{exception.HResult:X8}");
+                if (status == StorePurchaseStatus.Succeeded || status == StorePurchaseStatus.AlreadyPurchased)
+                    UpgradePlusSucceeded?.Invoke(this, EventArgs.Empty);
             }
             finally { SetBusy(false); }
         }
