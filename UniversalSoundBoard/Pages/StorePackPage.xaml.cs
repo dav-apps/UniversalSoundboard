@@ -247,7 +247,7 @@ namespace UniversalSoundboard.Pages
                     }
                 }
                 var category = PackLibrary.FindCategory(pack);
-                if (category != null) await FileManager.ShowCategoryAsync(category.Uuid);
+                if (category != null) await MainPage.ShowCategoryOfPackAsync(category.Uuid);
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)

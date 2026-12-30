@@ -44,6 +44,7 @@ namespace UniversalSoundboard.Pages
         private bool searchOpenedFromOtherPage;                             // If true, closing the search leads back to the page where it began
         private string titleBeforeSearch;
         private object menuItemBeforeSearch;
+        private static Guid categoryOpenedFromPack;                         // Going back from this category leads to the page of its pack
         public static AppWindow soundRecorderAppWindow;
         public static AppWindow effectManagerAppWindow;
         public static Frame soundRecorderAppWindowContentFrame;
@@ -193,6 +194,9 @@ namespace UniversalSoundboard.Pages
                     SetThemeColors();
                     break;
                 case ItemViewHolder.SelectedCategoryKey:
+                    if (FileManager.itemViewHolder.SelectedCategory != categoryOpenedFromPack)
+                        categoryOpenedFromPack = Guid.Empty;
+
                     if (FileManager.itemViewHolder.Page == typeof(SoundPage))
                         SelectCategory(FileManager.itemViewHolder.SelectedCategory);
                     break;
@@ -552,6 +556,20 @@ namespace UniversalSoundboard.Pages
             {
                 await CloseSearchAsync();
             }
+            else if (
+                FileManager.itemViewHolder.Page == typeof(SoundPage)
+                && !FileManager.itemViewHolder.MultiSelectionEnabled
+                && !categoryOpenedFromPack.Equals(Guid.Empty)
+                && contentFrame.BackStack.LastOrDefault()?.SourcePageType == typeof(StorePackPage)
+            )
+            {
+                NavigateBack();
+                FileManager.itemViewHolder.SelectedCategory = Guid.Empty;
+                FileManager.itemViewHolder.Title = FileManager.loader.GetString("Store-Title");
+                FileManager.itemViewHolder.EditButtonVisible = false;
+                FileManager.UpdatePlayAllButtonVisibility();
+                SideBar.SelectedItem = StoreMenuItem;
+            }
             else
             {
                 int depth = contentFrame.BackStackDepth;
@@ -815,6 +833,12 @@ namespace UniversalSoundboard.Pages
 
             if (FileManager.itemViewHolder.Page != pageType)
                 FileManager.itemViewHolder.Page = pageType;
+        }
+
+        public static async Task ShowCategoryOfPackAsync(Guid categoryUuid)
+        {
+            categoryOpenedFromPack = categoryUuid;
+            await FileManager.ShowCategoryAsync(categoryUuid);
         }
 
         public static void NavigateBack()
