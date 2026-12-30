@@ -606,6 +606,12 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Đang tải tệp xuống…</value>
   </data>
+  <data name="Account-PlusPurchased" xml:space="preserve">
+    <value>Đã mua các tính năng Plus</value>
+  </data>
+  <data name="Account-PlusSubscription" xml:space="preserve">
+    <value>Gói đăng ký Plus</value>
+  </data>
   <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
     <value>Thanh toán một lần, sử dụng vĩnh viễn</value>
   </data>

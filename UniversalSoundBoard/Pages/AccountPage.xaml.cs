@@ -107,7 +107,22 @@ namespace UniversalSoundboard.Pages
             davPlusHotkeyFeatureVisible = ApiInformation.IsApiContractPresent("Windows.ApplicationModel.FullTrustAppContract", 1, 0) && !FileManager.itemViewHolder.PlusPurchased;
             premiumPacksFeatureVisible = PackAccess.TestsEnabled && !FileManager.itemViewHolder.PlusPurchased;
             Bindings.Update();
+            UpdatePlusTexts();
             ArrangePlusCard();
+        }
+
+        private void UpdatePlusTexts()
+        {
+            bool purchased = FileManager.itemViewHolder.PlusPurchased;
+            string plan = (string)DavPlanToStringConverter.Convert(Dav.User.Plan, typeof(string), null, null);
+
+            // A subscription already contains the features of the one-time purchase
+            PlanTextBlock.Text = purchased && Dav.User.Plan == 0
+                ? $"{plan} · {FileManager.loader.GetString("Account-PlusPurchased")}"
+                : plan;
+            PlusCardTitleTextBlock.Text = purchased
+                ? FileManager.loader.GetString("Account-PlusSubscription")
+                : "UniversalSoundboard Plus";
         }
 
         private void LoggedInContent_SizeChanged(object sender, SizeChangedEventArgs e)

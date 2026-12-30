@@ -606,6 +606,12 @@ Tempoh proses bergantung pada saiz fail.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Memuat turun fail…</value>
   </data>
+  <data name="Account-PlusPurchased" xml:space="preserve">
+    <value>Ciri Plus telah dibeli</value>
+  </data>
+  <data name="Account-PlusSubscription" xml:space="preserve">
+    <value>Langganan Plus</value>
+  </data>
   <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
     <value>Bayaran sekali, akses kekal</value>
   </data>

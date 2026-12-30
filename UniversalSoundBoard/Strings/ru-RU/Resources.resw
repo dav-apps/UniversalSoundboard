@@ -606,6 +606,12 @@
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Скачивание файлов…</value>
   </data>
+  <data name="Account-PlusPurchased" xml:space="preserve">
+    <value>Функции Plus куплены</value>
+  </data>
+  <data name="Account-PlusSubscription" xml:space="preserve">
+    <value>Подписка Plus</value>
+  </data>
   <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
     <value>Разовый платёж, бессрочный доступ</value>
   </data>

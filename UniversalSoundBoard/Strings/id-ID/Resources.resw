@@ -606,6 +606,12 @@ Proses ini mungkin perlu waktu, tergantung ukuran berkas.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Mengunduh berkas…</value>
   </data>
+  <data name="Account-PlusPurchased" xml:space="preserve">
+    <value>Fitur Plus telah dibeli</value>
+  </data>
+  <data name="Account-PlusSubscription" xml:space="preserve">
+    <value>Langganan Plus</value>
+  </data>
   <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
     <value>Sekali bayar, akses permanen</value>
   </data>

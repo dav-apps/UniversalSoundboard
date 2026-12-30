@@ -607,6 +607,12 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Dateien herunterladen...</value>
   </data>
+  <data name="Account-PlusPurchased" xml:space="preserve">
+    <value>Plus-Funktionen gekauft</value>
+  </data>
+  <data name="Account-PlusSubscription" xml:space="preserve">
+    <value>Plus-Abo</value>
+  </data>
   <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
     <value>Einmalig, für dauerhaften Zugriff</value>
   </data>

@@ -118,7 +118,7 @@
 
                                         <TextBlock
                                             Name="PlanTextBlock"
-                                            Text="{x:Bind davClassLibrary:Dav.User.Plan, Converter={StaticResource DavPlanToStringConverter}}"
+                                            TextWrapping="Wrap"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     </StackPanel>
 
@@ -171,7 +171,7 @@
                             Visibility="{x:Bind davClassLibrary:Dav.User.Plan, Converter={StaticResource DavPlanFreeVisibilityConverter}}">
                             <StackPanel>
                                 <Grid>
-                                    <TextBlock Text="UniversalSoundboard Plus" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    <TextBlock Name="PlusCardTitleTextBlock" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
                                     <winui:ProgressRing
                                         Name="PlusCardProgressRing"
                                         Height="18"

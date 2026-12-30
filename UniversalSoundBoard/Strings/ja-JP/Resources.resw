@@ -606,6 +606,12 @@
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>ファイルをダウンロード中…</value>
   </data>
+  <data name="Account-PlusPurchased" xml:space="preserve">
+    <value>Plus 機能を購入済み</value>
+  </data>
+  <data name="Account-PlusSubscription" xml:space="preserve">
+    <value>Plus の定期購入</value>
+  </data>
   <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
     <value>一度のお支払いで無期限に利用</value>
   </data>

@@ -608,6 +608,12 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="Actions-Close" xml:space="preserve">
     <value>Fermer</value>
   </data>
+  <data name="Account-PlusPurchased" xml:space="preserve">
+    <value>Fonctionnalités Plus achetées</value>
+  </data>
+  <data name="Account-PlusSubscription" xml:space="preserve">
+    <value>Abonnement Plus</value>
+  </data>
   <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
     <value>Paiement unique, accès permanent</value>
   </data>

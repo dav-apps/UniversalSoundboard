@@ -606,6 +606,12 @@ Puede tardar un poco según el tamaño del archivo.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Descargando archivos…</value>
   </data>
+  <data name="Account-PlusPurchased" xml:space="preserve">
+    <value>Funciones Plus compradas</value>
+  </data>
+  <data name="Account-PlusSubscription" xml:space="preserve">
+    <value>Suscripción Plus</value>
+  </data>
   <data name="Account-PlusCard-PurchaseTextBlock.Text" xml:space="preserve">
     <value>Pago único, acceso permanente</value>
   </data>
