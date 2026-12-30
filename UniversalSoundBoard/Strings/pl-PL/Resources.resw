@@ -612,6 +612,9 @@ Czas oczekiwania zależy od rozmiaru pliku.</value>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB miejsca w chmurze</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Uzyskaj dostęp do wszystkich pakietów premium</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Wspieraj rozwój aplikacji</value>
   </data>
@@ -1289,6 +1292,9 @@ Czas oczekiwania zależy od rozmiaru pliku.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Przypisz skróty do ulubionych dźwięków, aby odtwarzać je jednym naciśnięciem.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Wzbogać swój soundboard o dźwięki ze wszystkich pakietów premium.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Korzystaj ze wszystkich nowych funkcji Plus od dnia premiery.</value>

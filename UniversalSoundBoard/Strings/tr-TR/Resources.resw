@@ -612,6 +612,9 @@ Bu işlem dosyanın boyutuna göre biraz sürebilir.</value>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB çevrimiçi depolama</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Tüm premium paketlere erişin</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Uygulamanın geliştirilmesini destekleyin</value>
   </data>
@@ -1289,6 +1292,9 @@ Bu işlem dosyanın boyutuna göre biraz sürebilir.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Favori seslerinize kısayol atayıp tek tuşla çalın.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Soundboard’unuzu tüm premium paketlerdeki seslerle genişletin.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Yeni Plus özelliklerine yayımlanır yayımlanmaz erişin.</value>

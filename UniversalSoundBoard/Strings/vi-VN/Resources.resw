@@ -612,6 +612,9 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB lưu trữ trực tuyến</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Truy cập tất cả các gói cao cấp</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Hỗ trợ phát triển ứng dụng</value>
   </data>
@@ -1289,6 +1292,9 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Gán phím tắt để phát âm thanh yêu thích chỉ với một lần nhấn.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Mở rộng soundboard của bạn với âm thanh từ tất cả các gói cao cấp.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Dùng mọi tính năng Plus mới ngay khi ra mắt.</value>

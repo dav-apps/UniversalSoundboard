@@ -25,6 +25,7 @@ namespace UniversalSoundboard.Pages
         readonly string loopTitle = FileManager.loader.GetString("SeamlessLoops");
         readonly string loopDescription = FileManager.loader.GetString("SeamlessLoopsDescription");
         bool davPlusHotkeyFeatureVisible = false;
+        bool premiumPacksFeatureVisible = false;
 
         public AccountPage()
         {
@@ -95,6 +96,7 @@ namespace UniversalSoundboard.Pages
                 PlusCardBorder2.BorderBrush = borderBrush;
                 PlusCardBorder3.BorderBrush = borderBrush;
                 LoopBorder.BorderBrush = borderBrush;
+                PremiumPacksBorder.BorderBrush = borderBrush;
                 PlusCardBorder4.BorderBrush = borderBrush;
                 PlusCardBorder5.BorderBrush = borderBrush;
             }
@@ -108,6 +110,7 @@ namespace UniversalSoundboard.Pages
                 PlusCardBorder2.BorderBrush = borderBrush;
                 PlusCardBorder3.BorderBrush = borderBrush;
                 LoopBorder.BorderBrush = borderBrush;
+                PremiumPacksBorder.BorderBrush = borderBrush;
                 PlusCardBorder4.BorderBrush = borderBrush;
                 PlusCardBorder5.BorderBrush = borderBrush;
             }
@@ -125,6 +128,7 @@ namespace UniversalSoundboard.Pages
 
             outputDevicesFeatureVisible = !FileManager.itemViewHolder.PlusPurchased;
             davPlusHotkeyFeatureVisible = ApiInformation.IsApiContractPresent("Windows.ApplicationModel.FullTrustAppContract", 1, 0) && !FileManager.itemViewHolder.PlusPurchased;
+            premiumPacksFeatureVisible = PackAccess.TestsEnabled && !FileManager.itemViewHolder.PlusPurchased;
             Bindings.Update();
         }
 

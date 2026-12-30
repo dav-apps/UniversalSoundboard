@@ -612,6 +612,9 @@ Proses ini mungkin perlu waktu, tergantung ukuran berkas.</value>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>Penyimpanan daring 15 GB</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Dapatkan akses ke semua paket premium</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Dukung pengembangan aplikasi</value>
   </data>
@@ -1289,6 +1292,9 @@ Proses ini mungkin perlu waktu, tergantung ukuran berkas.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Tetapkan tombol pintas untuk memutar suara favorit dengan sekali tekan.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Perkaya soundboard Anda dengan suara dari semua paket premium.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Akses semua fitur Plus baru begitu dirilis.</value>

@@ -612,6 +612,9 @@
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 ГБ в облаке</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Получите доступ ко всем премиум-наборам</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Поддержите дальнейшую разработку приложения</value>
   </data>
@@ -1289,6 +1292,9 @@
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Назначайте любимым звукам горячие клавиши для мгновенного воспроизведения.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Дополните свой саундборд звуками из всех премиум-наборов.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Пользуйтесь всеми новыми функциями Plus сразу после их выхода.</value>

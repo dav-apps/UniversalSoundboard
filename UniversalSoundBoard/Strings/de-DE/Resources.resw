@@ -613,6 +613,9 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB Online-Speicher</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Erhalte Zugriff auf alle Premium-Packs</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Unterstütze die Weiterentwicklung der App</value>
   </data>
@@ -1291,8 +1294,11 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Weise deinen Lieblingssounds Tastenkombinationen zu, um sie mit einem einzigen Knopfdruck sofort abspielen zu können.</value>
   </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Erweitere dein Soundboard mit den Sounds aus allen Premium-Packs.</value>
+  </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
-    <value>Erhalte Zugriff auf alle zukünftigen Plus-Funktionen, sobald sie erscheinen.</value>
+    <value>Nutze alle zukünftigen Plus-Funktionen, sobald sie erscheinen.</value>
   </data>
   <data name="UpgradePlusContentDialog-DavPlusButton.Content" xml:space="preserve">
     <value>3 € pro Monat mit dav Plus</value>

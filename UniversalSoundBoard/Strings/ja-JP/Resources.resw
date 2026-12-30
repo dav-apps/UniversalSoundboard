@@ -612,6 +612,9 @@
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB のオンライン ストレージ</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>すべてのプレミアムパックを利用できます</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>アプリの開発を支援</value>
   </data>
@@ -1289,6 +1292,9 @@
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>お気に入りのサウンドにホットキーを割り当てると、キーを押すだけですぐに再生できます。</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>すべてのプレミアムパックのサウンドをサウンドボードに追加できます。</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>今後追加されるすべての Plus 機能をリリース直後から利用できます。</value>

@@ -612,6 +612,9 @@ Tempoh proses bergantung pada saiz fail.</value>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>Storan dalam talian 15 GB</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Dapatkan akses kepada semua pek premium</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Sokong pembangunan aplikasi</value>
   </data>
@@ -1289,6 +1292,9 @@ Tempoh proses bergantung pada saiz fail.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Tetapkan kekunci pintas untuk memainkan bunyi kegemaran dengan sekali tekan.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Perkaya soundboard anda dengan bunyi daripada semua pek premium.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Akses semua ciri Plus baharu sebaik sahaja dilancarkan.</value>

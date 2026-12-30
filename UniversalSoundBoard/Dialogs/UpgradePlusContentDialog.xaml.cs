@@ -23,6 +23,8 @@ namespace UniversalSoundboard.Dialogs
         string price = "";
         private readonly string loopTitle = FileManager.loader.GetString("SeamlessLoops");
         private readonly string loopDescription = FileManager.loader.GetString("SeamlessLoopsDescription");
+        // The premium packs are not available outside of debug builds yet
+        private readonly bool showPremiumPacks = PackAccess.TestsEnabled;
         private readonly string normalTitle = FileManager.loader.GetString("NormalLoop");
         private readonly string normalLabel = FileManager.loader.GetString("PreviewNormal");
         private readonly string seamlessLabel = FileManager.loader.GetString("PreviewSeamless");

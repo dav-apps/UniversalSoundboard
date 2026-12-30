@@ -272,6 +272,16 @@
                                 </Button>
                             </Grid>
 
+                            <StackPanel Name="PremiumPacksBorder" Style="{StaticResource PlusCardBorder}"
+                                Visibility="{x:Bind premiumPacksFeatureVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <StackPanel Padding="20,12"
+                                Visibility="{x:Bind premiumPacksFeatureVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock
+                                    x:Uid="Account-PlusCardFeature-PremiumPacksTextBlock"
+                                    Style="{StaticResource PlusCardFeatureTextStyle}"
+                                    VerticalAlignment="Center" />
+                            </StackPanel>
+
                             <StackPanel Name="PlusCardBorder4" Style="{StaticResource PlusCardBorder}" />
 
                             <StackPanel Padding="20,12">

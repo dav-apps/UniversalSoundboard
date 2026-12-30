@@ -612,6 +612,9 @@ This may take some time, depending on how large the import file is.</value>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB of online storage</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Get access to all premium packs</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Support the further development of the app</value>
   </data>
@@ -1289,6 +1292,9 @@ This may take some time, depending on how large the import file is.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Assign hotkeys to your favorite sounds, enabling instant playback with a single button press.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Expand your soundboard with the sounds from all premium packs.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Get access to all future Plus features as soon as they are released.</value>

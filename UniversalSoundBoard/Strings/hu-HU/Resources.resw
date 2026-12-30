@@ -612,6 +612,9 @@ Ez a fájl méretétől függően eltarthat egy ideig.</value>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB online tárhely</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Hozzáférés az összes prémium csomaghoz</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Támogassa az alkalmazás fejlesztését</value>
   </data>
@@ -1289,6 +1292,9 @@ Ez a fájl méretétől függően eltarthat egy ideig.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Rendeljen gyorsbillentyűket kedvenc hangjaihoz az azonnali lejátszáshoz.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Bővítse soundboardját az összes prémium csomag hangjaival.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Minden új Plus funkciót a megjelenésétől kezdve használhat.</value>

@@ -136,6 +136,18 @@
             </StackPanel>
         </Grid>
 
+        <Grid Margin="8,6,0,0" Visibility="{x:Bind showPremiumPacks}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0">📦</TextBlock>
+
+            <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                <TextBlock x:Uid="UpgradePlusContentDialog-PremiumPacksTextBlock"></TextBlock>
+            </StackPanel>
+        </Grid>
+
         <Grid Margin="8,6,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />

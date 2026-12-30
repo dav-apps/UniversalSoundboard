@@ -612,6 +612,9 @@ Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB de armazenamento online</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Tenha acesso a todos os pacotes premium</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Apoie o desenvolvimento do aplicativo</value>
   </data>
@@ -1289,6 +1292,9 @@ Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Atribua teclas de atalho aos seus sons favoritos para reproduzi-los com um só toque.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Amplie seu soundboard com os sons de todos os pacotes premium.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Tenha acesso a todos os novos recursos Plus assim que forem lançados.</value>

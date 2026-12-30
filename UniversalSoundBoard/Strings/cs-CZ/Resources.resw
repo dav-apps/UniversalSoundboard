@@ -612,6 +612,9 @@ V závislosti na velikosti souboru to může chvíli trvat.</value>
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 GB online úložiště</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Získejte přístup ke všem prémiovým balíčkům</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Podpořte další vývoj aplikace</value>
   </data>
@@ -1289,6 +1292,9 @@ V závislosti na velikosti souboru to může chvíli trvat.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Přiřaďte oblíbeným zvukům zkratky pro přehrávání jediným stisknutím.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Rozšiřte svůj soundboard o zvuky ze všech prémiových balíčků.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Získejte přístup ke všem novým funkcím Plus hned po vydání.</value>

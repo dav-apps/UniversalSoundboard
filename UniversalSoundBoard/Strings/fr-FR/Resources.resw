@@ -614,6 +614,9 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="Account-PlusCardFeature-StorageTextBlock.Text" xml:space="preserve">
     <value>15 Go espace de stockage en ligne</value>
   </data>
+  <data name="Account-PlusCardFeature-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Accédez à tous les packs premium</value>
+  </data>
   <data name="Account-PlusCardFeature-SupportTextBlock.Text" xml:space="preserve">
     <value>Soutenir le développement de l’application</value>
   </data>
@@ -1291,6 +1294,9 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   </data>
   <data name="UpgradePlusContentDialog-Benefit2TextBlock.Text" xml:space="preserve">
     <value>Attribuez des raccourcis clavier à vos sons préférés, pour une lecture instantanée d'une simple pression sur un bouton.</value>
+  </data>
+  <data name="UpgradePlusContentDialog-PremiumPacksTextBlock.Text" xml:space="preserve">
+    <value>Enrichissez votre soundboard avec les sons de tous les packs premium.</value>
   </data>
   <data name="UpgradePlusContentDialog-Benefit3TextBlock.Text" xml:space="preserve">
     <value>Obtenir l'accès à toutes les futures fonctionnalités Plus dès qu'elles apparaissent.</value>
