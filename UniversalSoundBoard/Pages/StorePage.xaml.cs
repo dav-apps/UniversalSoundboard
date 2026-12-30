@@ -23,11 +23,16 @@ namespace UniversalSoundboard.Pages
 {
     public sealed partial class StorePage : Page
     {
+        // Fills whole rows with one, two, three, four or six columns.
+        private const int SoundsOfTheDayCount = 12;
+        private const double MinSoundCardWidth = 280;
+
         List<SoundResponse> soundsOfTheDay = new List<SoundResponse>();
         List<SoundResponse> recentlyAddedSounds = new List<SoundResponse>();
         ObservableCollection<string> tags = new ObservableCollection<string>();
         MediaPlayer mediaPlayer;
         StoreSoundTileTemplate currentSoundItemTemplate;
+        private readonly DispatcherTimer progressTimer = new() { Interval = TimeSpan.FromMilliseconds(100) };
         bool soundsOfTheDayLoading = true;
         bool recentlyAddedSoundsLoading = true;
         bool tagsLoading = true;
@@ -50,6 +55,7 @@ namespace UniversalSoundboard.Pages
             };
 
             mediaPlayer.MediaEnded += MediaPlayer_MediaEnded;
+            progressTimer.Tick += (_, _) => currentSoundItemTemplate?.ShowProgress(mediaPlayer.PlaybackSession);
         }
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
@@ -61,6 +67,7 @@ namespace UniversalSoundboard.Pages
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             base.OnNavigatedFrom(e);
+            progressTimer.Stop();
             mediaPlayer.Pause();
         }
 
@@ -68,6 +75,7 @@ namespace UniversalSoundboard.Pages
         {
             await MainPage.dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
             {
+                progressTimer.Stop();
                 currentSoundItemTemplate.PlaybackStopped();
             });
         }
@@ -109,7 +117,7 @@ namespace UniversalSoundboard.Pages
 
         private async Task LoadSoundsOfTheDay()
         {
-            var soundsOfTheDayResult = await ApiManager.ListSounds(random: true);
+            var soundsOfTheDayResult = await ApiManager.ListSounds(random: true, limit: SoundsOfTheDayCount);
             if (soundsOfTheDayResult?.Items == null) { loadFailed = true; return; }
 
             soundsOfTheDay = soundsOfTheDayResult.Items;
@@ -178,18 +186,21 @@ namespace UniversalSoundboard.Pages
             mediaPlayer.Pause();
             mediaPlayer.Source = MediaSource.CreateFromUri(new Uri(currentSoundItemTemplate.SoundItem.AudioFileUrl));
             mediaPlayer.Play();
+            progressTimer.Start();
         }
 
         private void StoreSoundTileTemplate_Pause(object sender, EventArgs e)
         {
+            progressTimer.Stop();
             mediaPlayer.Pause();
         }
 
-        private async void SoundsOfTheDayGridView_StoreSoundTileTemplate_PointerWheelChanged(object sender, PointerRoutedEventArgs e)
+        private void SoundsOfTheDayGridView_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            await Task.Delay(1);
-            var delta = e.GetCurrentPoint((UIElement)sender).Properties.MouseWheelDelta;
-            ScrollHorizontalGridView(SoundsOfTheDayGridView, delta);
+            if (SoundsOfTheDayGridView.ItemsPanelRoot is not ItemsWrapGrid panel) return;
+            int columns = Math.Clamp((int)(e.NewSize.Width / MinSoundCardWidth), 1, 6);
+            if (columns == 5) columns = 4;
+            panel.ItemWidth = Math.Floor(e.NewSize.Width / columns);
         }
 
         private async void RecentlyAddedSoundsGridView_StoreSoundTileTemplate_PointerWheelChanged(object sender, PointerRoutedEventArgs e)

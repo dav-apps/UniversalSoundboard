@@ -6,9 +6,12 @@ using System.Threading.Tasks;
 using UniversalSoundboard.DataAccess;
 using UniversalSoundboard.Dialogs;
 using UniversalSoundboard.Models;
+using Windows.Media.Playback;
+using Windows.UI.ViewManagement;
 using Windows.UI.Xaml.Automation;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
 
 namespace UniversalSoundboard.Components
 {
@@ -17,6 +20,7 @@ namespace UniversalSoundboard.Components
         private bool isPlaying = false;
         private double width = 310;
         private string durationText = null;
+        private bool isCard;
 
         public SoundResponse SoundItem { get; set; }
         public new double Width
@@ -25,6 +29,33 @@ namespace UniversalSoundboard.Components
             set
             {
                 width = value;
+            }
+        }
+
+        /// <summary>Fills the available width as a card and shows the playback progress.</summary>
+        public bool IsCard
+        {
+            get => isCard;
+            set
+            {
+                isCard = value;
+                if (!value) return;
+                width = double.NaN;
+                Root.Style = (Style)Resources["CardStyle"];
+                Root.ClearValue(Panel.BackgroundProperty);
+                ContentGrid.Padding = new Thickness(8);
+                PlayPauseButton.Style = QuickAddButton.Style = (Style)Application.Current.Resources["IconButtonStyle"];
+                PlayPauseButton.Width = PlayPauseButton.Height = 40;
+                PlayPauseButton.CornerRadius = new CornerRadius(20);
+                PlayPauseButton.FontSize = QuickAddButton.FontSize = 16;
+                TextPanel.Margin = new Thickness(8, 0, 8, 0);
+                TitleText.ClearValue(TextBlock.FontSizeProperty);
+                DurationText.ClearValue(TextBlock.FontWeightProperty);
+                DurationText.Style = (Style)Resources["CardDurationStyle"];
+                HoverVeil.Visibility = Visibility.Visible;
+                PointerEntered += (_, _) => SetHover(true);
+                PointerExited += Card_PointerLeft;
+                PointerCanceled += Card_PointerLeft;
             }
         }
 
@@ -46,6 +77,24 @@ namespace UniversalSoundboard.Components
 
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
             => CatalogLibrary.Changed -= OnLibraryChanged;
+
+        private void Card_PointerLeft(object sender, PointerRoutedEventArgs e) => SetHover(false);
+
+        private void SetHover(bool hover)
+        {
+            // Follows the animation setting of Windows.
+            HoverVeil.OpacityTransition = new UISettings().AnimationsEnabled
+                ? new ScalarTransition { Duration = TimeSpan.FromMilliseconds(200) } : null;
+            HoverVeil.Opacity = hover ? 1 : 0;
+        }
+
+        public void ShowProgress(MediaPlaybackSession session)
+        {
+            if (!isCard || !isPlaying || session.NaturalDuration <= TimeSpan.Zero) return;
+            PlaybackProgress.Maximum = session.NaturalDuration.TotalSeconds;
+            PlaybackProgress.Value = session.Position.TotalSeconds;
+            PlaybackProgress.Visibility = Visibility.Visible;
+        }
 
         private void OnLibraryChanged(object sender, EventArgs e) => UpdateActions();
 
@@ -124,7 +173,7 @@ namespace UniversalSoundboard.Components
             {
                 // Set the duration string
                 int seconds = (int)Math.Ceiling(SoundItem.Duration.Value);
-                durationText = string.Format("{0:D2}:{1:D2}", seconds / 60, seconds % 60);
+                durationText = string.Format(isCard ? "{0}:{1:D2}" : "{0:D2}:{1:D2}", seconds / 60, seconds % 60);
             }
 
             Bindings.Update();
@@ -157,6 +206,7 @@ namespace UniversalSoundboard.Components
             }
             else
             {
+                PlaybackProgress.Visibility = Visibility.Collapsed;
                 PlayPauseButton.Content = "\uE102";
                 PlayPauseButtonToolTip.Text = FileManager.loader.GetString("PlayButtonToolTip");
             }

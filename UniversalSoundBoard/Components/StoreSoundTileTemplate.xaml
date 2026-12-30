@@ -7,6 +7,7 @@
     xmlns:converters="using:UniversalSoundboard.Converters"
     xmlns:components="using:UniversalSoundboard.Components"
     xmlns:models="using:UniversalSoundboard.Models"
+    xmlns:winui="using:Microsoft.UI.Xaml.Controls"
     mc:Ignorable="d"
     d:DesignHeight="300"
     d:DesignWidth="400"
@@ -35,64 +36,84 @@
             <Setter Property="CornerRadius" Value="21" />
             <Setter Property="Background" Value="Transparent" />
         </Style>
+
+        <!-- The card looks like the sounds on StorePackPage. -->
+        <Style x:Key="CardDurationStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Grid">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
     </UserControl.Resources>
 
-    <Grid
-        Width="{x:Bind width}"
-        Padding="4,10"
-        Background="Transparent">
+    <Grid Name="Root" Width="{x:Bind width}" Background="Transparent">
+        <Grid
+            Name="ContentGrid"
+            Padding="4,10">
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
-        <Button
-            x:Name="PlayPauseButton"
-            Style="{StaticResource ActionButtonStyle}"
-            Content="&#xE102;"
-            Visibility="{x:Bind SoundItem.AudioFileUrl, Converter={StaticResource NullToVisibilityConverter}}"
-            Click="PlayPauseButton_Click">
+            <Button
+                x:Name="PlayPauseButton"
+                Style="{StaticResource ActionButtonStyle}"
+                Content="&#xE102;"
+                Visibility="{x:Bind SoundItem.AudioFileUrl, Converter={StaticResource NullToVisibilityConverter}}"
+                Click="PlayPauseButton_Click">
 
-            <ToolTipService.ToolTip>
+                <ToolTipService.ToolTip>
+                    <TextBlock
+                        Name="PlayPauseButtonToolTip"
+                        Text="Play" />
+                </ToolTipService.ToolTip>
+            </Button>
+
+            <Button
+                x:Name="SelectSoundButton"
+                Style="{StaticResource ActionButtonStyle}"
+                Content="&#xE8A5;"
+                Visibility="{x:Bind SoundItem.AudioFileUrl, Converter={StaticResource NullToInvertedVisibilityConverter}}"
+                Click="SelectSoundButton_Click">
+
+                <ToolTipService.ToolTip>
+                    <TextBlock x:Uid="SelectSoundButton" />
+                </ToolTipService.ToolTip>
+            </Button>
+
+            <StackPanel
+                Name="TextPanel"
+                Orientation="Vertical"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Left"
+                Grid.Column="1" Margin="6,0">
+
                 <TextBlock
-                    Name="PlayPauseButtonToolTip"
-                    Text="Play" />
-            </ToolTipService.ToolTip>
-        </Button>
+                    Name="TitleText"
+                    Text="{x:Bind SoundItem.DisplayTitle}" TextTrimming="CharacterEllipsis"
+                    FontSize="15"
+                    ToolTipService.ToolTip="{x:Bind SoundItem.Name}" />
 
-        <Button
-            x:Name="SelectSoundButton"
-            Style="{StaticResource ActionButtonStyle}"
-            Content="&#xE8A5;"
-            Visibility="{x:Bind SoundItem.AudioFileUrl, Converter={StaticResource NullToInvertedVisibilityConverter}}"
-            Click="SelectSoundButton_Click">
+                <TextBlock
+                    Name="DurationText"
+                    Text="{x:Bind durationText}"
+                    FontSize="12"
+                    FontWeight="ExtraLight"
+                    Visibility="{x:Bind durationText, Converter={StaticResource NullToVisibilityConverter}}" />
+            </StackPanel>
 
-            <ToolTipService.ToolTip>
-                <TextBlock x:Uid="SelectSoundButton" />
-            </ToolTipService.ToolTip>
-        </Button>
+            <Button Name="QuickAddButton" Grid.Column="2" Style="{StaticResource ActionButtonStyle}"
+                Click="QuickAddButton_Click" />
+        </Grid>
 
-        <StackPanel
-            Orientation="Vertical"
-            VerticalAlignment="Center"
-            HorizontalAlignment="Left"
-            Grid.Column="1" Margin="6,0">
-
-            <TextBlock
-                Text="{x:Bind SoundItem.DisplayTitle}" TextTrimming="CharacterEllipsis"
-                FontSize="15"
-                ToolTipService.ToolTip="{x:Bind SoundItem.Name}" />
-
-            <TextBlock
-                Text="{x:Bind durationText}"
-                FontSize="12"
-                FontWeight="ExtraLight"
-                Visibility="{x:Bind durationText, Converter={StaticResource NullToVisibilityConverter}}" />
-        </StackPanel>
-
-        <Button Name="QuickAddButton" Grid.Column="2" Style="{StaticResource ActionButtonStyle}"
-            Click="QuickAddButton_Click" />
+        <Border Name="HoverVeil" CornerRadius="4" Visibility="Collapsed" Opacity="0" IsHitTestVisible="False"
+            Background="{ThemeResource SubtleFillColorSecondaryBrush}" />
+        <winui:ProgressBar Name="PlaybackProgress" Visibility="Collapsed" VerticalAlignment="Bottom" IsHitTestVisible="False" />
     </Grid>
 </UserControl>

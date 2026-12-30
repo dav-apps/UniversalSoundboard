@@ -22,8 +22,8 @@
         <DataTemplate x:Key="SoundsOfTheDayGridView_StoreSoundTileItemTemplate" x:DataType="models:SoundResponse">
             <components:StoreSoundTileTemplate
                 Play="StoreSoundTileTemplate_Play"
-                Pause="StoreSoundTileTemplate_Pause"
-                PointerWheelChanged="SoundsOfTheDayGridView_StoreSoundTileTemplate_PointerWheelChanged" />
+                IsCard="True"
+                Pause="StoreSoundTileTemplate_Pause" />
         </DataTemplate>
 
         <DataTemplate x:Key="RecentlyAddedSoundsGridView_StoreSoundTileItemTemplate" x:DataType="models:SoundResponse">
@@ -83,21 +83,23 @@
                         IsActive="True" />
                 </RelativePanel>
 
+                <!-- Each item carries its gap on the right, so the list extends past the edge by the same amount. -->
                 <GridView
                     Name="SoundsOfTheDayGridView"
+                    Margin="0,0,-8,0"
+                    Padding="0"
                     ItemTemplate="{StaticResource SoundsOfTheDayGridView_StoreSoundTileItemTemplate}"
+                    ItemContainerStyle="{StaticResource CardItemContainerStyle}"
                     ItemsSource="{x:Bind soundsOfTheDay}"
                     Visibility="{x:Bind soundsOfTheDayLoading, Converter={StaticResource BooleanToInvertedVisibilityConverter}}"
                     SelectionMode="None"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.HorizontalScrollMode="Auto"
-                    animations:ItemsReorderAnimation.Duration="0:0:0.15"
                     IsItemClickEnabled="True"
-                    ItemClick="SoundsGridView_ItemClick">
+                    ItemClick="SoundsGridView_ItemClick"
+                    SizeChanged="SoundsOfTheDayGridView_SizeChanged">
 
                     <GridView.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <ItemsWrapGrid Orientation="Vertical" MaximumRowsOrColumns="2" />
+                            <ItemsWrapGrid Orientation="Horizontal" />
                         </ItemsPanelTemplate>
                     </GridView.ItemsPanel>
                 </GridView>

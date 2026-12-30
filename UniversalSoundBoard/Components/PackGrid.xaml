@@ -41,25 +41,8 @@
          The padding, offset by the margin, keeps the list from clipping a card that grows on hover. -->
     <GridView Name="PackList" Padding="8" Margin="-8,-8,-16,-8" SelectionMode="None" IsItemClickEnabled="True"
         ItemsSource="{x:Bind Packs, Mode=OneWay}" ItemTemplate="{StaticResource PackCard}"
+        ItemContainerStyle="{StaticResource CardItemContainerStyle}"
         ItemClick="PackList_ItemClick" SizeChanged="PackList_SizeChanged">
-        <GridView.ItemContainerStyle>
-            <Style TargetType="GridViewItem" BasedOn="{StaticResource DefaultGridViewItemStyle}">
-                <Setter Property="Margin" Value="0,0,8,8" />
-                <Setter Property="CornerRadius" Value="8" />
-                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                <Setter Property="VerticalContentAlignment" Value="Stretch" />
-                <!-- The default template switches its hover colors without a transition. -->
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="GridViewItem">
-                            <ContentPresenter
-                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-        </GridView.ItemContainerStyle>
         <GridView.ItemsPanel>
             <ItemsPanelTemplate>
                 <ItemsWrapGrid Orientation="Horizontal" />
