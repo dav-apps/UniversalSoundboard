@@ -19,20 +19,6 @@
         <converters:BooleanToInvertedVisibilityConverter x:Name="BooleanToInvertedVisibilityConverter" />
         
         <!-- DataTemplates -->
-        <DataTemplate x:Key="PackCard" x:DataType="models:StarterPack">
-            <Border Width="184" Padding="14" CornerRadius="8"
-                Background="{ThemeResource SystemControlBackgroundListLowBrush}">
-                <StackPanel Spacing="6">
-                    <Viewbox Width="26" Height="26" HorizontalAlignment="Left">
-                        <ContentPresenter Content="{x:Bind Icon, Converter={StaticResource CategoryIconConverter}}"
-                            Foreground="{ThemeResource SystemControlHighlightAccentBrush}" />
-                    </Viewbox>
-                    <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
-                    <TextBlock Text="{x:Bind Subtitle}" Opacity="0.8" FontSize="13" TextWrapping="Wrap" />
-                </StackPanel>
-            </Border>
-        </DataTemplate>
-
         <DataTemplate x:Key="SoundsOfTheDayGridView_StoreSoundTileItemTemplate" x:DataType="models:SoundResponse">
             <components:StoreSoundTileTemplate
                 Play="StoreSoundTileTemplate_Play"
@@ -76,14 +62,10 @@
                     <Button x:Uid="CatalogWeek" Click="Week_Click" Margin="4" />
                 </controls:WrapPanel>
                 <TextBlock x:Uid="PackHeading" Style="{StaticResource SubtitleTextBlockStyle}" />
-                <GridView ItemsSource="{x:Bind starterPacks}" IsItemClickEnabled="True"
-                    SelectionMode="None" ItemClick="Pack_Click" Margin="0,10,0,24"
-                    ItemTemplate="{StaticResource PackCard}" />
+                <components:PackGrid Packs="{x:Bind starterPacks}" Margin="0,12,0,16" />
                 <StackPanel Visibility="{x:Bind showPremium, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <TextBlock x:Uid="PremiumPackHeading" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <GridView ItemsSource="{x:Bind premiumPacks}" IsItemClickEnabled="True"
-                        SelectionMode="None" ItemClick="Pack_Click" Margin="0,10,0,24"
-                        ItemTemplate="{StaticResource PackCard}" />
+                    <components:PackGrid Packs="{x:Bind premiumPacks}" Margin="0,12,0,16" />
                 </StackPanel>
                 <TextBlock
                     x:Uid="StorePage-SoundsOfTheDayTextBlock"

@@ -54,6 +54,9 @@
     <Compile Include="Components\SettingsHotkeysSoundItemTemplate.xaml.cs">
       <DependentUpon>SettingsHotkeysSoundItemTemplate.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Components\PackGrid.xaml.cs">
+      <DependentUpon>PackGrid.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Components\StoreSoundTileTemplate.xaml.cs">
       <DependentUpon>StoreSoundTileTemplate.xaml</DependentUpon>
     </Compile>
@@ -407,6 +410,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Components\SoundListItemTemplate.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Components\PackGrid.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
