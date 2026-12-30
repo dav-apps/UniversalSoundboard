@@ -239,9 +239,6 @@ namespace UniversalSoundboard.Pages
             if (query.Length > 0) MainPage.NavigateToPage(typeof(StoreSearchPage), query);
         }
 
-        private void Favorites_Click(object sender, RoutedEventArgs e)
-            => MainPage.NavigateToPage(typeof(StoreSearchPage), CatalogView.Favorites);
-
         private void Recent_Click(object sender, RoutedEventArgs e)
             => MainPage.NavigateToPage(typeof(StoreSearchPage), CatalogView.Recent);
 

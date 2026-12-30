@@ -46,7 +46,6 @@
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
 
         <Button
@@ -93,9 +92,7 @@
                 Visibility="{x:Bind durationText, Converter={StaticResource NullToVisibilityConverter}}" />
         </StackPanel>
 
-        <Button Name="FavoriteButton" Grid.Column="2" Style="{StaticResource ActionButtonStyle}"
-            Click="FavoriteButton_Click" />
-        <Button Name="QuickAddButton" Grid.Column="3" Style="{StaticResource ActionButtonStyle}"
+        <Button Name="QuickAddButton" Grid.Column="2" Style="{StaticResource ActionButtonStyle}"
             Click="QuickAddButton_Click" />
     </Grid>
 </UserControl>

@@ -19,7 +19,7 @@ using Windows.UI.Xaml.Navigation;
 
 namespace UniversalSoundboard.Pages
 {
-    internal enum CatalogView { Favorites, Recent, Week }
+    internal enum CatalogView { Recent, Week }
 
     public sealed partial class StoreSearchPage : Page
     {
@@ -71,9 +71,7 @@ namespace UniversalSoundboard.Pages
             {
                 personalView = view;
                 ResultHeading.Text = FileManager.loader.GetString("Catalog" + view + "/Content");
-                personalIds = view == CatalogView.Favorites
-                    ? CatalogLibrary.FavoriteIds().ToArray()
-                    : CatalogLibrary.PreviewIds(view == CatalogView.Week);
+                personalIds = CatalogLibrary.PreviewIds(view == CatalogView.Week);
                 SentrySdk.CaptureMessage("Catalog-View-" + view);
                 await LoadSounds("");
                 return;

@@ -57,7 +57,6 @@
                     HorizontalAlignment="Stretch" TextChanged="CatalogSearch_TextChanged"
                     QuerySubmitted="CatalogSearch_QuerySubmitted" Margin="0,8,0,12" />
                 <controls:WrapPanel Margin="0,0,0,16" HorizontalAlignment="Center">
-                    <Button x:Uid="CatalogFavorites" Click="Favorites_Click" Margin="4" />
                     <Button x:Uid="CatalogRecent" Click="Recent_Click" Margin="4" />
                     <Button x:Uid="CatalogWeek" Click="Week_Click" Margin="4" />
                 </controls:WrapPanel>

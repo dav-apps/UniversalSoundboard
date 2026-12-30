@@ -13,26 +13,14 @@ namespace UniversalSoundboard.DataAccess
 {
     internal static class CatalogLibrary
     {
-        private static ApplicationDataContainer Settings(string name) =>
-            ApplicationData.Current.LocalSettings.CreateContainer(name, ApplicationDataCreateDisposition.Always);
-
-        private static readonly ApplicationDataContainer Favorites = Settings("CatalogFavorites");
-        private static readonly ApplicationDataContainer History = Settings("CatalogHistory");
+        private static readonly ApplicationDataContainer History =
+            ApplicationData.Current.LocalSettings.CreateContainer("CatalogHistory", ApplicationDataCreateDisposition.Always);
         private static readonly HashSet<string> Pending = new();
         public static event EventHandler Changed;
 
-        public static bool IsFavorite(string id) => Favorites.Values.ContainsKey(id);
         public static bool IsPending(SoundResponse item) => Pending.Contains(item.Source ?? item.Uuid);
         public static bool Contains(SoundResponse item) =>
             FileManager.itemViewHolder.AllSounds.Any(s => s.Source == (item.Source ?? item.Uuid));
-
-        public static void ToggleFavorite(string id)
-        {
-            if (IsFavorite(id)) Favorites.Values.Remove(id);
-            else Favorites.Values[id] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-            Changed?.Invoke(null, EventArgs.Empty);
-            SentrySdk.CaptureMessage(IsFavorite(id) ? "Catalog-FavoriteAdded" : "Catalog-FavoriteRemoved");
-        }
 
         public static void RecordPreview(string id)
         {
@@ -40,9 +28,6 @@ namespace UniversalSoundboard.DataAccess
             History.Values.TryGetValue(id, out object previous);
             History.Values[id] = string.Join(",", Catalog.Starts(previous as string, now).Prepend(now));
         }
-
-        public static IEnumerable<string> FavoriteIds() =>
-            Favorites.Values.OrderByDescending(pair => (long)pair.Value).Select(pair => pair.Key);
 
         public static string[] PreviewIds(bool byFrequency)
         {

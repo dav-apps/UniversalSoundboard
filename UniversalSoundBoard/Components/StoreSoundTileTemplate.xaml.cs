@@ -60,21 +60,15 @@ namespace UniversalSoundboard.Components
         private void UpdateActions()
         {
             if (SoundItem == null) return;
-            FavoriteButton.Visibility = QuickAddButton.Visibility =
+            QuickAddButton.Visibility =
                 SoundItem.AudioFileUrl == null ? Visibility.Collapsed : Visibility.Visible;
             if (SoundItem.AudioFileUrl == null) return;
-            bool favorite = CatalogLibrary.IsFavorite(SoundItem.Uuid);
-            SetAction(FavoriteButton, favorite ? "\uEB52" : "\uEB51",
-                favorite ? "SoundItemOptionsFlyout-UnsetFavourite" : "SoundItemOptionsFlyout-SetFavourite");
             bool added = CatalogLibrary.Contains(SoundItem);
             bool busy = CatalogLibrary.IsPending(SoundItem);
             QuickAddButton.IsEnabled = !added && !busy;
             SetAction(QuickAddButton, added ? "\uE73E" : busy ? "\uE712" : "\uE710",
                 added ? "CatalogAdded" : "StoreAddToSoundboardDialog-Title");
         }
-
-        private void FavoriteButton_Click(object sender, RoutedEventArgs e)
-            => CatalogLibrary.ToggleFavorite(SoundItem.Uuid);
 
         private async void QuickAddButton_Click(object sender, RoutedEventArgs e)
         {
