@@ -61,7 +61,7 @@
     </Page.Resources>
 
     <Grid>
-        <ScrollViewer Name="ContentRoot" Style="{StaticResource CustomScrollViewerStyle}" Margin="0,85,0,0" Visibility="Collapsed">
+        <ScrollViewer Name="ContentRoot" Style="{StaticResource CustomScrollViewerStyle}" Margin="0,100,0,0" Visibility="Collapsed">
             <StackPanel Name="PageContent" Padding="16,8,16,24" SizeChanged="Content_SizeChanged">
                 <!-- Looks like the BreadcrumbBar on StorePackPage, which cuts off long titles. -->
                 <Grid>

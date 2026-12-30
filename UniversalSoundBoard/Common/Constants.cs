@@ -10,7 +10,6 @@ namespace UniversalSoundboard.Common
         public const int mobileMaxWidth = 775;
         public const int topButtonsCollapsedMaxWidth = 1800;
         public const int sideBarCollapsedMaxWidth = 1100;
-        public const int hideSearchBoxMaxWidth = 800;
         #endregion
 
         #region Colors for the background of PlayingSoundsBar and SideBar

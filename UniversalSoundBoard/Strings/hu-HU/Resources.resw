@@ -294,9 +294,6 @@ Ez a fájl méretétől függően eltarthat egy ideig.</value>
   <data name="AddButton.Text" xml:space="preserve">
     <value>Hozzáadás</value>
   </data>
-  <data name="SearchButton.Text" xml:space="preserve">
-    <value>Hangok keresése</value>
-  </data>
   <data name="SelectButton.Text" xml:space="preserve">
     <value>Kijelölés</value>
   </data>
@@ -1146,9 +1143,6 @@ Ez a fájl méretétől függően eltarthat egy ideig.</value>
   <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
     <value>Címkék</value>
   </data>
-  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
-    <value>Hangok keresése</value>
-  </data>
   <data name="LoadMoreButton.Content" xml:space="preserve">
     <value>Továbbiak betöltése</value>
   </data>
@@ -1167,7 +1161,7 @@ Ez a fájl méretétől függően eltarthat egy ideig.</value>
   <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
     <value>Hang közzététele…</value>
   </data>
-  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+  <data name="CatalogNoResults.Text" xml:space="preserve">
     <value>Nincs találat</value>
   </data>
   <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">

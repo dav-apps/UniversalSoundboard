@@ -63,16 +63,5 @@ namespace UniversalSoundboard.Common
             }
             return null;
         }
-
-        public static string[] Suggestions(string query, IEnumerable<string> tags)
-        {
-            query = query.Trim();
-            if (query.Length == 0) return Array.Empty<string>();
-            return tags.Concat(Pairs.SelectMany(pair => new[] { pair.German, pair.English }))
-                .Where(tag => !string.IsNullOrWhiteSpace(tag) && tag.Contains(query, StringComparison.OrdinalIgnoreCase))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .OrderByDescending(tag => tag.StartsWith(query, StringComparison.OrdinalIgnoreCase))
-                .ThenBy(tag => tag.Length).Take(8).ToArray();
-        }
     }
 }

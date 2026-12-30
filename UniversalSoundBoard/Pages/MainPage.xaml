@@ -136,7 +136,7 @@
             <winui:NavigationView.Content>
                 <Grid Name="ContentRoot">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="85" />
+                        <RowDefinition Height="100" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
@@ -240,8 +240,7 @@
                                         Style="{StaticResource TopButtonStyle}"
                                         VerticalAlignment="Center"
                                         Width="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonWidthConverter}}"
-                                        Padding="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonPaddingConverter}}"
-                                        Visibility="{x:Bind mobileSearchVisible, Converter={StaticResource BooleanToInvertedVisibilityConverter}}">
+                                        Padding="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonPaddingConverter}}">
 
                                         <StackPanel Style="{StaticResource TopButtonInnerStackPanelStyle}">
                                             <TextBlock
@@ -310,8 +309,7 @@
                                         Style="{StaticResource TopButtonStyle}"
                                         VerticalAlignment="Center"
                                         Width="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonWidthConverter}}"
-                                        Padding="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonPaddingConverter}}"
-                                        Visibility="{x:Bind mobileSearchVisible, Converter={StaticResource BooleanToInvertedVisibilityConverter}}">
+                                        Padding="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonPaddingConverter}}">
 
                                         <StackPanel Style="{StaticResource TopButtonInnerStackPanelStyle}">
                                             <TextBlock
@@ -345,7 +343,6 @@
                                         VerticalAlignment="Center"
                                         Width="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonWidthConverter}}"
                                         Padding="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonPaddingConverter}}"
-                                        Visibility="{x:Bind mobileSearchVisible, Converter={StaticResource BooleanToInvertedVisibilityConverter}}"
                                         Click="OutputDeviceButton_Click">
 
                                         <StackPanel Style="{StaticResource TopButtonInnerStackPanelStyle}">
@@ -415,7 +412,6 @@
                                         VerticalAlignment="Center"
                                         Width="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonWidthConverter}}"
                                         Padding="{Binding TopButtonsCollapsed, Converter={StaticResource TopButtonPaddingConverter}}"
-                                        Visibility="{x:Bind mobileSearchVisible, Converter={StaticResource BooleanToInvertedVisibilityConverter}}"
                                         Click="SelectButton_Click">
 
                                         <StackPanel Style="{StaticResource TopButtonInnerStackPanelStyle}">
@@ -430,34 +426,6 @@
 
                                         <ToolTipService.ToolTip>
                                             <TextBlock x:Uid="SelectButton" />
-                                        </ToolTipService.ToolTip>
-                                    </Button>
-
-                                    <AutoSuggestBox
-                                        Name="SearchAutoSuggestBox"
-                                        x:Uid="Search" 
-                                        Text="{Binding SearchQuery, Mode=TwoWay}"
-                                        Width="200" 
-                                        Visibility="{Binding SearchAutoSuggestBoxVisible}"
-                                        QueryIcon="Find" 
-                                        Margin="6,0,6,0"
-                                        VerticalAlignment="Center"
-                                        ItemsSource="{x:Bind Suggestions}"
-                                        TextChanged="SearchAutoSuggestBox_TextChanged" 
-                                        QuerySubmitted="SearchAutoSuggestBox_QuerySubmitted" />
-
-                                    <Button
-                                        Name="SearchButton" 
-                                        Content="&#xE094;" 
-                                        Style="{StaticResource TopButtonStyle}"
-                                        Width="40"
-                                        Padding="0"
-                                        VerticalAlignment="Center"
-                                        Visibility="{Binding SearchButtonVisible}"
-                                        Click="SearchButton_Click">
-
-                                        <ToolTipService.ToolTip>
-                                            <TextBlock x:Uid="SearchButton" />
                                         </ToolTipService.ToolTip>
                                     </Button>
                                 </StackPanel>
@@ -585,38 +553,9 @@
                                 Margin="0,0,10,0"
                                 Visibility="{Binding Page, Converter={StaticResource StoreRightHeaderOnSoundPageVisibleConverter}}">
 
-                                <AutoSuggestBox
-                                    Name="StoreSearchAutoSuggestBox"
-                                    x:Uid="StoreSearchAutoSuggestBox"
-                                    RelativePanel.AlignVerticalCenterWithPanel="True"
-                                    ItemsSource="{Binding Tags}"
-                                    Width="300"
-                                    QueryIcon="Find"
-                                    Margin="6,0,6,0"
-                                    VerticalAlignment="Center"
-                                    QuerySubmitted="StoreSearchAutoSuggestBox_QuerySubmitted" />
-
-                                <Button
-                                    Name="StoreSearchButton" 
-                                    RelativePanel.AlignVerticalCenterWithPanel="True"
-                                    RelativePanel.RightOf="StoreSearchAutoSuggestBox"
-                                    Content="&#xE094;" 
-                                    Style="{StaticResource TopButtonStyle}"
-                                    Width="40"
-                                    Padding="0"
-                                    VerticalAlignment="Center"
-                                    Visibility="Collapsed"
-                                    Click="StoreSearchButton_Click">
-
-                                    <ToolTipService.ToolTip>
-                                        <TextBlock x:Uid="SearchButton" />
-                                    </ToolTipService.ToolTip>
-                                </Button>
-
                                 <Button
                                     Name="PublishSoundsButton"
                                     RelativePanel.AlignVerticalCenterWithPanel="True"
-                                    RelativePanel.RightOf="StoreSearchButton"
                                     Style="{StaticResource TopButtonStyle}"
                                     Click="PublishSoundsButton_Click">
 
@@ -662,6 +601,23 @@
             Width="200"
             Height="40">
         </Grid>
+
+        <!-- Lies above the title bar, as that would otherwise take the pointer input -->
+        <AutoSuggestBox
+            Name="SearchAutoSuggestBox"
+            x:Uid="Search"
+            VerticalAlignment="Top"
+            Margin="0,8,0,0"
+            QueryIcon="Find"
+            IsEnabled="False"
+            KeyboardAcceleratorPlacementMode="Hidden"
+            TextChanged="SearchAutoSuggestBox_TextChanged"
+            QuerySubmitted="SearchAutoSuggestBox_QuerySubmitted">
+
+            <AutoSuggestBox.KeyboardAccelerators>
+                <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="SearchKeyboardAccelerator_Invoked" />
+            </AutoSuggestBox.KeyboardAccelerators>
+        </AutoSuggestBox>
 
         <controls:Loading x:Name="LoadingControl" IsLoading="{Binding LoadingScreenVisible}">
             <controls:Loading.Background>

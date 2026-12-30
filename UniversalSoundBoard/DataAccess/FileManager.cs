@@ -3010,7 +3010,6 @@ namespace UniversalSoundboard.DataAccess
                 itemViewHolder.Page == typeof(StoreSoundPage)
                 || itemViewHolder.Page == typeof(StorePackPage)
                 || itemViewHolder.Page == typeof(StoreProfilePage)
-                || itemViewHolder.Page == typeof(StoreSearchPage)
                 || itemViewHolder.Page == typeof(PublishSoundPage)
             )
             {
@@ -3031,19 +3030,6 @@ namespace UniversalSoundboard.DataAccess
                 return;
             }
 
-            // Is on mobile and search box visible?
-            if (
-                Window.Current.Bounds.Width < Constants.hideSearchBoxMaxWidth
-                && itemViewHolder.SearchAutoSuggestBoxVisible
-            )
-            {
-                // Reset search
-                itemViewHolder.SearchAutoSuggestBoxVisible = false;
-                itemViewHolder.SearchButtonVisible = true;
-                UpdateBackButtonVisibility();
-                return;
-            }
-            
             // Multi selection enabled?
             if(itemViewHolder.MultiSelectionEnabled)
             {
@@ -3076,21 +3062,11 @@ namespace UniversalSoundboard.DataAccess
         {
             // Is false if SoundPage shows All Sounds and buttons are normal
             itemViewHolder.BackButtonEnabled = !(
-                AreTopButtonsNormal()
+                !itemViewHolder.MultiSelectionEnabled
                 && Equals(itemViewHolder.SelectedCategory, Guid.Empty)
                 && string.IsNullOrEmpty(itemViewHolder.SearchQuery)
                 && itemViewHolder.Page == typeof(SoundPage)
             );
-        }
-
-        public static bool AreTopButtonsNormal()
-        {
-            return
-                !itemViewHolder.MultiSelectionEnabled
-                && (
-                    (Window.Current.Bounds.Width >= Constants.hideSearchBoxMaxWidth && itemViewHolder.SearchAutoSuggestBoxVisible)
-                    || (Window.Current.Bounds.Width < Constants.hideSearchBoxMaxWidth && itemViewHolder.SearchButtonVisible)
-                );
         }
 
         public static void UpdatePlayAllButtonVisibility()
@@ -3101,28 +3077,10 @@ namespace UniversalSoundboard.DataAccess
                 && itemViewHolder.Sounds.Count > 0;
         }
 
-        public static void ResetSearchArea()
-        {
-            if (Window.Current.Bounds.Width < Constants.hideSearchBoxMaxWidth)
-            {
-                // Clear text and show buttons
-                itemViewHolder.SearchAutoSuggestBoxVisible = false;
-                itemViewHolder.SearchButtonVisible = true;
-            }
-
-            itemViewHolder.SearchQuery = "";
-        }
-
         public static void AdjustLayout()
         {
             double width = Window.Current.Bounds.Width;
             itemViewHolder.TopButtonsCollapsed = width < Constants.topButtonsCollapsedMaxWidth;
-
-            if (string.IsNullOrEmpty(itemViewHolder.SearchQuery))
-            {
-                itemViewHolder.SearchAutoSuggestBoxVisible = !(width < Constants.hideSearchBoxMaxWidth);
-                itemViewHolder.SearchButtonVisible = width < Constants.hideSearchBoxMaxWidth;
-            }
 
             UpdateBackButtonVisibility();
         }

@@ -294,9 +294,6 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="AddButton.Text" xml:space="preserve">
     <value>Thêm</value>
   </data>
-  <data name="SearchButton.Text" xml:space="preserve">
-    <value>Tìm âm thanh</value>
-  </data>
   <data name="SelectButton.Text" xml:space="preserve">
     <value>Chọn</value>
   </data>
@@ -1146,9 +1143,6 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
     <value>Thẻ</value>
   </data>
-  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
-    <value>Tìm âm thanh</value>
-  </data>
   <data name="LoadMoreButton.Content" xml:space="preserve">
     <value>Tải thêm</value>
   </data>
@@ -1167,7 +1161,7 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
     <value>Đang đăng âm thanh…</value>
   </data>
-  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+  <data name="CatalogNoResults.Text" xml:space="preserve">
     <value>Không tìm thấy âm thanh</value>
   </data>
   <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">

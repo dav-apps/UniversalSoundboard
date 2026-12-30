@@ -294,9 +294,6 @@ Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
   <data name="AddButton.Text" xml:space="preserve">
     <value>Adicionar</value>
   </data>
-  <data name="SearchButton.Text" xml:space="preserve">
-    <value>Pesquisar sons</value>
-  </data>
   <data name="SelectButton.Text" xml:space="preserve">
     <value>Selecionar</value>
   </data>
@@ -1146,9 +1143,6 @@ Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
   <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
     <value>Tags</value>
   </data>
-  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
-    <value>Pesquisar sons</value>
-  </data>
   <data name="LoadMoreButton.Content" xml:space="preserve">
     <value>Carregar mais</value>
   </data>
@@ -1167,7 +1161,7 @@ Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
   <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
     <value>Publicando som…</value>
   </data>
-  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+  <data name="CatalogNoResults.Text" xml:space="preserve">
     <value>Nenhum som encontrado</value>
   </data>
   <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">

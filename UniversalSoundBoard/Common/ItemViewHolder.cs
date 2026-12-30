@@ -128,8 +128,6 @@ namespace UniversalSoundboard.Common
         private bool _playAllButtonVisible;                                 // If true shows the Play button next to the title, only when a category or All Sounds is selected
         private bool _editButtonVisible;                                    // If true shows the edit button next to the title, only when a category is selected
         private bool _topButtonsCollapsed;                                  // If true the buttons at the top show only the icon, if false they show the icon and text
-        private bool _searchAutoSuggestBoxVisible;                          // If true the search box is visible, if false multi selection is on or the search button shown
-        private bool _searchButtonVisible;                                  // If true the search button at the top is visible
         private string _selectAllFlyoutText;                                // The text of the Select All flyout item in the Navigation View Header
         private SymbolIcon _selectAllFlyoutIcon;                            // The icon of the Select All flyout item in the Navigation View Header
         private double _soundTileWidth;                                     // The width of all sound tiles in the GridViews
@@ -244,8 +242,6 @@ namespace UniversalSoundboard.Common
             _playAllButtonVisible = false;
             _editButtonVisible = false;
             _topButtonsCollapsed = false;
-            _searchAutoSuggestBoxVisible = true;
-            _searchButtonVisible = false;
             _selectAllFlyoutText = FileManager.loader.GetString("MoreButton_SelectAllFlyout-SelectAll");
             _soundTileWidth = 200;
             _exportAndImportButtonsEnabled = true;
@@ -865,34 +861,6 @@ namespace UniversalSoundboard.Common
                 if (_topButtonsCollapsed.Equals(value)) return;
                 _topButtonsCollapsed = value;
                 NotifyPropertyChanged(TopButtonCollapsedKey);
-            }
-        }
-        #endregion
-
-        #region SearchAutoSuggestBoxVisible
-        public const string SearchAutoSuggestBoxVisibleKey = "SearchAutoSuggestBoxVisible";
-        public bool SearchAutoSuggestBoxVisible
-        {
-            get => _searchAutoSuggestBoxVisible;
-            set
-            {
-                if (_searchAutoSuggestBoxVisible.Equals(value)) return;
-                _searchAutoSuggestBoxVisible = value;
-                NotifyPropertyChanged(SearchAutoSuggestBoxVisibleKey);
-            }
-        }
-        #endregion
-
-        #region SearchButtonVisible
-        public const string SearchButtonVisibleKey = "SearchButtonVisible";
-        public bool SearchButtonVisible
-        {
-            get => _searchButtonVisible;
-            set
-            {
-                if (_searchButtonVisible.Equals(value)) return;
-                _searchButtonVisible = value;
-                NotifyPropertyChanged(SearchButtonVisibleKey);
             }
         }
         #endregion

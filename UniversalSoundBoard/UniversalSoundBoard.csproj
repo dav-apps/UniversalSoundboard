@@ -54,6 +54,10 @@
     <Compile Include="Components\SettingsHotkeysSoundItemTemplate.xaml.cs">
       <DependentUpon>SettingsHotkeysSoundItemTemplate.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Common\SearchHighlight.cs" />
+    <Compile Include="Components\CatalogResults.xaml.cs">
+      <DependentUpon>CatalogResults.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Components\PackGrid.xaml.cs">
       <DependentUpon>PackGrid.xaml</DependentUpon>
     </Compile>
@@ -180,9 +184,6 @@
     </Compile>
     <Compile Include="Pages\StoreProfilePage.xaml.cs">
       <DependentUpon>StoreProfilePage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Pages\StoreSearchPage.xaml.cs">
-      <DependentUpon>StoreSearchPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\StoreSoundPage.xaml.cs">
       <DependentUpon>StoreSoundPage.xaml</DependentUpon>
@@ -414,6 +415,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Components\CatalogResults.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Components\PackGrid.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -487,10 +492,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\StoreProfilePage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Pages\StoreSearchPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

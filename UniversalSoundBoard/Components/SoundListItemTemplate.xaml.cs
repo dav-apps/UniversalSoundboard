@@ -39,7 +39,9 @@ namespace UniversalSoundboard.Components
         private void UpdateSound()
         {
             preview.SetSound(Sound);
-            if (Sound != null) Bindings.Update();
+            if (Sound == null) return;
+            Bindings.Update();
+            SearchHighlight.Apply(SoundListItemName, Sound.Name);
         }
 
         private void ItemViewHolder_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)

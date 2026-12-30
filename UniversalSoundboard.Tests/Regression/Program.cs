@@ -14,9 +14,6 @@ Check(Catalog.Title("Jump 2.0") == "Jump 2.0" && Catalog.Title(".wav") == ".wav"
     "catalog preserves meaningful dots and nonempty names");
 Check(Catalog.Alternative("APPLAUS") == "applause" && Catalog.Alternative("voice") == "Stimme"
     && Catalog.Alternative("unlisted") == null, "catalog alternatives work in both directions");
-Check(Catalog.Suggestions("  appla ", new[] { "crowd applause", "Applause", "applause" })
-    .SequenceEqual(new[] { "Applaus", "Applause", "crowd applause" }),
-    "catalog suggestions prefer prefixes and ignore duplicate casing");
 Check(Catalog.Creator("https://freesound.org/people/Dave%20Welsh/sounds/194364/") == "Dave Welsh"
     && Catalog.Creator("https://example.org/sound") == null && Catalog.Creator(null) == null, "catalog creator");
 Check(Catalog.WaveformPicture("https://cdn.freesound.org/previews/613/613274_3363799-hq.mp3").AbsoluteUri
@@ -33,7 +30,6 @@ Check(Catalog.MainTag("Big_Thunder.wav", new[] { "ambience", "thunder" }) == "th
     Check(Waveform.FromPixels(picture, 2, 4, 2).SequenceEqual(new byte[] { 255, 127 }), "waveform from picture");
     Check(Waveform.FromPixels(new byte[32], 2, 4, 2).SequenceEqual(new byte[] { 0, 0 }), "empty waveform picture");
 }
-Check(Catalog.Suggestions(" ", Array.Empty<string>()).Length == 0, "blank catalog query");
 
 using (var wav = new MemoryStream())
 {

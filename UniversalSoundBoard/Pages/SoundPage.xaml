@@ -22,7 +22,6 @@
         <converters:BooleanToSelectionMode x:Name="BooleanToSelectionMode" />
         <converters:LogoImageSourceConverter x:Name="LogoImageSourceConverter" />
         <converters:AppStateLoadingConverter x:Name="AppStateLoadingConverter" />
-        <converters:AppStateNormalConverter x:Name="AppStateNormalConverter" />
 
         <!-- DataTemplates -->
         <DataTemplate x:Key="SoundGridViewItemTemplate" x:DataType="models:Sound">
@@ -59,6 +58,12 @@
         <Style x:Name="StartMessageButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonRevealStyle}">
             <Setter Property="Height" Value="40" />
             <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style x:Key="SearchScopeButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource DefaultToggleButtonStyle}">
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="14,5,14,6" />
+            <Setter Property="MinWidth" Value="0" />
         </Style>
 
         <Style x:Key="ListViewItemStyle" TargetType="ListViewItem">
@@ -149,6 +154,7 @@
         <Style x:Name="SoundListViewStyle" TargetType="ListView">
             <!-- Custom Setters -->
             <Setter Property="IsItemClickEnabled" Value="True" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
             <Setter Property="CanReorderItems" Value="True" />
             <Setter Property="AllowDrop" Value="True" />
             <Setter Property="ItemTemplate" Value="{StaticResource SoundListViewItemTemplate}" />
@@ -212,6 +218,7 @@
                                     FooterTemplate="{TemplateBinding FooterTemplate}"
                                     FooterTransitions="{TemplateBinding FooterTransitions}"
                                     Margin="5,0"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                     Padding="{TemplateBinding Padding}" />
                             </ScrollViewer>
                         </Border>
@@ -291,7 +298,7 @@
                 DragOver="SoundContentGrid_DragOver"
                 Drop="SoundContentGrid_Drop">
 
-                <RelativePanel Margin="0,110,0,25">
+                <RelativePanel Margin="0,125,0,25">
                     <Image
                         Name="LogoImage"
                         RelativePanel.AlignHorizontalCenterWithPanel="True"
@@ -429,7 +436,7 @@
 
                 <RelativePanel
                     Name="EmptyCategoryMessageRelativePanel"
-                    Margin="0,110,0,25">
+                    Margin="0,125,0,25">
 
                     <Image
                         Name="EmptyCategoryImage"
@@ -496,7 +503,7 @@
                 Name="SoundContentGrid"
                 Grid.Row="0"
                 Grid.Column="0"
-                Visibility="{Binding AppState, Converter={StaticResource AppStateNormalConverter}}"
+                Visibility="{x:Bind soundsVisibility}"
                 AllowDrop="True"
                 DragOver="SoundContentGrid_DragOver"
                 Drop="SoundContentGrid_Drop">
@@ -505,7 +512,7 @@
                     <Pivot
                         Name="SoundGridViewPivot"
                         Style="{StaticResource CustomPivotStyle}"
-                        Padding="0,85,0,0"
+                        Padding="0,100,0,0"
                         Background="{StaticResource NavigationViewHeaderBackgroundBrush}"
                         Visibility="{Binding ShowListView, Converter={StaticResource InvertBooleanConverter}}"
                         IsHeaderItemsCarouselEnabled="False"
@@ -515,7 +522,7 @@
                             <GridView
                                 Name="SoundGridView"
                                 Style="{StaticResource SoundGridViewStyle}"
-                                Padding="0,123,0,0"
+                                Padding="0,138,0,0"
                                 ItemsSource="{Binding Sounds}"
                                 SelectionMode="{Binding MultiSelectionEnabled, Converter={StaticResource BooleanToSelectionMode}}"
                                 IsEnabled="{Binding ProgressRingIsActive, Converter={StaticResource InvertBooleanConverter}}"
@@ -530,7 +537,7 @@
                             <GridView 
                                 Name="FavouriteSoundGridView"
                                 Style="{StaticResource SoundGridViewStyle}"
-                                Padding="0,123,0,0"
+                                Padding="0,138,0,0"
                                 ItemsSource="{Binding FavouriteSounds}"
                                 SelectionMode="{Binding MultiSelectionEnabled, Converter={StaticResource BooleanToSelectionMode}}"
                                 IsEnabled="{Binding ProgressRingIsActive, Converter={StaticResource InvertBooleanConverter}}"
@@ -545,7 +552,7 @@
                     <Pivot
                         Name="SoundListViewPivot"
                         Style="{StaticResource CustomPivotStyle}"
-                        Padding="0,85,0,0"
+                        Padding="0,100,0,0"
                         Background="{StaticResource NavigationViewHeaderBackgroundBrush}"
                         Visibility="{Binding ShowListView}"
                         IsHeaderItemsCarouselEnabled="False"
@@ -555,7 +562,7 @@
                             <ListView
                                 Name="SoundListView"
                                 Style="{StaticResource SoundListViewStyle}"
-                                Padding="0,123,0,0"
+                                Padding="0,138,0,0"
                                 ItemContainerStyle="{StaticResource ListViewItemStyle}"
                                 ItemsSource="{Binding Sounds}"
                                 SelectionMode="{Binding MultiSelectionEnabled, Converter={StaticResource BooleanToSelectionMode}}"
@@ -570,7 +577,7 @@
                             <ListView
                                 Name="FavouriteSoundListView"
                                 Style="{StaticResource SoundListViewStyle}"
-                                Padding="0,123,0,0"
+                                Padding="0,138,0,0"
                                 ItemContainerStyle="{StaticResource ListViewItemStyle}"
                                 ItemsSource="{Binding FavouriteSounds}"
                                 SelectionMode="{Binding MultiSelectionEnabled, Converter={StaticResource BooleanToSelectionMode}}"
@@ -588,7 +595,7 @@
                     Visibility="{Binding ShowSoundsPivot, Converter={StaticResource InvertBooleanConverter}}">
 
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="85" />
+                        <RowDefinition Height="100" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
@@ -602,7 +609,7 @@
                         Grid.Row="0"
                         Grid.RowSpan="2"
                         Style="{StaticResource SoundGridViewStyle}"
-                        Padding="0,85,0,0"
+                        Padding="0,100,0,0"
                         Visibility="{Binding ShowListView, Converter={StaticResource InvertBooleanConverter}}"
                         ItemsSource="{Binding Sounds}"
                         SelectionMode="{Binding MultiSelectionEnabled, Converter={StaticResource BooleanToSelectionMode}}"
@@ -619,7 +626,7 @@
                         Grid.RowSpan="2"
                         Style="{StaticResource SoundListViewStyle}"
                         ItemContainerStyle="{StaticResource ListViewItemStyle}"
-                        Padding="0,85,0,0"
+                        Padding="0,100,0,0"
                         Visibility="{Binding ShowListView}"
                         ItemsSource="{Binding Sounds}"
                         SelectionMode="{Binding MultiSelectionEnabled, Converter={StaticResource BooleanToSelectionMode}}"
@@ -631,11 +638,67 @@
                 </Grid>
             </Grid>
 
+            <!-- The results of a search: the own sounds first, then the sounds of the catalog -->
+            <Grid
+                Name="SearchGrid"
+                Grid.Row="0"
+                Grid.Column="0"
+                Visibility="Collapsed">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="100" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <RelativePanel
+                    Grid.Row="0"
+                    Canvas.ZIndex="1"
+                    Background="{StaticResource NavigationViewHeaderBackgroundBrush}" />
+
+                <ListView
+                    Name="SearchListView"
+                    VerticalContentAlignment="Top"
+                    Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Style="{StaticResource SoundListViewStyle}"
+                    ItemContainerStyle="{StaticResource ListViewItemStyle}"
+                    Padding="0,100,0,0"
+                    SelectionMode="{Binding MultiSelectionEnabled, Converter={StaticResource BooleanToSelectionMode}}"
+                    CanReorderItems="False"
+                    AllowDrop="False"
+                    ItemClick="SoundGridView_ItemClick"
+                    SelectionChanged="SoundGridView_SelectionChanged">
+
+                    <ListView.Header>
+                        <StackPanel Margin="12,12,12,0">
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,20">
+                                <RadioButton Name="AllScopeButton" Style="{StaticResource SearchScopeButtonStyle}" Checked="ScopeButton_Checked" />
+                                <RadioButton Name="SoundboardScopeButton" Style="{StaticResource SearchScopeButtonStyle}" Checked="ScopeButton_Checked" />
+                                <RadioButton Name="CatalogScopeButton" Style="{StaticResource SearchScopeButtonStyle}" Checked="ScopeButton_Checked" />
+                            </StackPanel>
+
+                            <StackPanel Name="SoundboardHeading">
+                                <TextBlock x:Uid="SearchSoundboardHeading" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
+                                <TextBlock Name="NoOwnSoundsText" x:Uid="SearchNoOwnSounds" TextWrapping="Wrap"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ListView.Header>
+
+                    <ListView.Footer>
+                        <StackPanel Name="CatalogSection" Margin="12,24,12,16">
+                            <TextBlock x:Uid="SearchCatalogHeading" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12" />
+                            <components:CatalogResults x:Name="CatalogResults" TotalChanged="CatalogResults_TotalChanged" />
+                        </StackPanel>
+                    </ListView.Footer>
+                </ListView>
+            </Grid>
+
             <controls:GridSplitter
                 x:Name="PlayingSoundsBarGridSplitter"
                 Grid.Column="1"
                 Width="12"
-                Padding="0,123,0,0"
+                Padding="0,138,0,0"
                 Background="Transparent"
                 ManipulationCompleted="PlayingSoundsBarGridSplitter_ManipulationCompleted">
 
@@ -666,7 +729,7 @@
                     ItemContainerTransitions="{x:Null}"
                     ItemContainerStyle="{StaticResource PlayingSoundListViewItemStyle}"
                     SelectionMode="None"
-                    Margin="0,85,0,0"
+                    Margin="0,100,0,0"
                     UseLayoutRounding="False">
 
                     <ListView.ItemTemplate>

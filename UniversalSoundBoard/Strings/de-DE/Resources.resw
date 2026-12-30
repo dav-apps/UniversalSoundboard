@@ -178,7 +178,7 @@
     <value>Umbenennen</value>
   </data>
   <data name="Search.PlaceholderText" xml:space="preserve">
-    <value>Sounds durchsuchen</value>
+    <value>Soundboard und Katalog durchsuchen</value>
   </data>
   <data name="Settings-Title" xml:space="preserve">
     <value>Einstellungen</value>
@@ -294,9 +294,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   </data>
   <data name="AddButton.Text" xml:space="preserve">
     <value>Hinzufügen</value>
-  </data>
-  <data name="SearchButton.Text" xml:space="preserve">
-    <value>Sounds durchsuchen</value>
   </data>
   <data name="SelectButton.Text" xml:space="preserve">
     <value>Auswählen</value>
@@ -1147,9 +1144,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
     <value>Schlagwörter</value>
   </data>
-  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
-    <value>Nach Sounds suchen</value>
-  </data>
   <data name="LoadMoreButton.Content" xml:space="preserve">
     <value>Mehr laden</value>
   </data>
@@ -1168,7 +1162,7 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
     <value>Sound wird veröffentlicht...</value>
   </data>
-  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+  <data name="CatalogNoResults.Text" xml:space="preserve">
     <value>Keine Sounds gefunden</value>
   </data>
   <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">
@@ -2343,5 +2337,23 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   </data>
   <data name="EffectAmbientField453710" xml:space="preserve">
     <value>Flugzeugkabine</value>
+  </data>
+  <data name="SearchResultsTitle" xml:space="preserve">
+    <value>Ergebnisse für „{0}“</value>
+  </data>
+  <data name="SearchScopeAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="SearchSoundboardHeading.Text" xml:space="preserve">
+    <value>Soundboard</value>
+  </data>
+  <data name="SearchCatalogHeading.Text" xml:space="preserve">
+    <value>Sound-Katalog</value>
+  </data>
+  <data name="SearchNoOwnSounds.Text" xml:space="preserve">
+    <value>Kein eigener Sound passt dazu.</value>
+  </data>
+  <data name="SearchCatalogError.Text" xml:space="preserve">
+    <value>Der Sound-Katalog ist gerade nicht erreichbar.</value>
   </data>
 </root>

@@ -40,6 +40,10 @@ namespace UniversalSoundboard.Pages
         public static CoreDispatcher dispatcher;                            // Dispatcher for ShareTargetPage
         string appTitle = "UniversalSoundboard";                            // The app name displayed in the title bar
         private static Frame contentFrame;
+        private static MainPage current;
+        private bool searchOpenedFromOtherPage;                             // If true, closing the search leads back to the page where it began
+        private string titleBeforeSearch;
+        private object menuItemBeforeSearch;
         public static AppWindow soundRecorderAppWindow;
         public static AppWindow effectManagerAppWindow;
         public static Frame soundRecorderAppWindowContentFrame;
@@ -49,12 +53,10 @@ namespace UniversalSoundboard.Pages
         private UpgradePlusDialog upgradePlusDialog = null;
         private Guid initialCategory = Guid.Empty;                          // The category that was selected before the sounds started loading
         private Guid selectedCategory = Guid.Empty;                         // The category that was right clicked for the flyout
-        private List<string> Suggestions = new List<string>();              // The suggestions for the SearchAutoSuggestBox
         private List<StorageFile> sharedFiles = new List<StorageFile>();    // The files that get shared
         private MenuFlyout OutputDeviceButtonFlyout = null;
         bool selectionButtonsEnabled = false;                               // If true, the buttons for multi selection are enabled
         bool downloadFilesCanceled = false;
-        bool mobileSearchVisible = false;                                   // If true, the app window is small, the search box is visible and the other top buttons are hidden
         bool playingSoundsLoaded = false;
         public static Style accentButtonStyle;
         public static Style infoButtonStyle;
@@ -94,6 +96,7 @@ namespace UniversalSoundboard.Pages
         async void MainPage_Loaded(object sender, RoutedEventArgs e)
         {
             contentFrame = ContentFrame;
+            current = this;
             NavigateToPage(FileManager.itemViewHolder.Page);
             AdjustLayout();
 
@@ -115,6 +118,7 @@ namespace UniversalSoundboard.Pages
 
             FileManager.itemViewHolder.TriggerSoundsLoadedEvent(this);
             pageLoaded = true;
+            SearchAutoSuggestBox.IsEnabled = true;
 
             if (SharedSoundUuid != null)
             {
@@ -158,7 +162,14 @@ namespace UniversalSoundboard.Pages
         private void ItemViewHolder_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == ItemViewHolder.PageKey)
-                NavigateToPage(FileManager.itemViewHolder.Page);
+            {
+                Type page = FileManager.itemViewHolder.Page;
+                NavigateToPage(page);
+
+                // These pages do not belong to the results of a search
+                if (page == typeof(StorePage) || page == typeof(AccountPage) || page == typeof(SettingsPage))
+                    FileManager.itemViewHolder.SearchQuery = "";
+            }
 
             switch (e.PropertyName)
             {
@@ -188,8 +199,9 @@ namespace UniversalSoundboard.Pages
                 case ItemViewHolder.TitleKey:
                     UpdateTitleWidth();
                     break;
-                case ItemViewHolder.SearchAutoSuggestBoxVisibleKey:
-                    UpdateTopButtonVisibilityForMobileSearch();
+                case ItemViewHolder.SearchQueryKey:
+                    if (SearchAutoSuggestBox.Text.Trim() != FileManager.itemViewHolder.SearchQuery)
+                        SearchAutoSuggestBox.Text = FileManager.itemViewHolder.SearchQuery;
                     break;
             }
         }
@@ -471,7 +483,6 @@ namespace UniversalSoundboard.Pages
             double width = Window.Current.Bounds.Width;
 
             FileManager.AdjustLayout();
-            UpdateTopButtonVisibilityForMobileSearch();
 
             // Set the width of the title bar and the position of the title, depending on whether the Hamburger button of the NavigationView is visible
             if (SideBar.DisplayMode == WinUI.NavigationViewDisplayMode.Minimal)
@@ -491,24 +502,14 @@ namespace UniversalSoundboard.Pages
             else
                 AccountMenuItem.Margin = new Thickness(2, 1, 0, 0);
 
-            // Update the width / visibility of the Store search field
-            if (width < 650)
-            {
-                StoreSearchAutoSuggestBox.Visibility = Visibility.Collapsed;
-                StoreSearchButton.Visibility = Visibility.Visible;
-            }
-            else if (width < 800)
-            {
-                StoreSearchAutoSuggestBox.Width = 200;
-                StoreSearchAutoSuggestBox.Visibility = Visibility.Visible;
-                StoreSearchButton.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                StoreSearchAutoSuggestBox.Width = 300;
-                StoreSearchAutoSuggestBox.Visibility = Visibility.Visible;
-                StoreSearchButton.Visibility = Visibility.Collapsed;
-            }
+            // Center the search box, or place it next to the menu buttons if there is no space for the window title
+            const double titleEnd = 265, captionButtonsWidth = 150;
+            double searchWidth = Math.Min(520, width - 2 * titleEnd);
+            bool centerSearch = searchWidth >= 300;
+            SearchAutoSuggestBox.HorizontalAlignment = centerSearch ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+            SearchAutoSuggestBox.Margin = new Thickness(centerSearch ? 0 : width - TitleBar.Width + 8, 8, 0, 0);
+            SearchAutoSuggestBox.Width = centerSearch ? searchWidth : Math.Max(120, TitleBar.Width - 8 - captionButtonsWidth);
+            WindowTitleTextBlock.Visibility = centerSearch ? Visibility.Visible : Visibility.Collapsed;
 
             // Update the app title if the user is on UniversalSoundboard Plus, dav Plus or dav Pro
             if (FileManager.itemViewHolder.PlusPurchased)
@@ -541,16 +542,31 @@ namespace UniversalSoundboard.Pages
             CustomiseTitleBar();
         }
 
-        private void UpdateTopButtonVisibilityForMobileSearch()
-        {
-            // Hide the top buttons if the app window is small and the search box is visible
-            mobileSearchVisible = Window.Current.Bounds.Width < Constants.hideSearchBoxMaxWidth && FileManager.itemViewHolder.SearchAutoSuggestBoxVisible;
-            Bindings.Update();
-        }
-
         private async Task GoBack()
         {
-            await FileManager.GoBackAsync();
+            if (
+                FileManager.itemViewHolder.Page == typeof(SoundPage)
+                && FileManager.itemViewHolder.SearchQuery.Length > 0
+                && !FileManager.itemViewHolder.MultiSelectionEnabled
+            )
+            {
+                await CloseSearchAsync();
+            }
+            else
+            {
+                int depth = contentFrame.BackStackDepth;
+                await FileManager.GoBackAsync();
+
+                // Coming back from a page of the catalog, the SoundPage does not know what it showed before
+                if (FileManager.itemViewHolder.Page == typeof(SoundPage) && contentFrame.BackStackDepth < depth)
+                {
+                    if (FileManager.itemViewHolder.SearchQuery.Length > 0)
+                        ShowSearchHeader();
+                    else
+                        await FileManager.ShowAllSoundsAsync();
+                }
+            }
+
             AdjustLayout();
 
             if (
@@ -1170,7 +1186,7 @@ namespace UniversalSoundboard.Pages
             FileManager.itemViewHolder.SelectedSounds.Clear();
 
             bool searchVisible = FileManager.itemViewHolder.SearchQuery.Length > 0;
-            FileManager.ResetSearchArea();
+            FileManager.itemViewHolder.SearchQuery = "";
 
             if (args.IsSettingsInvoked)
             {
@@ -2058,70 +2074,101 @@ namespace UniversalSoundboard.Pages
         #endregion
 
         #region Search
+        /** Shows the sounds of the soundboard and the catalog that match the text */
+        public static async void Search(string text) => await current.ShowSearchResultsAsync(text);
+
         private async void SearchAutoSuggestBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
         {
-            if (args.Reason == AutoSuggestionBoxTextChangeReason.ProgrammaticChange) return;
-
-            SelectCategory(Guid.Empty);
-            string text = sender.Text;
-
-            if (string.IsNullOrEmpty(text))
-            {
-                // Show all sounds
-                await FileManager.ShowAllSoundsAsync();
-                SearchAutoSuggestBox.Focus(FocusState.Programmatic);
-            }
-            else
-            {
-                // Show the search result
-                FileManager.itemViewHolder.Title = text;
-                FileManager.itemViewHolder.SearchQuery = text;
-                FileManager.itemViewHolder.SelectedCategory = Guid.Empty;
-                FileManager.itemViewHolder.BackButtonEnabled = true;
-                FileManager.itemViewHolder.EditButtonVisible = false;
-
-                // Update the suggestions
-                Suggestions = FileManager.itemViewHolder.AllSounds.Where(s => s.Name.ToLower().Contains(text.ToLower())).Select(s => s.Name).ToList();
-                Bindings.Update();
-
-                // Load the searched sounds
-                await FileManager.LoadSoundsByNameAsync(text);
-
-                FileManager.UpdatePlayAllButtonVisibility();
-                FileManager.UpdateBackButtonVisibility();
-            }
+            if (args.Reason != AutoSuggestionBoxTextChangeReason.ProgrammaticChange)
+                await ShowSearchResultsAsync(sender.Text);
         }
 
         private async void SearchAutoSuggestBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
         {
-            if (args.ChosenSuggestion != null) return;
-
-            string text = sender.Text;
-            SelectCategory(Guid.Empty);
-
-            if (string.IsNullOrEmpty(text))
-            {
-                FileManager.itemViewHolder.Title = FileManager.loader.GetString("AllSounds");
-            }
-            else
-            {
-                FileManager.itemViewHolder.Title = text;
-                FileManager.itemViewHolder.SearchQuery = text;
-                FileManager.itemViewHolder.EditButtonVisible = false;
-                await FileManager.LoadSoundsByNameAsync(text);
-            }
-
-            FileManager.UpdatePlayAllButtonVisibility();
-            FileManager.UpdateBackButtonVisibility();
+            await ShowSearchResultsAsync(args.QueryText);
         }
 
-        private void SearchButton_Click(object sender, RoutedEventArgs e)
+        private void SearchKeyboardAccelerator_Invoked(Windows.UI.Xaml.Input.KeyboardAccelerator sender, Windows.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args)
         {
-            FileManager.itemViewHolder.BackButtonEnabled = true;
-            FileManager.itemViewHolder.SearchButtonVisible = false;
-            FileManager.itemViewHolder.SearchAutoSuggestBoxVisible = true;
+            args.Handled = SearchAutoSuggestBox.Focus(FocusState.Keyboard);
+        }
 
-            SearchAutoSuggestBox.Focus(FocusState.Programmatic);
+        private async Task ShowSearchResultsAsync(string text)
+        {
+            text = text.Trim();
+            var itemViewHolder = FileManager.itemViewHolder;
+            bool onSoundPage = itemViewHolder.Page == typeof(SoundPage);
+            bool searching = itemViewHolder.SearchQuery.Length > 0;
+
+            if (text.Length == 0)
+            {
+                if (searching && onSoundPage)
+                {
+                    await CloseSearchAsync();
+                    SearchAutoSuggestBox.Focus(FocusState.Programmatic);
+                }
+                else
+                {
+                    itemViewHolder.SearchQuery = "";
+                }
+
+                return;
+            }
+
+            if (onSoundPage && text == itemViewHolder.SearchQuery) return;
+
+            if (!searching)
+            {
+                searchOpenedFromOtherPage = !onSoundPage;
+                titleBeforeSearch = itemViewHolder.Title;
+                menuItemBeforeSearch = SideBar.SelectedItem;
+            }
+
+            itemViewHolder.SearchQuery = text;
+
+            if (!onSoundPage)
+            {
+                // Return to the results if the current page was opened from there
+                while (searching && ContentFrame.CanGoBack && ContentFrame.BackStack.Last().SourcePageType != typeof(SoundPage))
+                    ContentFrame.BackStack.RemoveAt(ContentFrame.BackStackDepth - 1);
+
+                if (searching && ContentFrame.CanGoBack)
+                    NavigateBack();
+                else
+                    NavigateToPage(typeof(SoundPage));
+
+                SearchAutoSuggestBox.Focus(FocusState.Programmatic);
+            }
+
+            itemViewHolder.SelectedCategory = Guid.Empty;
+            SelectCategory(Guid.Empty);
+            await FileManager.LoadSoundsByNameAsync(text);
+            ShowSearchHeader();
+        }
+
+        private void ShowSearchHeader()
+        {
+            var itemViewHolder = FileManager.itemViewHolder;
+            itemViewHolder.Title = string.Format(FileManager.loader.GetString("SearchResultsTitle"), itemViewHolder.SearchQuery);
+            itemViewHolder.EditButtonVisible = false;
+            itemViewHolder.BackButtonEnabled = true;
+            FileManager.UpdatePlayAllButtonVisibility();
+        }
+
+        private async Task CloseSearchAsync()
+        {
+            if (!searchOpenedFromOtherPage || !ContentFrame.CanGoBack)
+            {
+                await FileManager.ShowAllSoundsAsync();
+                return;
+            }
+
+            FileManager.itemViewHolder.SearchQuery = "";
+            NavigateBack();
+            FileManager.itemViewHolder.Title = titleBeforeSearch;
+            SideBar.SelectedItem = menuItemBeforeSearch;
+            FileManager.UpdatePlayAllButtonVisibility();
+            FileManager.UpdateBackButtonVisibility();
         }
         #endregion
 
@@ -2544,29 +2591,6 @@ namespace UniversalSoundboard.Pages
 
             // Disable multi-selection mode
             FileManager.itemViewHolder.MultiSelectionEnabled = false;
-        }
-        #endregion
-
-        #region Store search
-        private void StoreSearchAutoSuggestBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
-        {
-            if (args.QueryText.Length > 0)
-            {
-                NavigateToPage(
-                    typeof(StoreSearchPage),
-                    args.QueryText,
-                    new DrillInNavigationTransitionInfo()
-                );
-            }
-        }
-
-        private void StoreSearchButton_Click(object sender, RoutedEventArgs e)
-        {
-            NavigateToPage(
-                typeof(StoreSearchPage),
-                null,
-                new DrillInNavigationTransitionInfo()
-            );
         }
         #endregion
 

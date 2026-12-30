@@ -133,7 +133,6 @@ namespace UniversalSoundboard.Converters
                 type == typeof(StorePage)
                 || type == typeof(StorePackPage)
                 || type == typeof(StoreSoundPage)
-                || type == typeof(StoreSearchPage)
                 || type == typeof(StoreProfilePage);
 
             return isStorePageType ? Visibility.Visible : Visibility.Collapsed;
@@ -279,19 +278,6 @@ namespace UniversalSoundboard.Converters
         public object Convert(object value, Type targetType, object parameter, string language)
         {
             return FileManager.itemViewHolder.AppState == AppState.Loading;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, string language)
-        {
-            return null;
-        }
-    }
-
-    public partial class AppStateNormalConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, string language)
-        {
-            return FileManager.itemViewHolder.AppState == AppState.Normal;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, string language)

@@ -294,9 +294,6 @@
   <data name="AddButton.Text" xml:space="preserve">
     <value>追加</value>
   </data>
-  <data name="SearchButton.Text" xml:space="preserve">
-    <value>サウンドを検索</value>
-  </data>
   <data name="SelectButton.Text" xml:space="preserve">
     <value>選択</value>
   </data>
@@ -1146,9 +1143,6 @@
   <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
     <value>タグ</value>
   </data>
-  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
-    <value>サウンドを検索</value>
-  </data>
   <data name="LoadMoreButton.Content" xml:space="preserve">
     <value>さらに読み込む</value>
   </data>
@@ -1167,7 +1161,7 @@
   <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
     <value>サウンドを公開中…</value>
   </data>
-  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+  <data name="CatalogNoResults.Text" xml:space="preserve">
     <value>サウンドが見つかりません</value>
   </data>
   <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">

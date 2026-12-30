@@ -232,11 +232,7 @@ namespace UniversalSoundboard.Pages
                 scope.SetTag("Tag", (string)e.ClickedItem);
             });
 
-            MainPage.NavigateToPage(
-                typeof(StoreSearchPage),
-                e.ClickedItem,
-                new DrillInNavigationTransitionInfo()
-            );
+            MainPage.Search((string)e.ClickedItem);
         }
     }
 }

@@ -296,9 +296,6 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="AddButton.Text" xml:space="preserve">
     <value>Ajouter</value>
   </data>
-  <data name="SearchButton.Text" xml:space="preserve">
-    <value>Rechercher des sons</value>
-  </data>
   <data name="SelectButton.Text" xml:space="preserve">
     <value>Sélection</value>
   </data>
@@ -1148,9 +1145,6 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
     <value>Etiquettes</value>
   </data>
-  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
-    <value>Rechercher des sons</value>
-  </data>
   <data name="LoadMoreButton.Content" xml:space="preserve">
     <value>Charger plus</value>
   </data>
@@ -1169,7 +1163,7 @@ Vous pouvez continuer à utiliser l’application, mais merci de ne pas la ferme
   <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
     <value>Le son est publié...</value>
   </data>
-  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+  <data name="CatalogNoResults.Text" xml:space="preserve">
     <value>Aucun son trouvé</value>
   </data>
   <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">

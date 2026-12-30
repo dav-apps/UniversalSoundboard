@@ -6,7 +6,7 @@
     xmlns:components="using:UniversalSoundboard.Components"
     xmlns:models="using:UniversalSoundboard.Models">
 
-    <ScrollViewer Name="ContentRoot" Style="{StaticResource CustomScrollViewerStyle}" Margin="0,85,0,0">
+    <ScrollViewer Name="ContentRoot" Style="{StaticResource CustomScrollViewerStyle}" Margin="0,100,0,0">
         <StackPanel Padding="16,8,16,24" SizeChanged="Content_SizeChanged">
             <winui:BreadcrumbBar Name="Breadcrumb" ItemClicked="Breadcrumb_ItemClicked">
                 <winui:BreadcrumbBar.Resources>

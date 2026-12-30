@@ -58,6 +58,9 @@ namespace UniversalSoundboard.Components
             }
         }
 
+        /// <summary>Colors the part of the title that matches the current search.</summary>
+        public bool HighlightSearch { get; set; }
+
         public event EventHandler<EventArgs> Play;
         public event EventHandler<EventArgs> Pause;
         public event EventHandler<EventArgs> SoundFileUploaded;
@@ -168,6 +171,7 @@ namespace UniversalSoundboard.Components
             }
 
             Bindings.Update();
+            if (HighlightSearch) Common.SearchHighlight.Apply(TitleText, sound.DisplayTitle);
         }
 
         private void PlayPauseButton_Click(object sender, RoutedEventArgs e)

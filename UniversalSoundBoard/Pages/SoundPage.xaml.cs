@@ -34,6 +34,8 @@ namespace UniversalSoundboard.Pages
         bool isMobile = false;
         Visibility startMessageVisibility = Visibility.Collapsed;
         Visibility emptyCategoryMessageVisibility = Visibility.Collapsed;
+        Visibility soundsVisibility = Visibility.Collapsed;
+        private string searchText = "";
         public static DataTemplate hotkeyItemTemplate;
         private PlayingSoundsAnimationController PlayingSoundsAnimationController;
         public static List<StorageFile> LocalSoundsToPlayAfterPlayingSoundsLoaded = new List<StorageFile>();
@@ -65,6 +67,7 @@ namespace UniversalSoundboard.Pages
                 FavouriteSoundListView,
                 SoundGridView2,
                 SoundListView2,
+                SearchListView,
                 PlayingSoundsBarListView,
                 BottomPlayingSoundsBarListView,
                 BottomSoundsBarListView,
@@ -85,6 +88,9 @@ namespace UniversalSoundboard.Pages
             // Enable or disable StartMessage buttons
             startMessageButtonsEnabled = !FileManager.itemViewHolder.Importing && FileManager.itemViewHolder.AppState != AppState.InitialSync;
             Bindings.Update();
+
+            UpdateSearch();
+            UpdateMessagesVisibilities();
         }
 
         #region Page event handlers
@@ -127,6 +133,8 @@ namespace UniversalSoundboard.Pages
             FileManager.itemViewHolder.PlaySoundAfterPlayingSoundsLoaded -= ItemViewHolder_PlaySoundAfterPlayingSoundsLoaded;
             FileManager.itemViewHolder.PlayLocalSoundAfterPlayingSoundsLoaded -= ItemViewHolder_PlayLocalSoundAfterPlayingSoundsLoaded;
 
+            CatalogResults.Stop();
+
             // Remove all InAppNotifications from the ContentGrid
             foreach (var ianItem in FileManager.InAppNotificationItems)
                 if (ianItem.Sent && ContentGrid.Children.Contains(ianItem.InAppNotification))
@@ -141,15 +149,20 @@ namespace UniversalSoundboard.Pages
                 RequestedTheme = FileManager.GetRequestedTheme();
             else if (e.PropertyName.Equals(ItemViewHolder.AppStateKey) || e.PropertyName.Equals(ItemViewHolder.SelectedCategoryKey))
                 UpdateMessagesVisibilities();
+            else if (e.PropertyName.Equals(ItemViewHolder.SearchQueryKey))
+            {
+                UpdateSearch();
+                UpdateCanReorderItems();
+            }
             else if (
                 e.PropertyName.Equals(ItemViewHolder.SoundOrderKey)
                 || e.PropertyName.Equals(ItemViewHolder.MultiSelectionEnabledKey)
-                || e.PropertyName.Equals(ItemViewHolder.SearchQueryKey)
             ) UpdateCanReorderItems();
         }
 
         private async void ItemViewHolder_Sounds_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
+            UpdateSearchSections();
             await HandleSoundsCollectionChanged(e, false);
             UpdateMessagesVisibilities();
         }
@@ -168,7 +181,7 @@ namespace UniversalSoundboard.Pages
         {
             skipSoundListSelectionChangedEvent = true;
 
-            if (FileManager.itemViewHolder.ShowListView)
+            if (FileManager.itemViewHolder.ShowListView || searchText.Length > 0)
             {
                 // Get the visible ListView
                 ListView listView = GetVisibleListView();
@@ -288,7 +301,9 @@ namespace UniversalSoundboard.Pages
 
         private ListView GetVisibleListView()
         {
-            if (!FileManager.itemViewHolder.ShowSoundsPivot)
+            if (searchText.Length > 0)
+                return SearchListView;
+            else if (!FileManager.itemViewHolder.ShowSoundsPivot)
                 return SoundListView2;
             else if (SoundListViewPivot.SelectedIndex == 1)
                 return FavouriteSoundListView;
@@ -298,7 +313,7 @@ namespace UniversalSoundboard.Pages
 
         private void UpdateSelectAllFlyoutText()
         {
-            int itemsCount = FileManager.itemViewHolder.ShowListView ? GetVisibleListView().Items.Count : GetVisibleGridView().Items.Count;
+            int itemsCount = FileManager.itemViewHolder.ShowListView || searchText.Length > 0 ? GetVisibleListView().Items.Count : GetVisibleGridView().Items.Count;
             
             if (itemsCount == FileManager.itemViewHolder.SelectedSounds.Count && itemsCount != 0)
             {
@@ -534,10 +549,62 @@ namespace UniversalSoundboard.Pages
         #endregion
 
         #region UI
+        private void UpdateSearch()
+        {
+            string text = FileManager.itemViewHolder.SearchQuery;
+            if (text == searchText) return;
+
+            bool started = searchText.Length == 0;
+            searchText = text;
+            SearchGrid.Visibility = text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            if (text.Length == 0)
+            {
+                SearchListView.ItemsSource = null;
+                CatalogResults.Stop();
+            }
+            else
+            {
+                if (started) AllScopeButton.IsChecked = true;
+                CatalogResults.Search(text);
+            }
+
+            UpdateSearchSections();
+            UpdateMessagesVisibilities();
+        }
+
+        private void UpdateSearchSections()
+        {
+            if (searchText.Length == 0) return;
+
+            int count = FileManager.itemViewHolder.Sounds.Count;
+            string soundboard = FileManager.loader.GetString("SearchSoundboardHeading/Text");
+            string catalog = FileManager.loader.GetString("SearchCatalogHeading/Text");
+            AllScopeButton.Content = FileManager.loader.GetString("SearchScopeAll");
+            SoundboardScopeButton.Content = $"{soundboard} ({count})";
+            CatalogScopeButton.Content = CatalogResults.Total is int total ? $"{catalog} ({total})" : catalog;
+
+            bool showOwnSounds = CatalogScopeButton.IsChecked != true;
+            var ownSounds = showOwnSounds ? FileManager.itemViewHolder.Sounds : null;
+            if (SearchListView.ItemsSource != ownSounds) SearchListView.ItemsSource = ownSounds;
+
+            SoundboardHeading.Visibility = showOwnSounds ? Visibility.Visible : Visibility.Collapsed;
+            NoOwnSoundsText.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            CatalogSection.Visibility = SoundboardScopeButton.IsChecked == true ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void ScopeButton_Checked(object sender, RoutedEventArgs e) => UpdateSearchSections();
+
+        private void CatalogResults_TotalChanged(object sender, EventArgs e) => UpdateSearchSections();
+
         private void UpdateMessagesVisibilities()
         {
+            soundsVisibility = FileManager.itemViewHolder.AppState == AppState.Normal && searchText.Length == 0
+                ? Visibility.Visible : Visibility.Collapsed;
+
             startMessageVisibility = (
-                    (
+                    searchText.Length == 0
+                    && (
                         FileManager.itemViewHolder.AppState == AppState.Empty
                         || FileManager.itemViewHolder.AppState == AppState.InitialSync
                     )
@@ -547,9 +614,9 @@ namespace UniversalSoundboard.Pages
             startMessageButtonsEnabled = FileManager.itemViewHolder.AppState != AppState.InitialSync;
 
             if (FileManager.itemViewHolder.AllSounds.Count > 0)
-                EmptyCategoryMessageRelativePanel.Margin = new Thickness(0, 220, 0, 25);
+                EmptyCategoryMessageRelativePanel.Margin = new Thickness(0, 235, 0, 25);
             else
-                EmptyCategoryMessageRelativePanel.Margin = new Thickness(0, 110, 0, 25);
+                EmptyCategoryMessageRelativePanel.Margin = new Thickness(0, 125, 0, 25);
 
             emptyCategoryMessageVisibility = (
                 !FileManager.itemViewHolder.SelectedCategory.Equals(Guid.Empty)

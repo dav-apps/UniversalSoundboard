@@ -1,0 +1,119 @@
+<UserControl
+    x:Class="UniversalSoundboard.Components.CatalogResults"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:UniversalSoundboard.Components"
+    xmlns:models="using:UniversalSoundboard.Models">
+
+    <UserControl.Resources>
+        <Storyboard x:Name="SkeletonStoryboard" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="SkeletonGridView" Storyboard.TargetProperty="Opacity"
+                From="1" To="0.45" Duration="0:0:0.8">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <TextBlock Name="AlternativeText" Margin="0,0,0,12" TextWrapping="Wrap" Visibility="Collapsed"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+        <!-- Each item carries its gap on the right, so the list extends past the edge by the same amount. -->
+        <GridView
+            Name="SoundsGridView"
+            Margin="0,0,-8,0"
+            Padding="0"
+            ItemContainerStyle="{StaticResource CardItemContainerStyle}"
+            ItemsSource="{x:Bind sounds}"
+            SelectionMode="None"
+            IsItemClickEnabled="True"
+            ItemClick="SoundsGridView_ItemClick"
+            SizeChanged="SoundsGridView_SizeChanged">
+
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="models:SoundResponse">
+                    <components:StoreSoundTileTemplate
+                        IsCard="True"
+                        HighlightSearch="True"
+                        Play="StoreSoundTileTemplate_Play"
+                        Pause="StoreSoundTileTemplate_Pause" />
+                </DataTemplate>
+            </GridView.ItemTemplate>
+
+            <GridView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </GridView.ItemsPanel>
+        </GridView>
+
+        <TextBlock Name="NoResultsText" x:Uid="CatalogNoResults" Visibility="Collapsed"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+        <!-- Placeholders in the shape of the sound cards. Each item is the width of its title. -->
+        <GridView
+            Name="SkeletonGridView"
+            Margin="0,0,-8,0"
+            Padding="0"
+            ItemContainerStyle="{StaticResource CardItemContainerStyle}"
+            SelectionMode="None"
+            IsEnabled="False"
+            IsHitTestVisible="False"
+            AutomationProperties.AccessibilityView="Raw"
+            Visibility="Collapsed"
+            SizeChanged="SoundsGridView_SizeChanged">
+
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="x:Double">
+                    <Grid
+                        Padding="8"
+                        ColumnSpacing="6"
+                        CornerRadius="4"
+                        BorderThickness="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Width="24" Height="24" Margin="8" CornerRadius="12"
+                            Background="{ThemeResource ControlStrongFillColorDisabledBrush}" />
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
+                            <Border Width="{x:Bind}" Height="12" CornerRadius="4" HorizontalAlignment="Left"
+                                Background="{ThemeResource ControlStrongFillColorDisabledBrush}" />
+                            <Border Width="32" Height="8" CornerRadius="4" HorizontalAlignment="Left"
+                                Background="{ThemeResource ControlStrongFillColorDisabledBrush}" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+
+            <GridView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </GridView.ItemsPanel>
+
+            <x:Double>160</x:Double>
+            <x:Double>112</x:Double>
+            <x:Double>184</x:Double>
+            <x:Double>136</x:Double>
+            <x:Double>96</x:Double>
+            <x:Double>168</x:Double>
+        </GridView>
+
+        <StackPanel Name="ErrorPanel" Visibility="Collapsed">
+            <TextBlock x:Uid="SearchCatalogError" TextWrapping="Wrap"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Button x:Uid="StoreRetryButton" Margin="0,8,0,0" Click="RetryButton_Click" />
+        </StackPanel>
+
+        <Button Name="LoadMoreButton" x:Uid="LoadMoreButton" Margin="0,8,0,0" Visibility="Collapsed"
+            HorizontalAlignment="Center" Click="LoadMoreButton_Click" />
+    </StackPanel>
+</UserControl>

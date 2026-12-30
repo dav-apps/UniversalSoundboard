@@ -35,13 +35,13 @@
         <ScrollViewer
             Name="ContentRoot"
             Style="{StaticResource CustomScrollViewerStyle}"
-            Padding="0,85,0,0"
+            Padding="0,100,0,0"
             RelativePanel.AlignTopWithPanel="True"
             RelativePanel.AlignBottomWithPanel="True"
             RelativePanel.AlignLeftWithPanel="True"
             RelativePanel.AlignRightWithPanel="True">
 
-            <StackPanel Orientation="Vertical" Padding="16,85,16,16">
+            <StackPanel Orientation="Vertical" Padding="16,100,16,16">
                 <TextBlock
                     x:Uid="SettingsHeader-General"
                     Style="{StaticResource SettingsHeaderStyle}"
@@ -394,7 +394,7 @@
             RelativePanel.AlignTopWithPanel="True"
             RelativePanel.AlignLeftWithPanel="True"
             RelativePanel.AlignRightWithPanel="True"
-            Height="85"
+            Height="100"
             Background="{StaticResource NavigationViewHeaderBackgroundBrush}" />
     </RelativePanel>
 </Page>

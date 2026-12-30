@@ -294,9 +294,6 @@ Czas oczekiwania zależy od rozmiaru pliku.</value>
   <data name="AddButton.Text" xml:space="preserve">
     <value>Dodaj</value>
   </data>
-  <data name="SearchButton.Text" xml:space="preserve">
-    <value>Szukaj dźwięków</value>
-  </data>
   <data name="SelectButton.Text" xml:space="preserve">
     <value>Wybierz</value>
   </data>
@@ -1146,9 +1143,6 @@ Czas oczekiwania zależy od rozmiaru pliku.</value>
   <data name="StorePage-TagsTextBlock.Text" xml:space="preserve">
     <value>Tagi</value>
   </data>
-  <data name="StoreSearchAutoSuggestBox.PlaceholderText" xml:space="preserve">
-    <value>Szukaj dźwięków</value>
-  </data>
   <data name="LoadMoreButton.Content" xml:space="preserve">
     <value>Wczytaj więcej</value>
   </data>
@@ -1167,7 +1161,7 @@ Czas oczekiwania zależy od rozmiaru pliku.</value>
   <data name="PublishSoundPage-LoadingScreenMessage" xml:space="preserve">
     <value>Publikowanie dźwięku…</value>
   </data>
-  <data name="StoreSearchPage-NoResultsTextBlock.Text" xml:space="preserve">
+  <data name="CatalogNoResults.Text" xml:space="preserve">
     <value>Nie znaleziono dźwięków</value>
   </data>
   <data name="StoreProfilePage-EditProfileButton.Content" xml:space="preserve">

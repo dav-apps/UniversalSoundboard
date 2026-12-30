@@ -39,6 +39,7 @@ namespace UniversalSoundboard.Controllers
         ListView FavouriteSoundListView;
         GridView SoundGridView2;
         ListView SoundListView2;
+        ListView SearchListView;
 
         ListView PlayingSoundsBarListView;
         ListView BottomPlayingSoundsBarListView;
@@ -75,6 +76,7 @@ namespace UniversalSoundboard.Controllers
             ListView favouriteSoundListView,
             GridView soundGridView2,
             ListView soundListView2,
+            ListView searchListView,
 
             ListView playingSoundsBarListView,
             ListView bottomPlayingSoundsBarListView,
@@ -99,6 +101,7 @@ namespace UniversalSoundboard.Controllers
             FavouriteSoundListView = favouriteSoundListView;
             SoundGridView2 = soundGridView2;
             SoundListView2 = soundListView2;
+            SearchListView = searchListView;
 
             PlayingSoundsBarListView = playingSoundsBarListView;
             BottomPlayingSoundsBarListView = bottomPlayingSoundsBarListView;
@@ -1375,6 +1378,12 @@ namespace UniversalSoundboard.Controllers
                 SoundListView2.Padding.Left,
                 SoundListView2.Padding.Top,
                 SoundListView2.Padding.Right,
+                height
+            );
+            SearchListView.Padding = new Thickness(
+                SearchListView.Padding.Left,
+                SearchListView.Padding.Top,
+                SearchListView.Padding.Right,
                 height
             );
         }
