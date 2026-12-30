@@ -89,7 +89,12 @@ namespace UniversalSoundboard.Dialogs
                     Padding = new Thickness(0, 1, 0, 1)
                 };
 
-                if (Uri.IsWellFormedUriString(sound.Source, UriKind.Absolute))
+                if (sound.Source.StartsWith("urn:universalsoundboard:effect:", StringComparison.Ordinal))
+                {
+                    hyperlinkButton.Content = "UniversalSoundboard";
+                    hyperlinkButton.IsEnabled = false;
+                }
+                else if (Uri.IsWellFormedUriString(sound.Source, UriKind.Absolute))
                 {
                     Uri sourceUrl = new Uri(sound.Source);
 

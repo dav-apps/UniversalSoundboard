@@ -186,7 +186,7 @@ namespace UniversalSoundboard.Dialogs
 
             ContentDialog.Opened += async (sender, args) =>
             {
-                if (!FileManager.IsUserOnPlus() || !await AudioLoopCache.HasLoopAsync(sound.AudioFile)) return;
+                if (!sound.CanUseSeamlessLoops || !await AudioLoopCache.HasLoopAsync(sound.AudioFile)) return;
                 seamlessLoopsSwitch.IsOn = sound.DefaultSeamlessLoops;
                 loopHeader.Visibility = seamlessLoopsSwitch.Visibility = Visibility.Visible;
             };
@@ -431,7 +431,7 @@ namespace UniversalSoundboard.Dialogs
         {
             bool loopsChanged = seamlessLoopsSwitch.Visibility == Visibility.Visible
                 && seamlessLoopsSwitch.IsOn != sound.DefaultSeamlessLoops
-                && FileManager.IsUserOnPlus();
+                && sound.CanUseSeamlessLoops;
             if (!volumeChanged && !mutedChanged && !repetitionsChanged && !loopsChanged) return;
 
             if (loopsChanged)

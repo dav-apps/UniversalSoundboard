@@ -7,14 +7,30 @@
     <ScrollViewer Name="ContentRoot" Style="{StaticResource CustomScrollViewerStyle}" Margin="0,85,0,0">
         <StackPanel MaxWidth="610" Padding="20,20,20,36" Spacing="12">
             <StackPanel Orientation="Horizontal" Spacing="14">
-                <FontIcon Glyph="{x:Bind pack.Icon}" FontSize="32"
-                    Foreground="{ThemeResource SystemControlHighlightAccentBrush}" />
+                <Viewbox Width="32" Height="32" HorizontalAlignment="Left">
+                    <ContentPresenter Content="{x:Bind pack.Icon, Converter={StaticResource CategoryIconConverter}}"
+                        Foreground="{ThemeResource SystemControlHighlightAccentBrush}" />
+                </Viewbox>
                 <StackPanel>
                     <TextBlock Text="{x:Bind pack.Title}" Style="{StaticResource TitleTextBlockStyle}" />
                     <TextBlock Text="{x:Bind pack.Subtitle}" Opacity="0.8" />
                 </StackPanel>
             </StackPanel>
-            <TextBlock x:Uid="PackDescription" TextWrapping="Wrap" />
+            <TextBlock Name="FreeDescription" x:Uid="PackDescription" TextWrapping="Wrap" />
+            <TextBlock Name="AmbientDescription" x:Uid="AmbientDescription" Visibility="Collapsed" TextWrapping="Wrap" />
+            <Border Name="TestOffer" Visibility="Collapsed" CornerRadius="8" Padding="16"
+                Background="{ThemeResource SystemControlBackgroundListLowBrush}">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Uid="PackTestTitle" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="PackTestExplanation" TextWrapping="Wrap" />
+                    <TextBlock Name="AccessStatus" TextWrapping="Wrap" FontWeight="SemiBold"
+                        AutomationProperties.LiveSetting="Polite" />
+                    <CheckBox Name="IgnorePlus" x:Uid="PackIgnorePlus" Visibility="Collapsed"
+                        Click="IgnorePlus_Click" />
+                    <Button Name="TestBuy" Click="TestBuy_Click" Style="{StaticResource AccentButtonStyle}" />
+                    <Button Name="ResetPurchase" x:Uid="PackReset" Click="ResetPurchase_Click" />
+                </StackPanel>
+            </Border>
             <Button Name="ImportButton" Style="{StaticResource AccentButtonStyle}" Click="Import_Click" />
             <ProgressBar Name="ImportProgress" Visibility="Collapsed" />
             <TextBlock Name="Status" Visibility="Collapsed" TextWrapping="Wrap"
@@ -22,22 +38,27 @@
             <ItemsControl ItemsSource="{x:Bind pack.Tracks}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="models:PackTrack">
-                        <Grid Padding="0,6" ColumnSpacing="12">
+                        <Grid Padding="0,6">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <Button Tag="{x:Bind}" Click="Preview_Click" Width="42" Height="42"
                                 CornerRadius="21" FontFamily="{StaticResource FluentIconsFontFamily}"
                                 AutomationProperties.Name="{x:Bind Title}" Content="&#xE102;" VerticalAlignment="Center" />
-                            <StackPanel Grid.Column="1">
+                            <StackPanel Grid.Column="1" Margin="12,0">
                                 <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                 <HyperlinkButton Content="{x:Bind Creator}" NavigateUri="{x:Bind Source}"
                                     Padding="0" MinHeight="24" FontSize="13"
                                     ToolTipService.ToolTip="{x:Bind Source}" />
                             </StackPanel>
                             <TextBlock Grid.Column="2" Text="{x:Bind Duration}" VerticalAlignment="Center" />
+                            <Button Grid.Column="3" Margin="12,0,0,0" Tag="{x:Bind}" Click="Import_Click"
+                                Loaded="TrackButton_Loaded" Unloaded="TrackButton_Unloaded"
+                                IsEnabled="False" Width="36" Height="36" Padding="0" FontSize="13" VerticalAlignment="Center"
+                                FontFamily="{StaticResource FluentIconsFontFamily}" />
                         </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

@@ -64,6 +64,12 @@ namespace UniversalSoundboard.DataAccess
             if (source != null)
                 properties.Add(new Property { Name = Constants.SoundTableSourcePropertyName, Value = source });
 
+            if (AmbientAudio.IsSource(source) && FileManager.IsUserOnPlus())
+            {
+                properties.Add(new Property { Name = Constants.SoundTableDefaultRepetitionsPropertyName, Value = int.MaxValue.ToString() });
+                properties.Add(new Property { Name = Constants.SoundTableDefaultSeamlessLoopsPropertyName, Value = bool.TrueString });
+            }
+
             return await TableObject.CreateAsync(uuid, Constants.SoundTableId, properties);
         }
 

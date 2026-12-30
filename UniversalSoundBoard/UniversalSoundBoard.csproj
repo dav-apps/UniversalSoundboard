@@ -35,6 +35,9 @@
     </Compile>
     <Compile Include="Common\Constants.cs" />
     <Compile Include="Common\Catalog.cs" />
+    <Compile Include="Common\AmbientAudio.cs" />
+    <Compile Include="Common\PackAudio.cs" />
+    <Compile Include="Common\PackAccess.cs" />
     <Compile Include="DataAccess\CatalogLibrary.cs" />
     <Compile Include="Common\Waveform.cs" />
     <Compile Include="Common\AudioLoop.cs" />
@@ -278,6 +281,10 @@
     <PRIResource Include="Strings\hu-HU\Resources.resw">
       <SubType>Designer</SubType>
     </PRIResource>
+    <Content Include="Assets\PackSounds\*.mp3" />
+    <Content Include="Assets\PackSounds\Sources.txt" />
+    <Content Include="Assets\Ambience\*.ogg" />
+    <Content Include="Assets\Ambience\*.txt" />
     <Content Include="Assets\NormalLoop.wav" />
     <Content Include="Assets\SeamlessLoop.wav" />
     <Content Include="Assets\Fonts\SegoeFluentIcons.ttf" />
@@ -526,6 +533,7 @@
     <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications">
       <Version>7.1.3</Version>
     </PackageReference>
+    <PackageReference Include="NVorbis" Version="0.10.5" />
     <PackageReference Include="Microsoft.UI.Xaml">
       <Version>2.8.7</Version>
     </PackageReference>

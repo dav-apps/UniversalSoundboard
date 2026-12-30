@@ -6,6 +6,12 @@
     <Nullable>disable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <None Include="..\..\UniversalSoundBoard\Assets\PackSounds\*.mp3" Link="Assets\PackSounds\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\UniversalSoundBoard\Assets\Ambience\*.ogg" Link="Assets\Ambience\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="..\..\UniversalSoundBoard\Common\AmbientAudio.cs" Link="AmbientAudio.cs" />
+    <Compile Include="..\..\UniversalSoundBoard\Common\PackAudio.cs" Link="PackAudio.cs" />
+    <Compile Include="..\..\UniversalSoundBoard\Common\PackAccess.cs" Link="PackAccess.cs" />
     <None Include="..\..\UniversalSoundBoard\Strings\de-DE\Resources.resw" Link="de-DE.resw" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\UniversalSoundBoard\Strings\en-US\Resources.resw" Link="en-US.resw" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="..\..\UniversalSoundBoard\Models\StarterPack.cs" Link="StarterPack.cs" />

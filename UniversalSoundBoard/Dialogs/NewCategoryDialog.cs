@@ -4,7 +4,6 @@ using UniversalSoundboard.Common;
 using UniversalSoundboard.DataAccess;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Media;
 
 namespace UniversalSoundboard.Dialogs
 {
@@ -19,7 +18,7 @@ namespace UniversalSoundboard.Dialogs
         }
         public string Icon
         {
-            get => (IconSelectionComboBox.SelectedItem as ComboBoxItem).Content.ToString();
+            get => (string)IconSelectionComboBox.SelectedItem;
         }
 
         public NewCategoryDialog(bool subCategory = false)
@@ -51,14 +50,11 @@ namespace UniversalSoundboard.Dialogs
 
             IconSelectionComboBox = new ComboBox
             {
-                FontFamily = new FontFamily(Constants.FluentIconsFontFamily),
-                FontSize = 25,
+                ItemsSource = IconsList,
+                ItemTemplate = (DataTemplate)Application.Current.Resources["CategoryPickerIconTemplate"],
                 Margin = new Thickness(0, 15, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Center
             };
-
-            foreach (string icon in IconsList)
-                IconSelectionComboBox.Items.Add(new ComboBoxItem { Content = icon, FontFamily = new FontFamily(Constants.FluentIconsFontFamily), FontSize = 25 });
 
             Random random = new Random();
             int randomNumber = random.Next(IconsList.Count);

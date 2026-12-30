@@ -1385,7 +1385,7 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
     <value>{0} Sounds · Kostenlos</value>
   </data>
   <data name="PackDescription.Text" xml:space="preserve">
-    <value>Hör dir die Sounds an oder füge das ganze Pack als eigene Kategorie hinzu. Bereits vorhandene Sounds behalten ihre Kategorien. Über die Namen gelangst du zu den Quellen und Lizenzen auf Freesound.</value>
+    <value>Füge einzelne Sounds oder das ganze Pack zur Pack-Kategorie hinzu. Vorhandene Sounds behalten ihre bisherigen Kategorien. Über die Namen gelangst du zu den Quellen und Lizenzen auf Freesound.</value>
   </data>
   <data name="PackOpen" xml:space="preserve">
     <value>Kategorie öffnen</value>
@@ -1572,5 +1572,758 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   </data>
   <data name="PackTrack209379" xml:space="preserve">
     <value>Kettenschlag</value>
+  </data>
+  <data name="PremiumPackHeading.Text" xml:space="preserve">
+    <value>Premium-Packs ausprobieren</value>
+  </data>
+  <data name="PremiumPackSubtitle" xml:space="preserve">
+    <value>{0} Effekte · Plus</value>
+  </data>
+  <data name="PackTestTitle.Text" xml:space="preserve">
+    <value>Testmodus · Keine Bezahlung</value>
+  </data>
+  <data name="PackTestExplanation.Text" xml:space="preserve">
+    <value>Alle Hörproben sind kostenlos. Mit Plus oder nach einem Testkauf kannst du einzelne Sounds oder das ganze Pack hinzufügen. Der Testkauf gilt bis zum Neustart. Importierte Sounds bleiben im Soundboard.</value>
+  </data>
+  <data name="PackLocked" xml:space="preserve">
+    <value>In Plus enthalten oder einzeln testen</value>
+  </data>
+  <data name="PackIgnorePlus.Content" xml:space="preserve">
+    <value>Einzelkauf ohne Plus testen</value>
+  </data>
+  <data name="PackTestOwned" xml:space="preserve">
+    <value>Für diesen App-Start freigeschaltet</value>
+  </data>
+  <data name="PackPlusActive" xml:space="preserve">
+    <value>Mit Plus freigeschaltet</value>
+  </data>
+  <data name="PackReset.Content" xml:space="preserve">
+    <value>Testkauf zurücksetzen</value>
+  </data>
+  <data name="PackBuy" xml:space="preserve">
+    <value>Einzelkauf testen ({0})</value>
+  </data>
+  <data name="PackTestPrice" xml:space="preserve">
+    <value>{0:F2} €</value>
+  </data>
+  <data name="PackConfirmText" xml:space="preserve">
+    <value>Der Beispielpreis beträgt {0}. Dieser Test löst keine Zahlung aus. Möchtest du das Pack für diese Sitzung freischalten?</value>
+  </data>
+  <data name="PackConfirm" xml:space="preserve">
+    <value>Kostenlos freischalten</value>
+  </data>
+  <data name="PackStreamer" xml:space="preserve">
+    <value>Streamer Essentials</value>
+  </data>
+  <data name="PackTrack709078" xml:space="preserve">
+    <value>Luftpolsterfolie</value>
+  </data>
+  <data name="PackTrack60007" xml:space="preserve">
+    <value>Wischgeräusch</value>
+  </data>
+  <data name="PackTrack348219" xml:space="preserve">
+    <value>Lichtschalter</value>
+  </data>
+  <data name="PackTrack185888" xml:space="preserve">
+    <value>Barcodescanner</value>
+  </data>
+  <data name="PackTrack444918" xml:space="preserve">
+    <value>Heller Ping</value>
+  </data>
+  <data name="PackTrack478191" xml:space="preserve">
+    <value>Fehlerton</value>
+  </data>
+  <data name="PackTrack341286" xml:space="preserve">
+    <value>Digitale Störung</value>
+  </data>
+  <data name="PackTrack579877" xml:space="preserve">
+    <value>Kameraauslöser</value>
+  </data>
+  <data name="PackTrack171093" xml:space="preserve">
+    <value>USB-Kopfhörer anschließen</value>
+  </data>
+  <data name="PackTrack345990" xml:space="preserve">
+    <value>Druckschalter</value>
+  </data>
+  <data name="PackTabletop" xml:space="preserve">
+    <value>Pen &amp; Paper</value>
+  </data>
+  <data name="PackTrack353974" xml:space="preserve">
+    <value>Würfelwurf</value>
+  </data>
+  <data name="PackTrack581594" xml:space="preserve">
+    <value>Schwert ziehen</value>
+  </data>
+  <data name="PackTrack249809" xml:space="preserve">
+    <value>Fackel schwingen</value>
+  </data>
+  <data name="PackTrack629987" xml:space="preserve">
+    <value>Klopfen an der Holztür</value>
+  </data>
+  <data name="PackTrack485753" xml:space="preserve">
+    <value>Fallende Münzen</value>
+  </data>
+  <data name="PackTrack511489" xml:space="preserve">
+    <value>Pfeil und Bogen</value>
+  </data>
+  <data name="PackTrack117628" xml:space="preserve">
+    <value>Schritte auf Stein</value>
+  </data>
+  <data name="PackTrack880776" xml:space="preserve">
+    <value>Portal schließt sich</value>
+  </data>
+  <data name="PackTrack513394" xml:space="preserve">
+    <value>Regenschauer</value>
+  </data>
+  <data name="PackTrack580931" xml:space="preserve">
+    <value>Höhlentropfen</value>
+  </data>
+  <data name="PackCinematic" xml:space="preserve">
+    <value>Cinematic</value>
+  </data>
+  <data name="PackTrack754424" xml:space="preserve">
+    <value>Tiefer Einschlag</value>
+  </data>
+  <data name="PackTrack760190" xml:space="preserve">
+    <value>Spannungsanstieg</value>
+  </data>
+  <data name="PackTrack402818" xml:space="preserve">
+    <value>Rückwärtssog</value>
+  </data>
+  <data name="PackTrack206118" xml:space="preserve">
+    <value>Schwertschwung</value>
+  </data>
+  <data name="PackTrack51097" xml:space="preserve">
+    <value>Beben</value>
+  </data>
+  <data name="PackTrack805168" xml:space="preserve">
+    <value>Düsenjet im Vorbeiflug</value>
+  </data>
+  <data name="PackTrack842170" xml:space="preserve">
+    <value>Metallschläge</value>
+  </data>
+  <data name="PackTrack542635" xml:space="preserve">
+    <value>Fernsehrauschen</value>
+  </data>
+  <data name="PackTrack808185" xml:space="preserve">
+    <value>Sonarimpuls</value>
+  </data>
+  <data name="PackTrack856174" xml:space="preserve">
+    <value>Tiefes Grollen</value>
+  </data>
+  <data name="PackTrack843770" xml:space="preserve">
+    <value>Niesanfall</value>
+  </data>
+  <data name="PackTrack399761" xml:space="preserve">
+    <value>Rülpser</value>
+  </data>
+  <data name="PackTrack151239" xml:space="preserve">
+    <value>Gähnen</value>
+  </data>
+  <data name="PackTrack82030" xml:space="preserve">
+    <value>Zeichentricklachen</value>
+  </data>
+  <data name="PackTrack669021" xml:space="preserve">
+    <value>Quietschendes Schaben</value>
+  </data>
+  <data name="PackTrack90947" xml:space="preserve">
+    <value>Sprungfeder</value>
+  </data>
+  <data name="PackTrack873554" xml:space="preserve">
+    <value>Bonk</value>
+  </data>
+  <data name="PackTrack760034" xml:space="preserve">
+    <value>Schnarchen</value>
+  </data>
+  <data name="PackTrack764837" xml:space="preserve">
+    <value>Kurzer Pfiff</value>
+  </data>
+  <data name="PackTrack19989" xml:space="preserve">
+    <value>Fingerplopp</value>
+  </data>
+  <data name="PackTrack138347" xml:space="preserve">
+    <value>Quaken mit Echo</value>
+  </data>
+  <data name="PackTrack439128" xml:space="preserve">
+    <value>Ups!</value>
+  </data>
+  <data name="PackTrack568938" xml:space="preserve">
+    <value>Seufzer</value>
+  </data>
+  <data name="PackTrack61055" xml:space="preserve">
+    <value>Pups</value>
+  </data>
+  <data name="PackTrack110011" xml:space="preserve">
+    <value>Miau</value>
+  </data>
+  <data name="PackTrack49461" xml:space="preserve">
+    <value>Quieken</value>
+  </data>
+  <data name="PackTrack713670" xml:space="preserve">
+    <value>Luftrüssel</value>
+  </data>
+  <data name="PackTrack736998" xml:space="preserve">
+    <value>Wow!</value>
+  </data>
+  <data name="PackTrack254336" xml:space="preserve">
+    <value>Hey!</value>
+  </data>
+  <data name="PackTrack61006" xml:space="preserve">
+    <value>Spöttisches Lachen</value>
+  </data>
+  <data name="PackTrack718817" xml:space="preserve">
+    <value>Schwert ziehen</value>
+  </data>
+  <data name="PackTrack570853" xml:space="preserve">
+    <value>Magischer Schild</value>
+  </data>
+  <data name="PackTrack138489" xml:space="preserve">
+    <value>Schildtreffer</value>
+  </data>
+  <data name="PackTrack387171" xml:space="preserve">
+    <value>Wenig Lebensenergie</value>
+  </data>
+  <data name="PackTrack387133" xml:space="preserve">
+    <value>Heilung einsammeln</value>
+  </data>
+  <data name="PackTrack804663" xml:space="preserve">
+    <value>Zaubertrank öffnen</value>
+  </data>
+  <data name="PackTrack787926" xml:space="preserve">
+    <value>Trank trinken</value>
+  </data>
+  <data name="PackTrack178348" xml:space="preserve">
+    <value>Teleportation</value>
+  </data>
+  <data name="PackTrack386584" xml:space="preserve">
+    <value>Gegenstand aufnehmen</value>
+  </data>
+  <data name="PackTrack470439" xml:space="preserve">
+    <value>Menüklick</value>
+  </data>
+  <data name="PackTrack844415" xml:space="preserve">
+    <value>Zeit zum Nachladen</value>
+  </data>
+  <data name="PackTrack561651" xml:space="preserve">
+    <value>Faustschlag</value>
+  </data>
+  <data name="PackTrack701998" xml:space="preserve">
+    <value>Blasterschuss</value>
+  </data>
+  <data name="PackTrack783896" xml:space="preserve">
+    <value>Roboterarme</value>
+  </data>
+  <data name="PackTrack234801" xml:space="preserve">
+    <value>Magie deaktivieren</value>
+  </data>
+  <data name="PackTrack269004" xml:space="preserve">
+    <value>Wasserspritzer</value>
+  </data>
+  <data name="PackTrack493161" xml:space="preserve">
+    <value>Sprungbrett</value>
+  </data>
+  <data name="PackTrack334235" xml:space="preserve">
+    <value>Feuerball</value>
+  </data>
+  <data name="PackTrack729176" xml:space="preserve">
+    <value>Klingenduell</value>
+  </data>
+  <data name="PackTrack112834" xml:space="preserve">
+    <value>Ausweichen</value>
+  </data>
+  <data name="PackTrack546429" xml:space="preserve">
+    <value>Applaus im großen Saal</value>
+  </data>
+  <data name="PackTrack333393" xml:space="preserve">
+    <value>Vereinzelte Buhrufe</value>
+  </data>
+  <data name="PackTrack333392" xml:space="preserve">
+    <value>Runter von der Bühne!</value>
+  </data>
+  <data name="PackTrack340970" xml:space="preserve">
+    <value>Publikum bei der Parade</value>
+  </data>
+  <data name="PackTrack65398" xml:space="preserve">
+    <value>Gruppe lacht</value>
+  </data>
+  <data name="PackTrack262982" xml:space="preserve">
+    <value>Publikum lacht</value>
+  </data>
+  <data name="PackTrack39547" xml:space="preserve">
+    <value>Langer Pfiff</value>
+  </data>
+  <data name="PackTrack221958" xml:space="preserve">
+    <value>Freudenrufe</value>
+  </data>
+  <data name="PackTrack386816" xml:space="preserve">
+    <value>Staunen</value>
+  </data>
+  <data name="PackTrack254389" xml:space="preserve">
+    <value>Oh yeah!</value>
+  </data>
+  <data name="PackTrack838053" xml:space="preserve">
+    <value>Leises Kichern</value>
+  </data>
+  <data name="PackTrack64318" xml:space="preserve">
+    <value>Hipp, hipp, hurra!</value>
+  </data>
+  <data name="PackTrack439039" xml:space="preserve">
+    <value>Hurra!</value>
+  </data>
+  <data name="PackTrack47455" xml:space="preserve">
+    <value>Einzelner Klatscher</value>
+  </data>
+  <data name="PackTrack332303" xml:space="preserve">
+    <value>Jubelnde Gruppe</value>
+  </data>
+  <data name="PackTrack764097" xml:space="preserve">
+    <value>Überraschtes Publikum</value>
+  </data>
+  <data name="PackTrack58673" xml:space="preserve">
+    <value>Anfeuern</value>
+  </data>
+  <data name="PackTrack494362" xml:space="preserve">
+    <value>Stadionraunen</value>
+  </data>
+  <data name="PackTrack537733" xml:space="preserve">
+    <value>Kurzer Klatscher</value>
+  </data>
+  <data name="PackTrack610938" xml:space="preserve">
+    <value>Lacher</value>
+  </data>
+  <data name="PackTrack700190" xml:space="preserve">
+    <value>Buzzer mit Ausklang</value>
+  </data>
+  <data name="PackTrack423218" xml:space="preserve">
+    <value>Aufsteigender Buzzer</value>
+  </data>
+  <data name="PackTrack423217" xml:space="preserve">
+    <value>Analoger Buzzer</value>
+  </data>
+  <data name="PackTrack264383" xml:space="preserve">
+    <value>Fünf bis eins</value>
+  </data>
+  <data name="PackTrack546083" xml:space="preserve">
+    <value>Punktgewinn</value>
+  </data>
+  <data name="PackTrack439072" xml:space="preserve">
+    <value>Falsch geraten</value>
+  </data>
+  <data name="PackTrack685640" xml:space="preserve">
+    <value>Fehlversuch</value>
+  </data>
+  <data name="PackTrack791482" xml:space="preserve">
+    <value>Glöckchen</value>
+  </data>
+  <data name="PackTrack202310" xml:space="preserve">
+    <value>Knopfdruck</value>
+  </data>
+  <data name="PackTrack720570" xml:space="preserve">
+    <value>Stationssignal</value>
+  </data>
+  <data name="PackTrack196227" xml:space="preserve">
+    <value>Langer Signalton</value>
+  </data>
+  <data name="PackTrack810933" xml:space="preserve">
+    <value>Uhrenticken</value>
+  </data>
+  <data name="PackTrack642748" xml:space="preserve">
+    <value>Timer aufziehen</value>
+  </data>
+  <data name="PackTrack475185" xml:space="preserve">
+    <value>Stoppuhr</value>
+  </data>
+  <data name="PackTrack336713" xml:space="preserve">
+    <value>Aufgabe geschafft</value>
+  </data>
+  <data name="PackTrack335346" xml:space="preserve">
+    <value>Hinweiston</value>
+  </data>
+  <data name="PackTrack50711" xml:space="preserve">
+    <value>Trommelwirbel</value>
+  </data>
+  <data name="PackTrack372200" xml:space="preserve">
+    <value>Fehlersignal</value>
+  </data>
+  <data name="PackTrack196369" xml:space="preserve">
+    <value>Ladenglocke</value>
+  </data>
+  <data name="PackTrack629200" xml:space="preserve">
+    <value>Telefonjoker</value>
+  </data>
+  <data name="PackTrack416043" xml:space="preserve">
+    <value>Monsterknurren</value>
+  </data>
+  <data name="PackTrack196723" xml:space="preserve">
+    <value>Zombies</value>
+  </data>
+  <data name="PackTrack213509" xml:space="preserve">
+    <value>Zombieangriff</value>
+  </data>
+  <data name="PackTrack169970" xml:space="preserve">
+    <value>Spukerscheinung</value>
+  </data>
+  <data name="PackTrack315934" xml:space="preserve">
+    <value>Böses Lachen</value>
+  </data>
+  <data name="PackTrack193818" xml:space="preserve">
+    <value>Flüsternde Stimmen</value>
+  </data>
+  <data name="PackTrack873072" xml:space="preserve">
+    <value>VHS-Wiedergabe</value>
+  </data>
+  <data name="PackTrack193832" xml:space="preserve">
+    <value>Klopfen an der Tür</value>
+  </data>
+  <data name="PackTrack59088" xml:space="preserve">
+    <value>Atem eines Riesen</value>
+  </data>
+  <data name="PackTrack813622" xml:space="preserve">
+    <value>Schritte auf Stein</value>
+  </data>
+  <data name="PackTrack80928" xml:space="preserve">
+    <value>Tür schlägt zu</value>
+  </data>
+  <data name="PackTrack673549" xml:space="preserve">
+    <value>Krähenruf</value>
+  </data>
+  <data name="PackTrack42917" xml:space="preserve">
+    <value>Eule</value>
+  </data>
+  <data name="PackTrack9721" xml:space="preserve">
+    <value>Fledermäuse</value>
+  </data>
+  <data name="PackTrack50336" xml:space="preserve">
+    <value>Wolfsheulen</value>
+  </data>
+  <data name="PackTrack585159" xml:space="preserve">
+    <value>Quietschende Tür</value>
+  </data>
+  <data name="PackTrack531279" xml:space="preserve">
+    <value>Knistern</value>
+  </data>
+  <data name="PackTrack764455" xml:space="preserve">
+    <value>Kreaturenschrei</value>
+  </data>
+  <data name="PackTrack366173" xml:space="preserve">
+    <value>Finsteres Gelächter</value>
+  </data>
+  <data name="PackTrack726319" xml:space="preserve">
+    <value>Windstoß</value>
+  </data>
+  <data name="PackTrack740422" xml:space="preserve">
+    <value>Neue Nachricht</value>
+  </data>
+  <data name="PackTrack242502" xml:space="preserve">
+    <value>Chat-Popup</value>
+  </data>
+  <data name="PackTrack789840" xml:space="preserve">
+    <value>Kurzes Zischen</value>
+  </data>
+  <data name="PackTrack687105" xml:space="preserve">
+    <value>Mausklick</value>
+  </data>
+  <data name="PackTrack741035" xml:space="preserve">
+    <value>Mikrofontest</value>
+  </data>
+  <data name="PackTrack414208" xml:space="preserve">
+    <value>Signalhorn</value>
+  </data>
+  <data name="PackTrack166319" xml:space="preserve">
+    <value>Wassertropfen</value>
+  </data>
+  <data name="PackTrack559893" xml:space="preserve">
+    <value>Schnelles Tippen</value>
+  </data>
+  <data name="PackTrack478189" xml:space="preserve">
+    <value>Sanfter Signalton</value>
+  </data>
+  <data name="PackTrack136542" xml:space="preserve">
+    <value>Stromfunke</value>
+  </data>
+  <data name="PackTrack627831" xml:space="preserve">
+    <value>Tonband stoppen</value>
+  </data>
+  <data name="PackTrack463202" xml:space="preserve">
+    <value>Retro-Piepton</value>
+  </data>
+  <data name="PackTrack470710" xml:space="preserve">
+    <value>Gummistempel</value>
+  </data>
+  <data name="PackTrack406614" xml:space="preserve">
+    <value>Blitzlicht</value>
+  </data>
+  <data name="PackTrack611113" xml:space="preserve">
+    <value>Tischglocke</value>
+  </data>
+  <data name="PackTrack841896" xml:space="preserve">
+    <value>Kassette auswerfen</value>
+  </data>
+  <data name="PackTrack654182" xml:space="preserve">
+    <value>Kamerazoom</value>
+  </data>
+  <data name="PackTrack518587" xml:space="preserve">
+    <value>Scheinwerfer an</value>
+  </data>
+  <data name="PackTrack467200" xml:space="preserve">
+    <value>Telefon auflegen</value>
+  </data>
+  <data name="PackTrack234551" xml:space="preserve">
+    <value>Elektrischer Übergang</value>
+  </data>
+  <data name="PackTrack636102" xml:space="preserve">
+    <value>Schildtreffer</value>
+  </data>
+  <data name="PackTrack452554" xml:space="preserve">
+    <value>Axtschlag ins Holz</value>
+  </data>
+  <data name="PackTrack342617" xml:space="preserve">
+    <value>Schlüssel ins Schloss</value>
+  </data>
+  <data name="PackTrack573654" xml:space="preserve">
+    <value>Truhe öffnen</value>
+  </data>
+  <data name="PackTrack484929" xml:space="preserve">
+    <value>Seite umblättern</value>
+  </data>
+  <data name="PackTrack337090" xml:space="preserve">
+    <value>Bleistift auf Papier</value>
+  </data>
+  <data name="PackTrack875132" xml:space="preserve">
+    <value>Brodelnder Trank</value>
+  </data>
+  <data name="PackTrack533740" xml:space="preserve">
+    <value>Korken ziehen</value>
+  </data>
+  <data name="PackTrack684446" xml:space="preserve">
+    <value>Pferdegalopp</value>
+  </data>
+  <data name="PackTrack384900" xml:space="preserve">
+    <value>Ritter im Kettenhemd</value>
+  </data>
+  <data name="PackTrack880759" xml:space="preserve">
+    <value>Zauber wirken</value>
+  </data>
+  <data name="PackTrack177211" xml:space="preserve">
+    <value>Eis bricht</value>
+  </data>
+  <data name="PackTrack510766" xml:space="preserve">
+    <value>Prasselndes Feuer</value>
+  </data>
+  <data name="PackTrack484881" xml:space="preserve">
+    <value>Buch zuschlagen</value>
+  </data>
+  <data name="PackTrack629997" xml:space="preserve">
+    <value>Anstoßen</value>
+  </data>
+  <data name="PackTrack379249" xml:space="preserve">
+    <value>Waldvögel</value>
+  </data>
+  <data name="PackTrack480840" xml:space="preserve">
+    <value>Ruderschlag</value>
+  </data>
+  <data name="PackTrack108524" xml:space="preserve">
+    <value>Falle schnappt zu</value>
+  </data>
+  <data name="PackTrack407305" xml:space="preserve">
+    <value>Schwere Burgtür</value>
+  </data>
+  <data name="PackTrack432195" xml:space="preserve">
+    <value>Monsterknurren</value>
+  </data>
+  <data name="PackTrack512479" xml:space="preserve">
+    <value>Luftschleuse</value>
+  </data>
+  <data name="PackTrack883518" xml:space="preserve">
+    <value>Radaralarm</value>
+  </data>
+  <data name="PackTrack848290" xml:space="preserve">
+    <value>Glasbruch</value>
+  </data>
+  <data name="PackTrack475005" xml:space="preserve">
+    <value>Bassabfall</value>
+  </data>
+  <data name="PackTrack883845" xml:space="preserve">
+    <value>Raumschifftriebwerk stoppt</value>
+  </data>
+  <data name="PackTrack854352" xml:space="preserve">
+    <value>Drohnenflug</value>
+  </data>
+  <data name="PackTrack445099" xml:space="preserve">
+    <value>Tresor öffnen</value>
+  </data>
+  <data name="PackTrack581124" xml:space="preserve">
+    <value>Ferner Donner</value>
+  </data>
+  <data name="PackTrack842165" xml:space="preserve">
+    <value>Wasserklatschen</value>
+  </data>
+  <data name="PackTrack590315" xml:space="preserve">
+    <value>Stoff reißt</value>
+  </data>
+  <data name="PackTrack784654" xml:space="preserve">
+    <value>Herzschlag</value>
+  </data>
+  <data name="PackTrack376513" xml:space="preserve">
+    <value>Schwingende Feder</value>
+  </data>
+  <data name="PackTrack398077" xml:space="preserve">
+    <value>Dampfstoß</value>
+  </data>
+  <data name="PackTrack482191" xml:space="preserve">
+    <value>Zug im Tunnel</value>
+  </data>
+  <data name="PackTrack733735" xml:space="preserve">
+    <value>Elektrisches Brummen</value>
+  </data>
+  <data name="PackTrack368779" xml:space="preserve">
+    <value>Countdown</value>
+  </data>
+  <data name="PackTrack884958" xml:space="preserve">
+    <value>Fallende Trümmer</value>
+  </data>
+  <data name="PackTrack611674" xml:space="preserve">
+    <value>Gläsernes Klirren</value>
+  </data>
+  <data name="PackTrack348251" xml:space="preserve">
+    <value>Abschalten</value>
+  </data>
+  <data name="PackTrack372086" xml:space="preserve">
+    <value>Ferne Explosion</value>
+  </data>
+  <data name="PackWhiteNoise" xml:space="preserve">
+    <value>White Noise</value>
+  </data>
+  <data name="PackWhiteNoisePlus" xml:space="preserve">
+    <value>White Noise Plus</value>
+  </data>
+  <data name="AmbientFreeSubtitle" xml:space="preserve">
+    <value>{0} Loops · Kostenlos</value>
+  </data>
+  <data name="AmbientPlusSubtitle" xml:space="preserve">
+    <value>{0} Loops · Plus</value>
+  </data>
+  <data name="AmbientDescription.Text" xml:space="preserve">
+    <value>Jeder Sound dauert fünf Minuten. Die Vorschau spielt die ersten 20 Sekunden. Mit Plus kannst du die Sounds nahtlos wiederholen. Über den Namen des Urhebers gelangst du zur Originalaufnahme auf Freesound (CC0).</value>
+  </data>
+  <data name="EffectAmbientField200270" xml:space="preserve">
+    <value>Landregen</value>
+  </data>
+  <data name="EffectAmbientField499032" xml:space="preserve">
+    <value>Kaminfeuer</value>
+  </data>
+  <data name="EffectAmbientField324591" xml:space="preserve">
+    <value>Bachlauf</value>
+  </data>
+  <data name="EffectAmbientField345851" xml:space="preserve">
+    <value>Frühlingsvögel</value>
+  </data>
+  <data name="EffectAmbientField827529" xml:space="preserve">
+    <value>Sanfte Brandung</value>
+  </data>
+  <data name="EffectAmbientField852875" xml:space="preserve">
+    <value>Grillen auf Kreta</value>
+  </data>
+  <data name="EffectAmbientField869847" xml:space="preserve">
+    <value>Regen am Fenster</value>
+  </data>
+  <data name="EffectAmbientField683375" xml:space="preserve">
+    <value>Katzenschnurren</value>
+  </data>
+  <data name="EffectAmbientField724427" xml:space="preserve">
+    <value>Lüfterrauschen</value>
+  </data>
+  <data name="EffectAmbientField197232" xml:space="preserve">
+    <value>Wind im Gras</value>
+  </data>
+  <data name="EffectAmbientField457447" xml:space="preserve">
+    <value>Regenwald</value>
+  </data>
+  <data name="EffectAmbientField376202" xml:space="preserve">
+    <value>Fluss in Island</value>
+  </data>
+  <data name="EffectAmbientField242735" xml:space="preserve">
+    <value>Donner</value>
+  </data>
+  <data name="EffectAmbientField692046" xml:space="preserve">
+    <value>Zeltregen mit fernen Glocken</value>
+  </data>
+  <data name="EffectAmbientField833924" xml:space="preserve">
+    <value>Regen aufs Dachfenster</value>
+  </data>
+  <data name="EffectAmbientField719061" xml:space="preserve">
+    <value>Sommerregen in der Waldhütte</value>
+  </data>
+  <data name="EffectAmbientField827658" xml:space="preserve">
+    <value>Tropenregen</value>
+  </data>
+  <data name="EffectAmbientField157483" xml:space="preserve">
+    <value>Regen am Stadtrand</value>
+  </data>
+  <data name="EffectAmbientField650697" xml:space="preserve">
+    <value>Wasserfall in Südtirol</value>
+  </data>
+  <data name="EffectAmbientField733773" xml:space="preserve">
+    <value>Waldsee mit ferner Stadt</value>
+  </data>
+  <data name="EffectAmbientField876689" xml:space="preserve">
+    <value>Tropfsteinhöhle in Laos</value>
+  </data>
+  <data name="EffectAmbientField733812" xml:space="preserve">
+    <value>Unterwasserströmung</value>
+  </data>
+  <data name="EffectAmbientField76079" xml:space="preserve">
+    <value>Klippen am Schwarzen Meer</value>
+  </data>
+  <data name="EffectAmbientField642774" xml:space="preserve">
+    <value>Kleine Stromschnellen</value>
+  </data>
+  <data name="EffectAmbientField673965" xml:space="preserve">
+    <value>Wasser zwischen Steinen</value>
+  </data>
+  <data name="EffectAmbientField785768" xml:space="preserve">
+    <value>Atlantik in der Ferne</value>
+  </data>
+  <data name="EffectAmbientField776079" xml:space="preserve">
+    <value>Nachtwald an der Fernstraße</value>
+  </data>
+  <data name="EffectAmbientField810414" xml:space="preserve">
+    <value>Sommerwiese</value>
+  </data>
+  <data name="EffectAmbientField345600" xml:space="preserve">
+    <value>Frösche am Teich</value>
+  </data>
+  <data name="EffectAmbientField648123" xml:space="preserve">
+    <value>Wind in der Kiefer</value>
+  </data>
+  <data name="EffectAmbientField792461" xml:space="preserve">
+    <value>Nachtzikaden in Ohio</value>
+  </data>
+  <data name="EffectAmbientField335891" xml:space="preserve">
+    <value>Knarrender Bambus</value>
+  </data>
+  <data name="EffectAmbientField488050" xml:space="preserve">
+    <value>Vogelstimmen am Bauernhof</value>
+  </data>
+  <data name="EffectAmbientField686375" xml:space="preserve">
+    <value>Frühlingssumpf</value>
+  </data>
+  <data name="EffectAmbientField260787" xml:space="preserve">
+    <value>Bienen auf der Wiese</value>
+  </data>
+  <data name="EffectAmbientField144153" xml:space="preserve">
+    <value>Wüstenwind im Nebelnetz</value>
+  </data>
+  <data name="EffectAmbientField657358" xml:space="preserve">
+    <value>Kachelofen</value>
+  </data>
+  <data name="EffectAmbientField660298" xml:space="preserve">
+    <value>Lagerfeuer</value>
+  </data>
+  <data name="EffectAmbientField751584" xml:space="preserve">
+    <value>Zugfahrt durch Kanada</value>
+  </data>
+  <data name="EffectAmbientField453710" xml:space="preserve">
+    <value>Flugzeugkabine</value>
   </data>
 </root>

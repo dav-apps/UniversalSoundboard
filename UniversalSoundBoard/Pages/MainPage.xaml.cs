@@ -843,7 +843,7 @@ namespace UniversalSoundboard.Pages
                 {
                     Tag = category.Uuid,
                     Content = category.Name,
-                    Icon = new FontIcon { Glyph = category.Icon }
+                    Icon = Converters.CategoryIconConverter.Create(category.Icon)
                 };
 
                 item.RightTapped += NavigationViewMenuItem_RightTapped;
@@ -866,7 +866,7 @@ namespace UniversalSoundboard.Pages
                 {
                     Tag = category.Uuid,
                     Content = category.Name,
-                    Icon = new FontIcon { Glyph = category.Icon }
+                    Icon = Converters.CategoryIconConverter.Create(category.Icon)
                 };
 
                 item.RightTapped += NavigationViewMenuItem_RightTapped;
@@ -885,7 +885,7 @@ namespace UniversalSoundboard.Pages
                     {
                         Tag = category.Uuid,
                         Content = category.Name,
-                        Icon = new FontIcon { Glyph = category.Icon }
+                        Icon = Converters.CategoryIconConverter.Create(category.Icon)
                     };
 
                     newItem.RightTapped += NavigationViewMenuItem_RightTapped;
@@ -911,7 +911,7 @@ namespace UniversalSoundboard.Pages
                 if((Guid)item.Tag == updatedCategory.Uuid)
                 {
                     item.Content = updatedCategory.Name;
-                    item.Icon = new FontIcon { Glyph = updatedCategory.Icon };
+                    item.Icon = Converters.CategoryIconConverter.Create(updatedCategory.Icon);
                     return true;
                 }
                 else

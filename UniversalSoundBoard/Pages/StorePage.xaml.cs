@@ -36,6 +36,10 @@ namespace UniversalSoundboard.Pages
 
         private readonly StarterPack[] starterPacks = StarterPack.Create(FileManager.loader.GetString);
 
+        private readonly bool showPremium = PackAccess.TestsEnabled;
+        private readonly StarterPack[] premiumPacks = PackAccess.TestsEnabled
+            ? StarterPack.Premium(FileManager.loader.GetString) : Array.Empty<StarterPack>();
+
         private void Pack_Click(object sender, ItemClickEventArgs e)
         {
             MainPage.NavigateToPage(typeof(StorePackPage), ((StarterPack)e.ClickedItem).Id,

@@ -13,6 +13,35 @@ using Windows.UI.Xaml.Media.Imaging;
 
 namespace UniversalSoundboard.Converters
 {
+    public sealed partial class CategoryIconConverter : IValueConverter
+    {
+        public static IconElement Create(string icon)
+        {
+            // Keep existing category IDs, including those outside the Fluent icon font.
+            string template = icon switch
+            {
+                StarterPack.QuizIcon => "QuizTrophyIcon",
+                StarterPack.HorrorIcon => "HorrorSkullIcon",
+                StarterPack.TabletopIcon => "TabletopDieIcon",
+                _ => null
+            };
+            if (template != null)
+                return (IconElement)((DataTemplate)Application.Current.Resources[template]).LoadContent();
+
+            return new FontIcon
+            {
+                Glyph = icon,
+                FontFamily = (Windows.UI.Xaml.Media.FontFamily)Application.Current.Resources["FluentIconsFontFamily"]
+            };
+        }
+
+        public object Convert(object value, Type targetType, object parameter, string language) =>
+            value is string icon ? Create(icon) : null;
+
+        public object ConvertBack(object value, Type targetType, object parameter, string language) =>
+            throw new NotSupportedException();
+    }
+
     public partial class ValueConverterGroup : List<IValueConverter>, IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, string language)

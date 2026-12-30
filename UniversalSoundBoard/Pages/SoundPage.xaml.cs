@@ -375,7 +375,7 @@ namespace UniversalSoundboard.Pages
 
             PlayingSound playingSound = new PlayingSound(player, sound)
             {
-                Uuid = await FileManager.CreatePlayingSoundAsync(null, newSounds, 0, 0, false, v, m),
+                Uuid = await FileManager.CreatePlayingSoundAsync(null, newSounds, 0, sound.DefaultRepetitions, false, v, m),
                 Volume = v,
                 Muted = m,
                 PlaybackSpeed = ps,

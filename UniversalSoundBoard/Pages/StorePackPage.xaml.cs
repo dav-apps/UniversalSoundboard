@@ -1,16 +1,22 @@
 using Sentry;
-using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Threading;
+using System;
+using UniversalSoundboard.Common;
 using UniversalSoundboard.DataAccess;
 using UniversalSoundboard.Models;
 using Windows.Media.Core;
 using Windows.Media.Playback;
+using Windows.Storage.Streams;
 using Windows.UI.Core;
-using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Navigation;
+using Windows.UI.Xaml;
 
 namespace UniversalSoundboard.Pages
 {
@@ -19,6 +25,12 @@ namespace UniversalSoundboard.Pages
         private StarterPack pack;
         private MediaPlayer player;
         private Button activeButton;
+        private IRandomAccessStream previewStream;
+        private bool importing;
+        private readonly HashSet<Button> trackButtons = new();
+        private PackTrack pendingTrack;
+        private PackTrack failedTrack;
+        private ContentDialog testDialog;
         private CancellationTokenSource lifetime;
         private int previewVersion;
 
@@ -33,7 +45,14 @@ namespace UniversalSoundboard.Pages
         {
             base.OnNavigatedTo(e);
             lifetime = new CancellationTokenSource();
-            pack = StarterPack.Create(FileManager.loader.GetString).Single(p => p.Id == (string)e.Parameter);
+            var packs = StarterPack.Create(FileManager.loader.GetString).AsEnumerable();
+            if (PackAccess.TestsEnabled) packs = packs.Concat(StarterPack.Premium(FileManager.loader.GetString));
+            pack = packs.Single(p => p.Id == (string)e.Parameter);
+            AmbientDescription.Visibility = pack.IsAmbient ? Visibility.Visible : Visibility.Collapsed;
+            FreeDescription.Visibility = pack.IsPremium || pack.IsAmbient ? Visibility.Collapsed : Visibility.Visible;
+            TestOffer.Visibility = pack.IsPremium ? Visibility.Visible : Visibility.Collapsed;
+            FileManager.itemViewHolder.UserPlanChanged += PlanChanged;
+            FileManager.itemViewHolder.UserSyncFinished += PlanChanged;
             ImportProgress.Maximum = pack.Tracks.Count;
             UpdateImportButton();
             PackLibrary.Track(pack, "Viewed");
@@ -41,15 +60,118 @@ namespace UniversalSoundboard.Pages
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
+            FileManager.itemViewHolder.UserPlanChanged -= PlanChanged;
+            FileManager.itemViewHolder.UserSyncFinished -= PlanChanged;
             lifetime.Cancel();
+            testDialog?.Hide();
             StopPreview();
             lifetime.Dispose();
             base.OnNavigatedFrom(e);
         }
 
+        private void PlanChanged(object sender, EventArgs e)
+        {
+            if (!importing) UpdateImportButton();
+        }
+
+        private string Price => string.Format(FileManager.loader.GetString("PackTestPrice"), pack.TestPrice);
+        private bool PlusActive => FileManager.IsUserOnPlus() && IgnorePlus.IsChecked != true;
+
+        private void IgnorePlus_Click(object sender, RoutedEventArgs e) => UpdateImportButton();
+
+        private async void TestBuy_Click(object sender, RoutedEventArgs e)
+        {
+#if DEBUG
+            if (testDialog != null || importing || !pack.IsPremium || PackAccess.CanImport(pack, PlusActive)) return;
+            StopPreview();
+            var token = lifetime.Token;
+            testDialog = new ContentDialog
+            {
+                Title = pack.Title,
+                Content = string.Format(FileManager.loader.GetString("PackConfirmText"), Price),
+                PrimaryButtonText = FileManager.loader.GetString("PackConfirm"),
+                CloseButtonText = FileManager.loader.GetString("Actions-Cancel"),
+                DefaultButton = ContentDialogButton.Close,
+                RequestedTheme = RequestedTheme,
+                XamlRoot = XamlRoot
+            };
+            try
+            {
+                PackLibrary.Track(pack, "TestCheckoutOpened");
+                var result = await testDialog.ShowAsync();
+                if (token.IsCancellationRequested) return;
+                if (result == ContentDialogResult.Primary && PackAccess.Confirm(pack))
+                    PackLibrary.Track(pack, "TestUnlocked");
+                else PackLibrary.Track(pack, "TestCancelled");
+                UpdateImportButton();
+            }
+            catch (Exception ex)
+            {
+                SentrySdk.CaptureException(ex);
+                if (!token.IsCancellationRequested) Message(FileManager.loader.GetString("PackError"));
+            }
+            finally { testDialog = null; }
+#else
+            await Task.CompletedTask;
+#endif
+        }
+
+        private void ResetPurchase_Click(object sender, RoutedEventArgs e)
+        {
+#if DEBUG
+            if (importing) return;
+            PackAccess.Reset(pack);
+            Status.Visibility = Visibility.Collapsed;
+            PackLibrary.Track(pack, "TestReset");
+            UpdateImportButton();
+#endif
+        }
+
+        private void TrackButton_Loaded(object sender, RoutedEventArgs e)
+        {
+            var button = (Button)sender;
+            trackButtons.Add(button);
+            UpdateTrackButton(button);
+        }
+
+        private void TrackButton_Unloaded(object sender, RoutedEventArgs e) =>
+            trackButtons.Remove((Button)sender);
+
+        private void UpdateTrackButton(Button button)
+        {
+            var track = (PackTrack)button.Tag;
+            bool allowed = PackAccess.CanImportTrack(pack, track, PlusActive);
+            button.Visibility = allowed ? Visibility.Visible : Visibility.Collapsed;
+            if (!allowed) return;
+
+            bool added = PackLibrary.IsImported(pack, track);
+            bool pending = pendingTrack == track;
+            bool failed = failedTrack == track;
+            button.IsEnabled = !importing && !added;
+            button.Content = added ? "\uE73E" : pending ? "\uE895" : failed ? "\uE72C" : "\uE710";
+            string key = added ? "CatalogAdded" : pending ? "AddSoundsMessage"
+                : failed ? "CatalogRetryAdd" : "Actions-Add";
+            string label = $"{FileManager.loader.GetString(key)} – {track.Title}";
+            AutomationProperties.SetName(button, label);
+            ToolTipService.SetToolTip(button, label);
+        }
+
         private void UpdateImportButton()
         {
+            foreach (var button in trackButtons) UpdateTrackButton(button);
             int count = PackLibrary.Count(pack);
+            bool allowed = PackAccess.CanImport(pack, PlusActive);
+            ImportButton.Visibility = allowed || count == pack.Tracks.Count ? Visibility.Visible : Visibility.Collapsed;
+            if (pack.IsPremium)
+            {
+                bool simulated = PackAccess.IsTestPurchase(pack);
+                IgnorePlus.Visibility = FileManager.IsUserOnPlus() ? Visibility.Visible : Visibility.Collapsed;
+                AccessStatus.Text = FileManager.loader.GetString(simulated ? "PackTestOwned"
+                    : PlusActive ? "PackPlusActive" : "PackLocked");
+                TestBuy.Content = string.Format(FileManager.loader.GetString("PackBuy"), Price);
+                TestBuy.Visibility = allowed ? Visibility.Collapsed : Visibility.Visible;
+                ResetPurchase.Visibility = simulated ? Visibility.Visible : Visibility.Collapsed;
+            }
             ImportButton.Content = FileManager.loader.GetString(count == pack.Tracks.Count
                 ? "PackOpen" : count == 0 ? "PackAdd" : "PackContinue");
             ImportButton.IsEnabled = true;
@@ -64,14 +186,33 @@ namespace UniversalSoundboard.Pages
 
         private async void Import_Click(object sender, RoutedEventArgs e)
         {
+            if (importing) return;
+            var track = ((Button)sender).Tag as PackTrack;
+            if (sender != ImportButton && (track == null || !PackAccess.CanImportTrack(pack, track, PlusActive))) return;
             var token = lifetime.Token;
             StopPreview();
+            importing = true;
+            pendingTrack = track;
+            failedTrack = null;
+            foreach (var button in trackButtons) UpdateTrackButton(button);
+            TestOffer.IsHitTestVisible = false;
+            IgnorePlus.IsEnabled = ResetPurchase.IsEnabled = false;
             ImportButton.IsEnabled = false;
             Status.Visibility = Visibility.Collapsed;
             try
             {
+                if (track != null)
+                {
+                    if (!await PackLibrary.ImportSingleAsync(pack, track, token) && !token.IsCancellationRequested)
+                    {
+                        failedTrack = track;
+                        Message(FileManager.loader.GetString("CatalogRetryAdd"));
+                    }
+                    return;
+                }
                 if (PackLibrary.Count(pack) < pack.Tracks.Count)
                 {
+                    if (!PackAccess.CanImport(pack, PlusActive)) return;
                     ImportProgress.Value = 0;
                     ImportProgress.Visibility = Visibility.Visible;
                     ImportButton.Content = FileManager.loader.GetString("PackAdding");
@@ -93,11 +234,20 @@ namespace UniversalSoundboard.Pages
             catch (Exception ex)
             {
                 SentrySdk.CaptureException(ex);
-                if (!token.IsCancellationRequested) Message(FileManager.loader.GetString("PackError"));
+                failedTrack = track;
+                if (!token.IsCancellationRequested)
+                    Message(FileManager.loader.GetString(track == null ? "PackError" : "CatalogRetryAdd"));
             }
             finally
             {
-                if (!token.IsCancellationRequested) UpdateImportButton();
+                importing = false;
+                pendingTrack = null;
+                if (!token.IsCancellationRequested)
+                {
+                    TestOffer.IsHitTestVisible = true;
+                    IgnorePlus.IsEnabled = ResetPurchase.IsEnabled = true;
+                    UpdateImportButton();
+                }
             }
         }
 
@@ -114,17 +264,35 @@ namespace UniversalSoundboard.Pages
             button.Content = "\uE712";
             try
             {
-                var item = await ApiManager.RetrieveSound(track.Id);
-                if (version != previewVersion) return;
-                if (item?.AudioFileUrl == null || item.Source != track.Source.AbsoluteUri)
-                    throw new InvalidOperationException("Pack preview unavailable.");
+                MediaSource source;
+                if (track.LocalFileName != null)
+                {
+                    var stream = new MemoryStream();
+                    await Task.Run(() => PackAudio.Write(stream, track, preview: true));
+                    if (version != previewVersion)
+                    {
+                        stream.Dispose();
+                        return;
+                    }
+                    stream.Position = 0;
+                    previewStream = stream.AsRandomAccessStream();
+                    source = MediaSource.CreateFromStream(previewStream, track.AmbientKey == null ? "audio/mpeg" : "audio/wav");
+                }
+                else
+                {
+                    var item = await ApiManager.RetrieveSound(track.Id);
+                    if (version != previewVersion) return;
+                    if (item?.AudioFileUrl == null || item.Source != track.Source.AbsoluteUri)
+                        throw new InvalidOperationException("Pack preview unavailable.");
+                    source = MediaSource.CreateFromUri(new Uri(item.AudioFileUrl));
+                }
                 player = new MediaPlayer { Volume = FileManager.itemViewHolder.Volume / 100.0 };
                 player.MediaEnded += PreviewEnded;
                 player.MediaFailed += PreviewFailed;
-                player.Source = MediaSource.CreateFromUri(new Uri(item.AudioFileUrl));
+                player.Source = new MediaPlaybackItem(source, TimeSpan.Zero, TimeSpan.FromSeconds(PackAudio.PreviewSeconds));
                 player.Play();
                 button.Content = "\uE15B";
-                CatalogLibrary.RecordPreview(item.Uuid);
+                if (track.LocalFileName == null) CatalogLibrary.RecordPreview(track.Id);
                 PackLibrary.Track(pack, "Preview");
             }
             catch (Exception ex)
@@ -141,11 +309,15 @@ namespace UniversalSoundboard.Pages
             previewVersion++;
             if (activeButton != null) activeButton.Content = "\uE102";
             activeButton = null;
-            if (player == null) return;
-            player.MediaEnded -= PreviewEnded;
-            player.MediaFailed -= PreviewFailed;
-            player.Dispose();
-            player = null;
+            if (player != null)
+            {
+                player.MediaEnded -= PreviewEnded;
+                player.MediaFailed -= PreviewFailed;
+                player.Dispose();
+                player = null;
+            }
+            previewStream?.Dispose();
+            previewStream = null;
         }
 
         private async void PreviewEnded(MediaPlayer sender, object args)

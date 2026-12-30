@@ -3490,7 +3490,10 @@ namespace UniversalSoundboard.DataAccess
                 "\uE8F0",
                 "\uE80F",
                 "\uE913",
-                "\uE753"
+                "\uE753",
+                StarterPack.QuizIcon,
+                StarterPack.HorrorIcon,
+                StarterPack.TabletopIcon
             };
         }
 

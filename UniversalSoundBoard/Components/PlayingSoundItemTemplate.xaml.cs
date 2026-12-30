@@ -481,9 +481,9 @@ namespace UniversalSoundboard.Components
             if (item != PlayingSoundItem || PlayingSound?.Sounds.Count != 1
                 || PlayingSound.Sounds[0] != sound || sound.AudioFile != file) return;
 
-            bool plus = FileManager.IsUserOnPlus();
-            SeamlessLoopsItem.Text = FileManager.loader.GetString("SeamlessLoops") + (plus ? "" : "  ·  PLUS");
-            SeamlessLoopsItem.IsChecked = plus && PlayingSoundItem.SeamlessLoopsEnabled;
+            bool canLoop = sound.CanUseSeamlessLoops;
+            SeamlessLoopsItem.Text = FileManager.loader.GetString("SeamlessLoops") + (canLoop ? "" : "  ·  PLUS");
+            SeamlessLoopsItem.IsChecked = canLoop && PlayingSoundItem.SeamlessLoopsEnabled;
             ToolTipService.SetToolTip(SeamlessLoopsItem, FileManager.loader.GetString("SeamlessLoopsDescription"));
 
             LoopSeparator.Visibility = SeamlessLoopsItem.Visibility = Visibility.Visible;
@@ -635,14 +635,16 @@ namespace UniversalSoundboard.Components
         private async void SeamlessLoops_Click(object sender, RoutedEventArgs e)
         {
             var item = PlayingSoundItem;
+            if (item == null || PlayingSound?.Sounds.Count != 1) return;
+            var sound = PlayingSound.Sounds[0];
             bool enabled = SeamlessLoopsItem.IsChecked;
-            if (!FileManager.IsUserOnPlus())
+            if (!sound.CanUseSeamlessLoops)
             {
                 SeamlessLoopsItem.IsChecked = false;
                 upgradePlusDialog = new UpgradePlusDialog("seamless_loops");
                 upgradePlusDialog.UpgradePlusSucceeded += UpgradePlusDialog_UpgradePlusSucceeded;
                 await upgradePlusDialog.ShowAsync();
-                if (!FileManager.IsUserOnPlus()) return;
+                if (!sound.CanUseSeamlessLoops) return;
             }
             await item.SetSeamlessLoopsAsync(enabled);
         }

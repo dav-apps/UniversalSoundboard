@@ -4,7 +4,6 @@ using UniversalSoundboard.DataAccess;
 using UniversalSoundboard.Models;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Media;
 
 namespace UniversalSoundboard.Dialogs
 {
@@ -19,7 +18,7 @@ namespace UniversalSoundboard.Dialogs
         }
         public string Icon
         {
-            get => (IconSelectionComboBox.SelectedItem as ComboBoxItem).Content.ToString();
+            get => (string)IconSelectionComboBox.SelectedItem;
         }
 
         public EditCategoryDialog(Category category)
@@ -47,25 +46,17 @@ namespace UniversalSoundboard.Dialogs
             };
             EditCategoryTextBox.TextChanged += EditCategoryTextBox_TextChanged;
 
+            List<string> IconsList = FileManager.GetIconsList();
+            if (!IconsList.Contains(category.Icon)) IconsList.Add(category.Icon);
             IconSelectionComboBox = new ComboBox
             {
-                FontFamily = new FontFamily(Constants.FluentIconsFontFamily),
-                FontSize = 25,
+                ItemsSource = IconsList,
+                ItemTemplate = (DataTemplate)Application.Current.Resources["CategoryPickerIconTemplate"],
                 Margin = new Thickness(0, 15, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Center
             };
 
-            // Select the icon of the sound
-            List<string> IconsList = FileManager.GetIconsList();
-
-            foreach (string icon in IconsList)
-            {
-                ComboBoxItem item = new ComboBoxItem { Content = icon, FontFamily = new FontFamily(Constants.FluentIconsFontFamily), FontSize = 25 };
-                if (icon == category.Icon)
-                    item.IsSelected = true;
-
-                IconSelectionComboBox.Items.Add(item);
-            }
+            IconSelectionComboBox.SelectedItem = category.Icon;
 
             stackPanel.Children.Add(EditCategoryTextBox);
             stackPanel.Children.Add(IconSelectionComboBox);

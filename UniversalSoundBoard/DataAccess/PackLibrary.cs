@@ -1,6 +1,8 @@
 using Sentry;
 using System;
+using System.IO;
 using System.Linq;
+using UniversalSoundboard.Common;
 using System.Threading;
 using System.Threading.Tasks;
 using UniversalSoundboard.Models;
@@ -38,9 +40,15 @@ namespace UniversalSoundboard.DataAccess
             return id;
         }
 
+        private static bool Matches(PackTrack track, string source) =>
+            source == track.Id || (track.AmbientKey == null && source == track.Source.AbsoluteUri);
+
         private static Sound LocalSound(PackTrack track) =>
-            FileManager.itemViewHolder.AllSounds.FirstOrDefault(sound =>
-                sound.Source == track.Source.AbsoluteUri || sound.Source == track.Id);
+            FileManager.itemViewHolder.AllSounds.FirstOrDefault(sound => Matches(track, sound.Source));
+
+        public static bool IsImported(StarterPack pack, PackTrack track) =>
+            FindCategory(pack) is Category category &&
+            LocalSound(track)?.Categories.Any(c => c.Uuid == category.Uuid) == true;
 
         public static int Count(StarterPack pack)
         {
@@ -54,6 +62,11 @@ namespace UniversalSoundboard.DataAccess
             var sound = LocalSound(track);
             if (sound == null)
             {
+                if (track.LocalFileName != null)
+                {
+                    await ImportLocalAsync(pack, track, token);
+                    return;
+                }
                 var item = await ApiManager.RetrieveSound(track.Id);
                 token.ThrowIfCancellationRequested();
                 if (item?.AudioFileUrl == null || item.Source != track.Source.AbsoluteUri)
@@ -69,11 +82,52 @@ namespace UniversalSoundboard.DataAccess
             await FileManager.ReloadSound(sound.Uuid);
         }
 
+        private static async Task ImportLocalAsync(StarterPack pack, PackTrack track, CancellationToken token)
+        {
+            token.ThrowIfCancellationRequested();
+            var file = await ApplicationData.Current.LocalCacheFolder.CreateFileAsync(
+                $"pack-{track.LocalFileName}", CreationCollisionOption.GenerateUniqueName);
+            try
+            {
+                using (var stream = await file.OpenStreamForWriteAsync())
+                    await Task.Run(() => PackAudio.Write(stream, track, preview: false), token);
+                token.ThrowIfCancellationRequested();
+                var category = await EnsureCategoryAsync(pack);
+                var id = await FileManager.CreateSoundAsync(null, track.Title, category, file, null,
+                    track.AmbientKey == null ? track.Source.AbsoluteUri : track.Id);
+                if (id == Guid.Empty) throw new IOException("Pack effect could not be saved.");
+                file = null; // CreateSoundAsync consumed the temporary file.
+                await FileManager.AddSound(id);
+            }
+            finally
+            {
+                if (file != null) await file.DeleteAsync();
+            }
+        }
+
+        public static async Task<bool> ImportSingleAsync(StarterPack pack, PackTrack track, CancellationToken token)
+        {
+            await ImportGate.WaitAsync(token);
+            try
+            {
+                if (!PackAccess.CanImportTrack(pack, track, FileManager.IsUserOnPlus()))
+                    throw new UnauthorizedAccessException("Track is not available in this pack.");
+                if (IsImported(pack, track)) return true;
+                await ImportTrackAsync(pack, track, token);
+                bool added = IsImported(pack, track);
+                if (added) Track(pack, "SingleImported");
+                return added;
+            }
+            finally { ImportGate.Release(); }
+        }
+
         public static async Task<int> ImportAsync(StarterPack pack, Action<int> progress, CancellationToken token)
         {
             await ImportGate.WaitAsync(token);
             try
             {
+                if (!PackAccess.CanImport(pack, FileManager.IsUserOnPlus()))
+                    throw new UnauthorizedAccessException("Pack is locked.");
                 Track(pack, "ImportStarted");
                 int processed = 0;
                 foreach (var track in pack.Tracks)
@@ -110,7 +164,9 @@ namespace UniversalSoundboard.DataAccess
 
         public static void RecordFirstPlay(Sound sound)
         {
-            if (sound?.Source == null || !sound.Source.StartsWith("https://freesound.org/")) return;
+            if (sound?.Source == null) return;
+            bool effect = sound.Source.StartsWith("urn:universalsoundboard:effect:", StringComparison.Ordinal);
+            if (!effect && !sound.Source.StartsWith("https://freesound.org/", StringComparison.Ordinal)) return;
             try
             {
                 foreach (var category in sound.Categories)
@@ -120,9 +176,10 @@ namespace UniversalSoundboard.DataAccess
                         value is not ApplicationDataCompositeValue marker) continue;
                     if ((long)marker["expires"] >= DateTimeOffset.UtcNow.ToUnixTimeSeconds())
                     {
-                        var pack = StarterPack.Create(FileManager.loader.GetString)
-                            .FirstOrDefault(p => p.Id == (string)marker["pack"]);
-                        if (pack == null || !pack.Tracks.Any(t => t.Source.AbsoluteUri == sound.Source)) continue;
+                        var packs = StarterPack.Create(FileManager.loader.GetString).AsEnumerable();
+                        packs = packs.Concat(StarterPack.Premium(FileManager.loader.GetString));
+                        var pack = packs.FirstOrDefault(p => p.Id == (string)marker["pack"]);
+                        if (pack == null || !pack.Tracks.Any(t => Matches(t, sound.Source))) continue;
                         Track(pack, "FirstPlayWithinWeek");
                     }
                     Settings.Values.Remove(key);

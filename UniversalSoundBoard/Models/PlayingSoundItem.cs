@@ -453,7 +453,7 @@ namespace UniversalSoundboard.Models
 
         private bool UpdateLoopCount()
         {
-            bool enabled = PlayingSound.Sounds.Count == 1 && SeamlessLoopsEnabled && FileManager.IsUserOnPlus();
+            bool enabled = PlayingSound.Sounds.Count == 1 && SeamlessLoopsEnabled && PlayingSound.Sounds[0].CanUseSeamlessLoops;
             return PlayingSound.AudioPlayer.SetRepetitions(enabled ? PlayingSound.Repetitions : 0);
         }
 
