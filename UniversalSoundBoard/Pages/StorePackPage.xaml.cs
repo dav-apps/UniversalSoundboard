@@ -22,9 +22,14 @@ namespace UniversalSoundboard.Pages
 {
     public sealed partial class StorePackPage : Page
     {
+        private const double MinTrackWidth = 280;
+        private const double MinWideWidth = 640;
+
         private StarterPack pack;
         private MediaPlayer player;
         private Button activeButton;
+        private Microsoft.UI.Xaml.Controls.ProgressBar activeProgress;
+        private readonly DispatcherTimer progressTimer = new() { Interval = TimeSpan.FromMilliseconds(100) };
         private IRandomAccessStream previewStream;
         private bool importing;
         private readonly HashSet<Button> trackButtons = new();
@@ -39,6 +44,30 @@ namespace UniversalSoundboard.Pages
             InitializeComponent();
             RequestedTheme = FileManager.GetRequestedTheme();
             Background = new SolidColorBrush(FileManager.GetApplicationThemeColor());
+            progressTimer.Tick += (_, _) => UpdatePreviewProgress();
+        }
+
+        private void Content_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            bool wide = e.NewSize.Width >= MinWideWidth;
+            Cover.Width = wide ? 280 : double.NaN;
+            Cover.Height = wide ? 176 : 120;
+            Grid.SetColumnSpan(Cover, wide ? 1 : 2);
+            Grid.SetRow(Details, wide ? 0 : 1);
+            Grid.SetColumn(Details, wide ? 1 : 0);
+            Grid.SetColumnSpan(Details, wide ? 1 : 2);
+            Details.Margin = wide ? new Thickness(24, 0, 0, 0) : new Thickness(0, 16, 0, 0);
+
+            if (TrackList.ItemsPanelRoot is not VariableSizedWrapGrid panel) return;
+            double width = TrackList.ActualWidth;
+            panel.ItemWidth = Math.Floor(width / Math.Max(1, (int)(width / MinTrackWidth)));
+        }
+
+        // This page is only reached from the start page of the catalog.
+        private void Breadcrumb_ItemClicked(Microsoft.UI.Xaml.Controls.BreadcrumbBar sender,
+            Microsoft.UI.Xaml.Controls.BreadcrumbBarItemClickedEventArgs args)
+        {
+            if (args.Index == 0) MainPage.NavigateBack();
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -54,6 +83,7 @@ namespace UniversalSoundboard.Pages
             FileManager.itemViewHolder.UserPlanChanged += PlanChanged;
             FileManager.itemViewHolder.UserSyncFinished += PlanChanged;
             ImportProgress.Maximum = pack.Tracks.Count;
+            Breadcrumb.ItemsSource = new[] { FileManager.loader.GetString("PackBreadcrumb"), pack.Title };
             UpdateImportButton();
             PackLibrary.Track(pack, "Viewed");
         }
@@ -292,6 +322,11 @@ namespace UniversalSoundboard.Pages
                 player.Source = new MediaPlaybackItem(source, TimeSpan.Zero, TimeSpan.FromSeconds(PackAudio.PreviewSeconds));
                 player.Play();
                 button.Content = "\uE15B";
+                activeProgress = (Microsoft.UI.Xaml.Controls.ProgressBar)button.FindName("PreviewProgress");
+                activeProgress.Maximum = Math.Min(track.Seconds, PackAudio.PreviewSeconds);
+                activeProgress.Value = 0;
+                activeProgress.Visibility = Visibility.Visible;
+                progressTimer.Start();
                 if (track.LocalFileName == null) CatalogLibrary.RecordPreview(track.Id);
                 PackLibrary.Track(pack, "Preview");
             }
@@ -304,9 +339,18 @@ namespace UniversalSoundboard.Pages
             }
         }
 
+        private void UpdatePreviewProgress()
+        {
+            if (player != null && activeProgress != null)
+                activeProgress.Value = player.PlaybackSession.Position.TotalSeconds;
+        }
+
         private void StopPreview()
         {
             previewVersion++;
+            progressTimer.Stop();
+            if (activeProgress != null) activeProgress.Visibility = Visibility.Collapsed;
+            activeProgress = null;
             if (activeButton != null) activeButton.Content = "\uE102";
             activeButton = null;
             if (player != null)

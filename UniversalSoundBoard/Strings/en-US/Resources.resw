@@ -1389,6 +1389,12 @@ This may take some time, depending on how large the import file is.</value>
   <data name="PackDescription.Text" xml:space="preserve">
     <value>Add individual sounds or the entire pack to its category. Existing sounds keep their other categories. Select a creator’s name for the source and license on Freesound.</value>
   </data>
+  <data name="PackBreadcrumb" xml:space="preserve">
+    <value>Discover</value>
+  </data>
+  <data name="PackTracksHeading.Text" xml:space="preserve">
+    <value>Sounds in this pack</value>
+  </data>
   <data name="PackOpen" xml:space="preserve">
     <value>Open category</value>
   </data>
