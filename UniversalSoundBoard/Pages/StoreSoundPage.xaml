@@ -7,20 +7,18 @@
     xmlns:winui="using:Microsoft.UI.Xaml.Controls"
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:richText="using:RichTextControls"
-    xmlns:converters="using:UniversalSoundboard.Converters"
     xmlns:components="using:UniversalSoundboard.Components"
-    mc:Ignorable="d"
-    Loaded="Page_Loaded">
+    xmlns:models="using:UniversalSoundboard.Models"
+    mc:Ignorable="d">
 
     <Page.Resources>
-        <!-- Converters -->
-        <converters:InvertBooleanConverter x:Name="InvertBooleanConverter" />
-        <converters:BooleanToVisibilityConverter x:Name="BooleanToVisibilityConverter" />
-        <converters:BooleanToInvertedVisibilityConverter x:Name="BooleanToInvertedVisibilityConverter" />
-        <converters:NullToVisibilityConverter x:Name="NullToVisibilityConverter" />
-        <converters:NullToInvertedVisibilityConverter x:Name="NullToInvertedVisibilityConverter" />
+        <DataTemplate x:Key="SoundCardItemTemplate" x:DataType="models:SoundResponse">
+            <components:StoreSoundTileTemplate
+                Play="SimilarSound_Play"
+                IsCard="True"
+                Pause="SimilarSound_Pause" />
+        </DataTemplate>
 
-        <!-- DataTemplates -->
         <DataTemplate x:Key="StoreTagItemTemplate" x:DataType="x:String">
             <components:StoreTagItemTemplate />
         </DataTemplate>
@@ -30,284 +28,226 @@
                 <TextBlock Text="{Binding}" />
             </StackPanel>
         </DataTemplate>
+
+        <!-- Only draws the playback position, because the waveform behind it is the track. -->
+        <Style x:Key="WaveformSliderStyle" TargetType="Slider">
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="FocusVisualMargin" Value="-4,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid x:Name="SliderContainer" Background="Transparent">
+                            <Grid x:Name="HorizontalTemplate">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Rectangle x:Name="HorizontalTrackRect" Grid.ColumnSpan="3" Fill="Transparent" />
+                                <Rectangle x:Name="HorizontalDecreaseRect" Fill="Transparent" />
+                                <Thumb x:Name="HorizontalThumb" Grid.Column="1" Width="2" MinWidth="0">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Rectangle Fill="{ThemeResource TextFillColorPrimaryBrush}" />
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Page.Resources>
 
-    <RelativePanel>
-        <VisualStateManager.VisualStateGroups>
-            <VisualStateGroup>
-                <VisualState x:Name="Large">
-                    <VisualState.StateTriggers>
-                        <AdaptiveTrigger MinWindowWidth="800" />
-                    </VisualState.StateTriggers>
+    <Grid>
+        <ScrollViewer Name="ContentRoot" Style="{StaticResource CustomScrollViewerStyle}" Margin="0,85,0,0" Visibility="Collapsed">
+            <StackPanel Name="PageContent" Padding="16,8,16,24" SizeChanged="Content_SizeChanged">
+                <!-- Looks like the BreadcrumbBar on StorePackPage, which cuts off long titles. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <HyperlinkButton Name="CatalogLink" Padding="1,3" FontSize="20" VerticalAlignment="Top"
+                        Foreground="{ThemeResource TextFillColorPrimaryBrush}" Click="CatalogLink_Click" />
+                    <FontIcon Grid.Column="1" Glyph="&#xE76C;" FontSize="12" Margin="4,12,4,0" VerticalAlignment="Top"
+                        FontFamily="{StaticResource FluentIconsFontFamily}" />
+                    <TextBlock Name="TitleText" Grid.Column="2" Margin="1,3" FontSize="20" TextWrapping="Wrap"
+                        AutomationProperties.HeadingLevel="Level1" />
+                </Grid>
 
-                    <VisualState.Setters>
-                        <Setter Target="NameTextBlock.MaxWidth" Value="500" />
-                    </VisualState.Setters>
-                </VisualState>
-            </VisualStateGroup>
-        </VisualStateManager.VisualStateGroups>
+                <Border Margin="0,12,0,0" Padding="16" CornerRadius="8" BorderThickness="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                    <StackPanel>
+                        <Grid Name="Stage" Padding="24,16" CornerRadius="4" ColumnSpacing="24">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="128" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
-        <ScrollViewer
-            Name="ContentRoot"
-            Style="{StaticResource CustomScrollViewerStyle}"
-            RelativePanel.AlignTopWithPanel="True"
-            RelativePanel.AlignBottomWithPanel="True"
-            RelativePanel.AlignLeftWithPanel="True"
-            RelativePanel.AlignRightWithPanel="True"
-            Padding="0,85,0,0"
-            Visibility="{x:Bind isLoading, Converter={StaticResource BooleanToInvertedVisibilityConverter}}">
+                            <Button Name="PlayPauseButton" Style="{StaticResource AccentButtonStyle}" Content="&#xE102;"
+                                FontFamily="{StaticResource FluentIconsFontFamily}" FontSize="24" Padding="0"
+                                Width="64" Height="64" CornerRadius="32" VerticalAlignment="Center"
+                                Click="PlayPauseButton_Click" />
 
-            <StackPanel Padding="16,85,16,16">
-                <StackPanel
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Center"
-                    Margin="0,32,0,0">
+                            <Grid Name="WaveformArea" Grid.Column="1" SizeChanged="WaveformArea_SizeChanged">
+                                <Path Name="WaveformPath" Fill="{ThemeResource TextFillColorTertiaryBrush}" />
+                                <Path Name="PlayedPath" Fill="{ThemeResource AccentFillColorDefaultBrush}">
+                                    <Path.Clip>
+                                        <RectangleGeometry x:Name="PlayedClip" />
+                                    </Path.Clip>
+                                </Path>
+                                <Slider Name="PositionSlider" Style="{StaticResource WaveformSliderStyle}" IsEnabled="False"
+                                    IsThumbToolTipEnabled="False" StepFrequency="0.01" SmallChange="1" LargeChange="5"
+                                    ValueChanged="PositionSlider_ValueChanged" />
+                            </Grid>
 
-                    <TextBlock
-                        Name="NameTextBlock"
-                        Style="{StaticResource TitleTextBlockStyle}"
-                        Text="{x:Bind soundItem.DisplayTitle}"
-                        TextWrapping="WrapWholeWords"
-                        MaxWidth="380"
-                        ToolTipService.ToolTip="{x:Bind soundItem.Name}" />
+                            <TextBlock Name="PositionText" Grid.Row="1" Grid.Column="1" Margin="0,4,0,0" FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Name="DurationText" Grid.Row="1" Grid.Column="1" Margin="0,4,0,0" FontSize="12"
+                                HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </Grid>
 
-                    <StackPanel
-                        Orientation="Horizontal"
-                        Margin="12,8,0,0"
-                        VerticalAlignment="Top">
-
-                        <Button
-                            Name="EditButton"
-                            Style="{StaticResource IconButtonStyle}"
-                            Content="&#xE104;"
-                            Height="32"
-                            Width="32"
-                            CornerRadius="16"
-                            FontSize="16"
-                            Visibility="{x:Bind belongsToUser, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            Click="EditButton_Click">
-
-                            <ToolTipService.ToolTip>
-                                <TextBlock x:Uid="EditButton" />
-                            </ToolTipService.ToolTip>
-                        </Button>
-
-                        <Button
-                            Name="DeleteButton"
-                            Style="{StaticResource IconButtonStyle}"
-                            Content="&#xE107;"
-                            Margin="6,0,0,0"
-                            Height="32"
-                            Width="32"
-                            CornerRadius="16"
-                            FontSize="16"
-                            Visibility="{x:Bind belongsToUser, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            Click="DeleteButton_Click">
-
-                            <ToolTipService.ToolTip>
-                                <TextBlock x:Uid="DeleteButton" />
-                            </ToolTipService.ToolTip>
-                        </Button>
-
-                        <Button
-                            Name="PromoteButton"
-                            Style="{StaticResource IconButtonStyle}"
-                            Content="&#xE789;"
-                            Margin="6,0,0,0"
-                            Height="32"
-                            Width="32"
-                            CornerRadius="16"
-                            FontSize="16"
-                            Visibility="{x:Bind promoteButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            Click="PromoteButton_Click">
-
-                            <ToolTipService.ToolTip>
-                                <TextBlock x:Uid="PromoteButton" />
-                            </ToolTipService.ToolTip>
-                        </Button>
+                        <!-- Content_SizeChanged moves the buttons below the creator when space is tight. -->
+                        <Grid Margin="0,16,0,0" ColumnSpacing="24">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Name="CreatorText" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Name="FormatText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                            <!-- The gaps are margins, because WrapPanel also adds its spacing for collapsed items. -->
+                            <controls:WrapPanel Name="Actions">
+                                <Button Name="AddToSoundboardButton" Height="32" Padding="12,0" Margin="0,0,8,8" Style="{StaticResource AccentButtonStyle}"
+                                    Click="AddToSoundboardButton_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Grid>
+                                            <FontIcon Name="AddIcon" Glyph="&#xE710;" FontSize="16"
+                                                FontFamily="{StaticResource FluentIconsFontFamily}" />
+                                            <winui:ProgressRing Name="AddProgress" IsIndeterminate="False" Width="16" Height="16"
+                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}" Visibility="Collapsed" />
+                                        </Grid>
+                                        <TextBlock x:Uid="StoreSoundPage-AddToSoundboardTextBlock" />
+                                    </StackPanel>
+                                </Button>
+                                <StackPanel Name="AddedHint" Orientation="Horizontal" Spacing="8" Height="32" Margin="0,0,16,8"
+                                    Visibility="Collapsed">
+                                    <FontIcon Glyph="&#xE73E;" FontSize="16" FontFamily="{StaticResource FluentIconsFontFamily}"
+                                        Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                    <TextBlock Name="AddedText" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                                </StackPanel>
+                                <Button Height="32" Padding="12,0" Margin="0,0,8,8" Click="ShareButton_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xE72D;" FontSize="16" FontFamily="{StaticResource FluentIconsFontFamily}" />
+                                        <TextBlock x:Uid="ShareButton" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Name="EditButton" Height="32" Padding="12,0" Margin="0,0,8,8" Visibility="Collapsed" Click="EditButton_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xE104;" FontSize="16" FontFamily="{StaticResource FluentIconsFontFamily}" />
+                                        <TextBlock x:Uid="EditButton" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Name="MoreButton" Height="32" Width="40" Padding="0" Margin="0,0,8,8" Visibility="Collapsed">
+                                    <FontIcon Glyph="&#xE712;" FontSize="16" FontFamily="{StaticResource FluentIconsFontFamily}" />
+                                    <Button.Flyout>
+                                        <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                            <MenuFlyoutItem Name="PromoteItem" x:Uid="PromoteButton" Click="PromoteButton_Click">
+                                                <MenuFlyoutItem.Icon>
+                                                    <FontIcon Glyph="&#xE789;" FontFamily="{StaticResource FluentIconsFontFamily}" />
+                                                </MenuFlyoutItem.Icon>
+                                            </MenuFlyoutItem>
+                                            <MenuFlyoutItem Name="DeleteItem" x:Uid="DeleteButton" Icon="Delete" Click="DeleteButton_Click" />
+                                            <MenuFlyoutItem Name="ReportItem" x:Uid="StoreSoundPage-MoreButton-ReportMenuFlyoutItem"
+                                                Icon="Flag" Click="ReportMenuFlyoutItem_Click" />
+                                        </MenuFlyout>
+                                    </Button.Flyout>
+                                </Button>
+                            </controls:WrapPanel>
+                        </Grid>
+                        <TextBlock Name="Status" Margin="0,12,0,0" Visibility="Collapsed" TextWrapping="Wrap"
+                            AutomationProperties.LiveSetting="Polite" />
                     </StackPanel>
-                </StackPanel>
+                </Border>
 
-                <Button
-                    Name="PlayPauseButton"
-                    Content="&#xE102;"
-                    FontFamily="{StaticResource FluentIconsFontFamily}"
-                    FontSize="26"
-                    Height="66"
-                    Width="66"
-                    CornerRadius="33"
-                    HorizontalAlignment="Center"
-                    Background="Transparent"
-                    Margin="0,18,0,0"
-                    Click="PlayPauseButton_Click">
-
-                    <ToolTipService.ToolTip>
-                        <TextBlock
-                            Name="PlayPauseButtonToolTip"
-                            Text="Play" />
-                    </ToolTipService.ToolTip>
-                </Button>
-
-                <TextBlock Name="AddError" x:Uid="CatalogAddError" Visibility="Collapsed"
-                    HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,8" />
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
-                    <Button
-                        Name="AddToSoundboardButton"
-                        IsEnabled="{x:Bind canAdd}"
-                        Click="AddToSoundboardButton_Click">
-
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock
-                                Text="&#xE710;"
-                                FontFamily="{StaticResource FluentIconsFontFamily}"
-                                FontSize="16"
-                                Visibility="{x:Bind isDownloading, Converter={StaticResource BooleanToInvertedVisibilityConverter}}"/>
-
-                            <winui:ProgressRing
-                                Value="{x:Bind downloadProgress}"
-                                IsIndeterminate="False"
-                                Width="16"
-                                Height="16"
-                                Margin="0,0,4,0"
-                                Visibility="{x:Bind isDownloading, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-
-                            <TextBlock
-                                x:Uid="StoreSoundPage-AddToSoundboardTextBlock"
-                                Margin="8,-2,0,0" />
-                        </StackPanel>
-                    </Button>
-
-                    <Button
-                        Name="ShareButton"
-                        Margin="12,0,0,0"
-                        Click="ShareButton_Click">
-
-                        <TextBlock
-                            Text="&#xE72D;"
-                            FontFamily="{StaticResource FluentIconsFontFamily}"
-                            FontSize="16" />
-
-                        <ToolTipService.ToolTip>
-                            <TextBlock x:Uid="ShareButton" />
-                        </ToolTipService.ToolTip>
-                    </Button>
-
-                    <Button
-                        Name="MoreButton"
-                        Margin="12,0,0,0"
-                        Visibility="{x:Bind moreButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
-
-                        <TextBlock
-                            Text="&#xE712;"
-                            FontFamily="{StaticResource FluentIconsFontFamily}"
-                            FontSize="16" />
-
-                        <Button.Flyout>
-                            <MenuFlyout Placement="Bottom">
-                                <MenuFlyoutItem
-                                    Name="ReportMenuFlyoutItem"
-                                    x:Uid="StoreSoundPage-MoreButton-ReportMenuFlyoutItem"
-                                    Icon="Flag"
-                                    Click="ReportMenuFlyoutItem_Click" />
-                            </MenuFlyout>
-                        </Button.Flyout>
-                    </Button>
-
-                    <HyperlinkButton
-                        Margin="12,0,0,0"
-                        NavigateUri="{x:Bind sourceUri}"
-                        Visibility="{x:Bind sourceUri, Converter={StaticResource NullToVisibilityConverter}}">
-
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock
-                                Text="&#xE8A7;"
-                                FontFamily="{StaticResource FluentIconsFontFamily}"
-                                FontSize="16" />
-
-                            <TextBlock
-                                x:Uid="StoreSoundPage-SourceTextBlock"
-                                Margin="8,-2,0,0" />
-                        </StackPanel>
-                    </HyperlinkButton>
-                </StackPanel>
-
-                <Button
-                    Name="ProfileButton"
-                    Style="{StaticResource ButtonRevealStyle}"
-                    Height="46"
-                    Background="Transparent"
-                    HorizontalAlignment="Center"
-                    Margin="0,16,0,0"
-                    Visibility="{x:Bind soundItem.User, Converter={StaticResource NullToVisibilityConverter}}"
-                    Click="ProfileButton_Click">
-
-                    <StackPanel
-                        Orientation="Horizontal"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center">
-
-                        <PersonPicture
-                            ProfilePicture="{x:Bind soundItem.User.ProfileImage}"
-                            Height="30"
-                            Width="30" />
-
-                        <TextBlock
-                            Text="{x:Bind soundItem.User.FirstName}"
-                            VerticalAlignment="Center"
-                            Margin="12,-3,0,0"
-                            FontSize="17"
-                            FontFamily="Segoe UI" />
+                <!-- Content_SizeChanged moves the tags below the description when space is tight. -->
+                <Grid ColumnSpacing="48">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Name="DescriptionSection" Margin="0,24,0,0">
+                        <TextBlock x:Uid="SoundPageDescription" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12" />
+                        <!-- Descriptions from Freesound are HTML. -->
+                        <richText:HtmlTextBlock Name="DescriptionHtml" MaxWidth="560" HorizontalAlignment="Left"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Name="DescriptionText" MaxWidth="560" HorizontalAlignment="Left" TextWrapping="Wrap"
+                            IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
-                </Button>
+                    <StackPanel Name="TagsSection" Margin="0,24,0,0">
+                        <TextBlock x:Uid="StorePage-TagsTextBlock" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12" />
+                        <GridView
+                            Name="TagsGridView"
+                            Margin="0,0,-8,0"
+                            Padding="0"
+                            ItemTemplate="{StaticResource StoreTagItemTemplate}"
+                            ItemContainerStyle="{StaticResource TagItemContainerStyle}"
+                            SelectionMode="None"
+                            IsItemClickEnabled="True"
+                            ItemClick="TagsGridView_ItemClick">
 
-                <richText:HtmlTextBlock
-                    Name="DescriptionHtmlTextBlock"
-                    Html="{x:Bind soundItem.Description}"
-                    Visibility="{x:Bind soundItem.Source, Converter={StaticResource NullToVisibilityConverter}}"
-                    MaxWidth="380"
-                    Margin="0,24,0,0" />
+                            <GridView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <controls:WrapPanel />
+                                </ItemsPanelTemplate>
+                            </GridView.ItemsPanel>
+                        </GridView>
+                        <HyperlinkButton Name="AllTagsButton" Padding="0,5" Click="AllTagsButton_Click" />
+                    </StackPanel>
+                </Grid>
 
-                <TextBlock
-                    Name="DescriptionTextBlock"
-                    Text="{x:Bind soundItem.Description}"
-                    Visibility="{x:Bind soundItem.Source, Converter={StaticResource NullToInvertedVisibilityConverter}}"
-                    MaxWidth="380"
-                    IsTextSelectionEnabled="True"
-                    Margin="0,24,0,0" />
+                <StackPanel Name="SimilarSection" Margin="0,24,0,0" Visibility="Collapsed">
+                    <TextBlock x:Uid="SoundPageSimilar" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12" />
+                    <!-- Each item carries its gap on the right, so the list extends past the edge by the same amount. -->
+                    <GridView
+                        Name="SimilarSoundsGridView"
+                        Margin="0,0,-8,0"
+                        Padding="0"
+                        ItemTemplate="{StaticResource SoundCardItemTemplate}"
+                        ItemContainerStyle="{StaticResource CardItemContainerStyle}"
+                        SelectionMode="None"
+                        IsItemClickEnabled="True"
+                        ItemClick="SimilarSoundsGridView_ItemClick"
+                        SizeChanged="SimilarSoundsGridView_SizeChanged">
 
-                <GridView
-                    Name="TagsGridView"
-                    ItemTemplate="{StaticResource StoreTagItemTemplate}"
-                    ItemContainerStyle="{StaticResource TagItemContainerStyle}"
-                    ItemsSource="{x:Bind soundItem.Tags}"
-                    SelectionMode="None"
-                    IsItemClickEnabled="True"
-                    HorizontalAlignment="Center"
-                    Margin="0,16,0,0"
-                    ItemClick="TagsGridView_ItemClick">
-
-                    <GridView.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <controls:WrapPanel Name="TagsWrapPanel" Width="380" />
-                        </ItemsPanelTemplate>
-                    </GridView.ItemsPanel>
-                </GridView>
+                        <GridView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ItemsWrapGrid Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </GridView.ItemsPanel>
+                    </GridView>
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
 
-        <winui:ProgressRing
-            RelativePanel.AlignHorizontalCenterWithPanel="True"
-            RelativePanel.AlignVerticalCenterWithPanel="True"
-            Height="40"
-            Width="40"
-            IsActive="True"
-            Visibility="{x:Bind isLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
-
-        <Grid
-            RelativePanel.AlignTopWithPanel="True"
-            RelativePanel.AlignLeftWithPanel="True"
-            RelativePanel.AlignRightWithPanel="True"
-            Height="85"
-            Background="{StaticResource NavigationViewHeaderBackgroundBrush}" />
-    </RelativePanel>
+        <winui:ProgressRing Name="LoadingRing" Width="40" Height="40" IsActive="True"
+            HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Grid>
 </Page>

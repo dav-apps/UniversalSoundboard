@@ -28,6 +28,32 @@ namespace UniversalSoundboard.Common
             return title.Length == 0 ? name : title;
         }
 
+        /// <summary>Returns the name of the creator from the address of a sound on Freesound.</summary>
+        public static string Creator(string source)
+        {
+            if (!Uri.TryCreate(source, UriKind.Absolute, out var uri)) return null;
+            var parts = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            return parts.Length > 1 && parts[0] == "people" ? Uri.UnescapeDataString(parts[1]) : null;
+        }
+
+        /// <summary>Returns the picture of the waveform that belongs to a preview on Freesound.</summary>
+        public static Uri WaveformPicture(string audioUrl)
+        {
+            const string start = "https://cdn.freesound.org/previews/", end = "-hq.mp3";
+            if (audioUrl == null || !audioUrl.StartsWith(start, StringComparison.Ordinal)
+                || !audioUrl.EndsWith(end, StringComparison.Ordinal)) return null;
+            return new Uri("https://cdn.freesound.org/displays/" + audioUrl[start.Length..^end.Length] + "_wave_L.png");
+        }
+
+        /// <summary>Returns the tag that describes the sound best: one that is also part of its name, else the first.</summary>
+        public static string MainTag(string name, IReadOnlyCollection<string> tags)
+        {
+            if (tags == null) return null;
+            var words = (Title(name) ?? "").Split(' ');
+            return words.Select(word => tags.FirstOrDefault(tag => tag.Equals(word, StringComparison.OrdinalIgnoreCase)))
+                .FirstOrDefault(tag => tag != null) ?? tags.FirstOrDefault();
+        }
+
         public static string Alternative(string query)
         {
             foreach (var pair in Pairs)

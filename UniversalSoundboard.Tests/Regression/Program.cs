@@ -17,6 +17,22 @@ Check(Catalog.Alternative("APPLAUS") == "applause" && Catalog.Alternative("voice
 Check(Catalog.Suggestions("  appla ", new[] { "crowd applause", "Applause", "applause" })
     .SequenceEqual(new[] { "Applaus", "Applause", "crowd applause" }),
     "catalog suggestions prefer prefixes and ignore duplicate casing");
+Check(Catalog.Creator("https://freesound.org/people/Dave%20Welsh/sounds/194364/") == "Dave Welsh"
+    && Catalog.Creator("https://example.org/sound") == null && Catalog.Creator(null) == null, "catalog creator");
+Check(Catalog.WaveformPicture("https://cdn.freesound.org/previews/613/613274_3363799-hq.mp3").AbsoluteUri
+    == "https://cdn.freesound.org/displays/613/613274_3363799_wave_L.png"
+    && Catalog.WaveformPicture("https://example.org/a-hq.mp3") == null && Catalog.WaveformPicture(null) == null, "waveform picture");
+Check(Catalog.MainTag("Big_Thunder.wav", new[] { "ambience", "thunder" }) == "thunder"
+    && Catalog.MainTag("Take 3", new[] { "ambience", "rain" }) == "ambience"
+    && Catalog.MainTag("Rain", Array.Empty<string>()) == null && Catalog.MainTag("Rain", null) == null, "main tag of a sound");
+{
+    // Two columns, four rows: the left one reaches the top, the right one only the middle.
+    var picture = new byte[2 * 4 * 4];
+    for (int y = 0; y < 4; y++) picture[4 * (y * 2) + 3] = 255;
+    picture[4 * (1 * 2 + 1) + 3] = 255;
+    Check(Waveform.FromPixels(picture, 2, 4, 2).SequenceEqual(new byte[] { 255, 127 }), "waveform from picture");
+    Check(Waveform.FromPixels(new byte[32], 2, 4, 2).SequenceEqual(new byte[] { 0, 0 }), "empty waveform picture");
+}
 Check(Catalog.Suggestions(" ", Array.Empty<string>()).Length == 0, "blank catalog query");
 
 using (var wav = new MemoryStream())

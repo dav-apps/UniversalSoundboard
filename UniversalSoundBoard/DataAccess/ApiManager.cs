@@ -191,6 +191,7 @@ namespace UniversalSoundboard.DataAccess
                             audioFileUrl
                             type
                             source
+                            duration
                             tags
                             user {
                                 id

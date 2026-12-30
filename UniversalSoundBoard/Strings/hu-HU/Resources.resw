@@ -1290,9 +1290,6 @@ Ez a fájl méretétől függően eltarthat egy ideig.</value>
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Zengetés</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Forrás</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Módosítsa a kimeneti eszközt az egész panelhez vagy egyes hangokhoz.</value>
   </data>

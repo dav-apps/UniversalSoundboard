@@ -1290,9 +1290,6 @@ Potrebbe volerci un po’ di tempo a seconda delle dimensioni del file.</value>
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Riverbero</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Origine</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Cambia il dispositivo di uscita per l’intera soundboard o per i singoli suoni.</value>
   </data>

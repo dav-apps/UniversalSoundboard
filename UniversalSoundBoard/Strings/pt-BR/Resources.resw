@@ -1290,9 +1290,6 @@ Isso pode demorar um pouco, dependendo do tamanho do arquivo.</value>
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Reverberação</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Origem</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Altere o dispositivo de saída de todo o painel ou de sons individuais.</value>
   </data>

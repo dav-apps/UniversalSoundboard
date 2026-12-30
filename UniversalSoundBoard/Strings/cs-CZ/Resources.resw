@@ -1290,9 +1290,6 @@ V závislosti na velikosti souboru to může chvíli trvat.</value>
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Dozvuk</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Zdroj</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Změňte výstupní zařízení pro celý panel nebo jednotlivé zvuky.</value>
   </data>

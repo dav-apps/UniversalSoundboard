@@ -1290,9 +1290,6 @@ Quá trình này có thể mất một lúc tùy vào dung lượng tệp.</valu
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Độ vang</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Nguồn</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Đổi thiết bị đầu ra cho cả bảng hoặc từng âm thanh.</value>
   </data>

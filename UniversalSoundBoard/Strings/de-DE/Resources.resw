@@ -1291,9 +1291,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Nachhall</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Quelle</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Ändere das Ausgabegerät für das gesamte Soundboard und für einzelne Sounds.</value>
   </data>
@@ -1377,6 +1374,30 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   </data>
   <data name="PackDescription.Text" xml:space="preserve">
     <value>Füge einzelne Sounds oder das ganze Pack zur Pack-Kategorie hinzu. Vorhandene Sounds behalten ihre bisherigen Kategorien. Über die Namen gelangst du zu den Quellen und Lizenzen auf Freesound.</value>
+  </data>
+  <data name="SoundPageBy" xml:space="preserve">
+    <value>Von {0}</value>
+  </data>
+  <data name="SoundPageByFreesound" xml:space="preserve">
+    <value>Von {0} auf Freesound</value>
+  </data>
+  <data name="SoundPageOwn" xml:space="preserve">
+    <value>Von dir veröffentlicht</value>
+  </data>
+  <data name="SoundPageDescription.Text" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="SoundPageSimilar.Text" xml:space="preserve">
+    <value>Ähnliche Sounds</value>
+  </data>
+  <data name="SoundPageAllTags" xml:space="preserve">
+    <value>Alle {0} anzeigen</value>
+  </data>
+  <data name="SoundPageLessTags" xml:space="preserve">
+    <value>Weniger anzeigen</value>
+  </data>
+  <data name="SoundPagePosition" xml:space="preserve">
+    <value>Position</value>
   </data>
   <data name="PackBreadcrumb" xml:space="preserve">
     <value>Entdecken</value>

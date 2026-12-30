@@ -1290,9 +1290,6 @@
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>リバーブ</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>ソース</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>サウンドボード全体または個々のサウンドの出力デバイスを変更できます。</value>
   </data>

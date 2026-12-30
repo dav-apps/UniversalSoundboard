@@ -1290,9 +1290,6 @@ Bu işlem dosyanın boyutuna göre biraz sürebilir.</value>
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Reverberasyon</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Kaynak</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Tüm pano veya tek tek sesler için çıkış cihazını değiştirin.</value>
   </data>

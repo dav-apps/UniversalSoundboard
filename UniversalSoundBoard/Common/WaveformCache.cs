@@ -2,9 +2,12 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using UniversalSoundboard.DataAccess;
+using Windows.Graphics.Imaging;
 using Windows.Media.MediaProperties;
 using Windows.Media.Transcoding;
 using Windows.Storage;
+using Windows.Storage.Streams;
 
 namespace UniversalSoundboard.Common
 {
@@ -38,6 +41,35 @@ namespace UniversalSoundboard.Common
                     Decoder.Release();
                 }
             }, token);
+        }
+
+        /// <summary>Loads the waveform of a sound in the catalog.</summary>
+        public static async Task<byte[]> LoadCatalogAsync(string audioUrl, string type, int barCount, CancellationToken token)
+        {
+            // Freesound offers a small picture, which saves downloading and decoding long recordings.
+            var picture = Catalog.WaveformPicture(audioUrl);
+            if (picture != null)
+            {
+                using var stream = await RandomAccessStreamReference.CreateFromUri(picture).OpenReadAsync().AsTask(token);
+                var decoder = await BitmapDecoder.CreateAsync(stream);
+                var pixels = await decoder.GetPixelDataAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Straight,
+                    new BitmapTransform(), ExifOrientationMode.IgnoreExifOrientation, ColorManagementMode.DoNotColorManage);
+                return Waveform.FromPixels(pixels.DetachPixelData(), (int)decoder.PixelWidth, (int)decoder.PixelHeight, barCount);
+            }
+
+            var folder = ApplicationData.Current.TemporaryFolder;
+            var file = await folder.CreateFileAsync($"{Guid.NewGuid():N}.{type}");
+            try
+            {
+                var download = await FileManager.DownloadBinaryDataToFile(file, new Uri(audioUrl), null, token);
+                token.ThrowIfCancellationRequested();
+                if (!download.Key) throw new IOException("The sound could not be downloaded.");
+                return await Task.Run(() => DecodePcmAsync(file, folder, 22050, stream => Waveform.ReadPeaks(stream, barCount)), token);
+            }
+            finally
+            {
+                await file.DeleteAsync(StorageDeleteOption.PermanentDelete);
+            }
         }
 
         private static byte[] ReadCache(string path)

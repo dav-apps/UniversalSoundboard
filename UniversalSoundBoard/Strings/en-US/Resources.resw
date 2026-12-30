@@ -1290,9 +1290,6 @@ This may take some time, depending on how large the import file is.</value>
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Reverb</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Source</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Change the output device for the entire soundboard and for individual sounds.</value>
   </data>
@@ -1379,6 +1376,30 @@ This may take some time, depending on how large the import file is.</value>
   </data>
   <data name="PackDescription.Text" xml:space="preserve">
     <value>Add individual sounds or the entire pack to its category. Existing sounds keep their other categories. Select a creator’s name for the source and license on Freesound.</value>
+  </data>
+  <data name="SoundPageBy" xml:space="preserve">
+    <value>By {0}</value>
+  </data>
+  <data name="SoundPageByFreesound" xml:space="preserve">
+    <value>By {0} on Freesound</value>
+  </data>
+  <data name="SoundPageOwn" xml:space="preserve">
+    <value>Published by you</value>
+  </data>
+  <data name="SoundPageDescription.Text" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="SoundPageSimilar.Text" xml:space="preserve">
+    <value>Similar sounds</value>
+  </data>
+  <data name="SoundPageAllTags" xml:space="preserve">
+    <value>Show all {0}</value>
+  </data>
+  <data name="SoundPageLessTags" xml:space="preserve">
+    <value>Show less</value>
+  </data>
+  <data name="SoundPagePosition" xml:space="preserve">
+    <value>Position</value>
   </data>
   <data name="PackBreadcrumb" xml:space="preserve">
     <value>Discover</value>

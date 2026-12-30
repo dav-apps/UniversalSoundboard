@@ -22,7 +22,7 @@ namespace UniversalSoundboard.Pages
     public sealed partial class StorePage : Page
     {
         // Fills whole rows with one, two, three, four or six columns.
-        private const int SoundCardCount = 12;
+        internal const int SoundCardCount = 12;
         private const double MinSoundCardWidth = 280;
 
         List<SoundResponse> soundsOfTheDay = new List<SoundResponse>();
@@ -193,12 +193,14 @@ namespace UniversalSoundboard.Pages
             mediaPlayer.Pause();
         }
 
-        private void SoundCards_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void SoundCards_SizeChanged(object sender, SizeChangedEventArgs e) => FitSoundCards((GridView)sender);
+
+        internal static void FitSoundCards(GridView gridView)
         {
-            if (((GridView)sender).ItemsPanelRoot is not ItemsWrapGrid panel) return;
-            int columns = Math.Clamp((int)(e.NewSize.Width / MinSoundCardWidth), 1, 6);
+            if (gridView.ItemsPanelRoot is not ItemsWrapGrid panel) return;
+            int columns = Math.Clamp((int)(gridView.ActualWidth / MinSoundCardWidth), 1, 6);
             if (columns == 5) columns = 4;
-            panel.ItemWidth = Math.Floor(e.NewSize.Width / columns);
+            panel.ItemWidth = Math.Floor(gridView.ActualWidth / columns);
         }
 
         private void SoundsGridView_ItemClick(object sender, ItemClickEventArgs e)

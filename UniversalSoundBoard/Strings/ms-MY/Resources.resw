@@ -1290,9 +1290,6 @@ Tempoh proses bergantung pada saiz fail.</value>
   <data name="EffectManagerPage-ReverbTextBlock.Text" xml:space="preserve">
     <value>Gema ruang</value>
   </data>
-  <data name="StoreSoundPage-SourceTextBlock.Text" xml:space="preserve">
-    <value>Sumber</value>
-  </data>
   <data name="UpgradePlusContentDialog-Benefit1TextBlock.Text" xml:space="preserve">
     <value>Tukar peranti output untuk seluruh papan atau setiap bunyi.</value>
   </data>
