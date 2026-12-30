@@ -63,13 +63,6 @@ namespace UniversalSoundboard.Pages
             panel.ItemWidth = Math.Floor(width / Math.Max(1, (int)(width / MinTrackWidth)));
         }
 
-        // This page is only reached from the start page of the catalog.
-        private void Breadcrumb_ItemClicked(Microsoft.UI.Xaml.Controls.BreadcrumbBar sender,
-            Microsoft.UI.Xaml.Controls.BreadcrumbBarItemClickedEventArgs args)
-        {
-            if (args.Index == 0) MainPage.NavigateBack();
-        }
-
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
@@ -77,13 +70,10 @@ namespace UniversalSoundboard.Pages
             var packs = StarterPack.Create(FileManager.loader.GetString).AsEnumerable();
             if (PackAccess.TestsEnabled) packs = packs.Concat(StarterPack.Premium(FileManager.loader.GetString));
             pack = packs.Single(p => p.Id == (string)e.Parameter);
-            AmbientDescription.Visibility = pack.IsAmbient ? Visibility.Visible : Visibility.Collapsed;
-            FreeDescription.Visibility = pack.IsPremium || pack.IsAmbient ? Visibility.Collapsed : Visibility.Visible;
-            TestOffer.Visibility = pack.IsPremium ? Visibility.Visible : Visibility.Collapsed;
+            AccessStatus.Visibility = TestNote.Visibility = pack.IsPremium ? Visibility.Visible : Visibility.Collapsed;
             FileManager.itemViewHolder.UserPlanChanged += PlanChanged;
             FileManager.itemViewHolder.UserSyncFinished += PlanChanged;
             ImportProgress.Maximum = pack.Tracks.Count;
-            Breadcrumb.ItemsSource = new[] { FileManager.loader.GetString("PackBreadcrumb"), pack.Title };
             UpdateImportButton();
             PackLibrary.Track(pack, "Viewed");
         }
@@ -225,8 +215,7 @@ namespace UniversalSoundboard.Pages
             pendingTrack = track;
             failedTrack = null;
             foreach (var button in trackButtons) UpdateTrackButton(button);
-            TestOffer.IsHitTestVisible = false;
-            IgnorePlus.IsEnabled = ResetPurchase.IsEnabled = false;
+            TestBuy.IsEnabled = IgnorePlus.IsEnabled = ResetPurchase.IsEnabled = false;
             ImportButton.IsEnabled = false;
             Status.Visibility = Visibility.Collapsed;
             try
@@ -274,8 +263,7 @@ namespace UniversalSoundboard.Pages
                 pendingTrack = null;
                 if (!token.IsCancellationRequested)
                 {
-                    TestOffer.IsHitTestVisible = true;
-                    IgnorePlus.IsEnabled = ResetPurchase.IsEnabled = true;
+                    TestBuy.IsEnabled = IgnorePlus.IsEnabled = ResetPurchase.IsEnabled = true;
                     UpdateImportButton();
                 }
             }

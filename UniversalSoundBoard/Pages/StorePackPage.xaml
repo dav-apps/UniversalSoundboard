@@ -8,13 +8,7 @@
 
     <ScrollViewer Name="ContentRoot" Style="{StaticResource CustomScrollViewerStyle}" Margin="0,100,0,0">
         <StackPanel Padding="16,8,16,24" SizeChanged="Content_SizeChanged">
-            <winui:BreadcrumbBar Name="Breadcrumb" ItemClicked="Breadcrumb_ItemClicked">
-                <winui:BreadcrumbBar.Resources>
-                    <x:Double x:Key="BreadcrumbBarItemThemeFontSize">20</x:Double>
-                </winui:BreadcrumbBar.Resources>
-            </winui:BreadcrumbBar>
-
-            <Border Margin="0,12,0,0" Padding="16" CornerRadius="8" BorderThickness="1"
+            <Border Padding="16" CornerRadius="8" BorderThickness="1"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                 <!-- Content_SizeChanged moves the details below the cover when space is tight. -->
@@ -33,27 +27,21 @@
                         </Viewbox>
                     </Border>
                     <StackPanel Name="Details" VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind pack.Subtitle}" FontWeight="SemiBold" />
-                        <TextBlock Name="FreeDescription" x:Uid="PackDescription" MaxWidth="560" Margin="0,8,0,0"
-                            HorizontalAlignment="Left" TextWrapping="Wrap"
+                        <TextBlock Text="{x:Bind pack.Title}" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind pack.Subtitle}" Margin="0,4,0,0"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Name="AmbientDescription" x:Uid="AmbientDescription" MaxWidth="560" Margin="0,8,0,0"
-                            HorizontalAlignment="Left" Visibility="Collapsed" TextWrapping="Wrap"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <StackPanel Name="TestOffer" Visibility="Collapsed" Margin="0,8,0,0">
-                            <TextBlock x:Uid="PackTestExplanation" MaxWidth="560" HorizontalAlignment="Left" TextWrapping="Wrap"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <TextBlock Name="AccessStatus" Margin="0,12,0,0" TextWrapping="Wrap" FontWeight="SemiBold"
-                                AutomationProperties.LiveSetting="Polite" />
-                            <CheckBox Name="IgnorePlus" x:Uid="PackIgnorePlus" Margin="0,4,0,0" Visibility="Collapsed"
-                                Click="IgnorePlus_Click" />
-                            <Button Name="TestBuy" Margin="0,12,0,0" Click="TestBuy_Click" Style="{StaticResource AccentButtonStyle}" />
-                            <TextBlock x:Uid="PackTestTitle" Margin="0,8,0,0" FontSize="12"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <Button Name="ResetPurchase" x:Uid="PackReset" Margin="0,8,0,0" Click="ResetPurchase_Click" />
+                        <TextBlock Name="AccessStatus" Margin="0,12,0,0" Visibility="Collapsed" TextWrapping="Wrap"
+                            AutomationProperties.LiveSetting="Polite" />
+                        <CheckBox Name="IgnorePlus" x:Uid="PackIgnorePlus" Margin="0,4,0,0" Visibility="Collapsed"
+                            Click="IgnorePlus_Click" />
+                        <!-- Spacing would also be added for hidden buttons. -->
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                            <Button Name="TestBuy" Margin="0,0,8,0" Visibility="Collapsed" Click="TestBuy_Click" Style="{StaticResource AccentButtonStyle}" />
+                            <Button Name="ImportButton" Margin="0,0,8,0" Style="{StaticResource AccentButtonStyle}" Click="Import_Click" />
+                            <Button Name="ResetPurchase" x:Uid="PackReset" Visibility="Collapsed" Click="ResetPurchase_Click" />
                         </StackPanel>
-                        <Button Name="ImportButton" Margin="0,16,0,0" Style="{StaticResource AccentButtonStyle}"
-                            Click="Import_Click" />
+                        <TextBlock Name="TestNote" x:Uid="PackTestTitle" Margin="0,8,0,0" Visibility="Collapsed" FontSize="12"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <winui:ProgressBar Name="ImportProgress" Margin="0,12,0,0" Visibility="Collapsed" />
                         <TextBlock Name="Status" Margin="0,12,0,0" Visibility="Collapsed" TextWrapping="Wrap"
                             AutomationProperties.LiveSetting="Polite" />

@@ -1372,9 +1372,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="PackSubtitle" xml:space="preserve">
     <value>{0} Sounds · Kostenlos</value>
   </data>
-  <data name="PackDescription.Text" xml:space="preserve">
-    <value>Füge einzelne Sounds oder das ganze Pack zur Pack-Kategorie hinzu. Vorhandene Sounds behalten ihre bisherigen Kategorien. Über die Namen gelangst du zu den Quellen und Lizenzen auf Freesound.</value>
-  </data>
   <data name="SoundPageBy" xml:space="preserve">
     <value>Von {0}</value>
   </data>
@@ -1398,9 +1395,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   </data>
   <data name="SoundPagePosition" xml:space="preserve">
     <value>Position</value>
-  </data>
-  <data name="PackBreadcrumb" xml:space="preserve">
-    <value>Entdecken</value>
   </data>
   <data name="PackTracksHeading.Text" xml:space="preserve">
     <value>Sounds im Pack</value>
@@ -1599,9 +1593,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   </data>
   <data name="PackTestTitle.Text" xml:space="preserve">
     <value>Testmodus · Keine Bezahlung</value>
-  </data>
-  <data name="PackTestExplanation.Text" xml:space="preserve">
-    <value>Alle Hörproben sind kostenlos. Mit Plus oder nach einem Testkauf kannst du einzelne Sounds oder das ganze Pack hinzufügen. Der Testkauf gilt bis zum Neustart. Importierte Sounds bleiben im Soundboard.</value>
   </data>
   <data name="PackLocked" xml:space="preserve">
     <value>In Plus enthalten oder einzeln testen</value>
@@ -2220,9 +2211,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   </data>
   <data name="AmbientPlusSubtitle" xml:space="preserve">
     <value>{0} Loops · Plus</value>
-  </data>
-  <data name="AmbientDescription.Text" xml:space="preserve">
-    <value>Jeder Sound dauert fünf Minuten. Die Vorschau spielt die ersten 20 Sekunden. Mit Plus kannst du die Sounds nahtlos wiederholen. Über den Namen des Urhebers gelangst du zur Originalaufnahme auf Freesound (CC0).</value>
   </data>
   <data name="EffectAmbientField200270" xml:space="preserve">
     <value>Landregen</value>

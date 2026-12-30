@@ -66,7 +66,6 @@ namespace UniversalSoundboard.Pages
             AutomationProperties.SetName(MoreButton, more);
             ToolTipService.SetToolTip(MoreButton, more);
             AutomationProperties.SetName(PositionSlider, FileManager.loader.GetString("SoundPagePosition"));
-            CatalogLink.Content = FileManager.loader.GetString("PackBreadcrumb");
             AddedText.Text = FileManager.loader.GetString("CatalogAdded");
             UpdatePlayPauseButtonUI();
         }
@@ -140,12 +139,6 @@ namespace UniversalSoundboard.Pages
             Grid.SetColumnSpan(TagsSection, columns ? 1 : 2);
         }
 
-        private void CatalogLink_Click(object sender, RoutedEventArgs e)
-        {
-            if (Frame.BackStack.LastOrDefault()?.SourcePageType == typeof(StorePage)) MainPage.NavigateBack();
-            else MainPage.NavigateToPage(typeof(StorePage));
-        }
-
         private async void ItemViewHolder_SoundPromotionStarted(object sender, EventArgs e)
         {
             var token = lifetime.Token;
@@ -186,7 +179,7 @@ namespace UniversalSoundboard.Pages
             ArrangeSections();
 
             SoundSkeleton.IsLoading = false;
-            SoundHeader.Visibility = SoundCard.Visibility = Visibility.Visible;
+            TitleText.Visibility = SoundCard.Visibility = Visibility.Visible;
         }
 
         private void ShowCreator()

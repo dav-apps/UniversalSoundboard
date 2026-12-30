@@ -91,20 +91,8 @@
                     </StackPanel>
                 </components:Skeleton>
 
-                <!-- Looks like the BreadcrumbBar on StorePackPage, which cuts off long titles. -->
-                <Grid Name="SoundHeader" Visibility="Collapsed">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <HyperlinkButton Name="CatalogLink" Padding="1,3" FontSize="20" VerticalAlignment="Top"
-                        Foreground="{ThemeResource TextFillColorPrimaryBrush}" Click="CatalogLink_Click" />
-                    <FontIcon Grid.Column="1" Glyph="&#xE76C;" FontSize="12" Margin="4,12,4,0" VerticalAlignment="Top"
-                        FontFamily="{StaticResource FluentIconsFontFamily}" />
-                    <TextBlock Name="TitleText" Grid.Column="2" Margin="1,3" FontSize="20" TextWrapping="Wrap"
-                        AutomationProperties.HeadingLevel="Level1" />
-                </Grid>
+                <TextBlock Name="TitleText" Visibility="Collapsed" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap"
+                    AutomationProperties.HeadingLevel="Level1" />
 
                 <Border Name="SoundCard" Visibility="Collapsed" Margin="0,12,0,0" Padding="16" CornerRadius="8" BorderThickness="1"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"

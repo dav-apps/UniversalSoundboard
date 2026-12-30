@@ -1374,9 +1374,6 @@ This may take some time, depending on how large the import file is.</value>
   <data name="PackSubtitle" xml:space="preserve">
     <value>{0} sounds · Free</value>
   </data>
-  <data name="PackDescription.Text" xml:space="preserve">
-    <value>Add individual sounds or the entire pack to its category. Existing sounds keep their other categories. Select a creator’s name for the source and license on Freesound.</value>
-  </data>
   <data name="SoundPageBy" xml:space="preserve">
     <value>By {0}</value>
   </data>
@@ -1400,9 +1397,6 @@ This may take some time, depending on how large the import file is.</value>
   </data>
   <data name="SoundPagePosition" xml:space="preserve">
     <value>Position</value>
-  </data>
-  <data name="PackBreadcrumb" xml:space="preserve">
-    <value>Discover</value>
   </data>
   <data name="PackTracksHeading.Text" xml:space="preserve">
     <value>Sounds in this pack</value>
@@ -1601,9 +1595,6 @@ This may take some time, depending on how large the import file is.</value>
   </data>
   <data name="PackTestTitle.Text" xml:space="preserve">
     <value>Test mode · No payment</value>
-  </data>
-  <data name="PackTestExplanation.Text" xml:space="preserve">
-    <value>All previews are free. With Plus or a test purchase, you can add individual sounds or the entire pack. A test purchase lasts until the app restarts. Imported sounds stay on your board.</value>
   </data>
   <data name="PackLocked" xml:space="preserve">
     <value>Included with Plus or available for individual testing</value>
@@ -2222,9 +2213,6 @@ This may take some time, depending on how large the import file is.</value>
   </data>
   <data name="AmbientPlusSubtitle" xml:space="preserve">
     <value>{0} loops · Plus</value>
-  </data>
-  <data name="AmbientDescription.Text" xml:space="preserve">
-    <value>Each sound lasts five minutes. Previews play the first 20 seconds. Plus lets you loop these sounds seamlessly. Select a creator’s name to open the original recording on Freesound (CC0).</value>
   </data>
   <data name="EffectAmbientField200270" xml:space="preserve">
     <value>Rain in the countryside</value>
