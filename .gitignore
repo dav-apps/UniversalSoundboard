@@ -249,3 +249,7 @@ UniversalSoundBoard/Strings/Env.cs
 
 # Local diagnostic exports and API credentials
 .review/
+
+# Local output and temporary files
+/output/
+/tmp/
