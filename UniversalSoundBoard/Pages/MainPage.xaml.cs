@@ -76,6 +76,9 @@ namespace UniversalSoundboard.Pages
             InitSentry();
 
             RootGrid.DataContext = FileManager.itemViewHolder;
+            string storeTitle = FileManager.loader.GetString("Store-Title");
+            Windows.UI.Xaml.Automation.AutomationProperties.SetName(StoreBackButton, storeTitle);
+            ToolTipService.SetToolTip(StoreBackButton, storeTitle);
             dispatcher = CoreWindow.GetForCurrentThread().Dispatcher;
 
             SystemNavigationManager.GetForCurrentView().BackRequested += MainPage_BackRequested;
@@ -170,6 +173,10 @@ namespace UniversalSoundboard.Pages
                 // These pages do not belong to the results of a search
                 if (page == typeof(StorePage) || page == typeof(AccountPage) || page == typeof(SettingsPage))
                     FileManager.itemViewHolder.SearchQuery = "";
+
+                StoreBackButton.Visibility = page == typeof(StorePackPage) || page == typeof(StoreSoundPage)
+                    ? Visibility.Visible : Visibility.Collapsed;
+                UpdateTitleWidth();
             }
 
             switch (e.PropertyName)
@@ -534,6 +541,8 @@ namespace UniversalSoundboard.Pages
         private void UpdateTitleWidth()
         {
             double newTitleWidth = TitleRelativePanel.ActualWidth - TitleButtonStackPanel.ActualWidth - 10;
+            if (StoreBackButton.Visibility == Visibility.Visible)
+                newTitleWidth -= StoreBackButton.Width + StoreBackButton.Margin.Left + StoreBackButton.Margin.Right;
             if (newTitleWidth <= 0) return;
 
             TitleTextBlock.MaxWidth = newTitleWidth;
@@ -845,6 +854,21 @@ namespace UniversalSoundboard.Pages
         {
             contentFrame.GoBack();
             FileManager.itemViewHolder.Page = contentFrame.CurrentSourcePageType;
+        }
+
+        private void StoreBackButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Skip the pages in between, for example when a similar sound was opened from another sound
+            if (contentFrame.BackStack.Any(entry => entry.SourcePageType == typeof(StorePage)))
+            {
+                while (contentFrame.BackStack.Last().SourcePageType != typeof(StorePage))
+                    contentFrame.BackStack.RemoveAt(contentFrame.BackStackDepth - 1);
+
+                NavigateBack();
+            }
+
+            FileManager.NavigateToStorePage();
+            SideBar.SelectedItem = StoreMenuItem;
         }
         #endregion
 

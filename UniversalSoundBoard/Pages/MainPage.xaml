@@ -162,11 +162,22 @@
                                 RelativePanel.AlignVerticalCenterWithPanel="True"
                                 SizeChanged="TitleRelativePanel_SizeChanged">
 
+                                <Button
+                                    Name="StoreBackButton"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    Content="&#xE72B;"
+                                    FontSize="15"
+                                    Margin="0,0,12,0"
+                                    Visibility="Collapsed"
+                                    RelativePanel.AlignVerticalCenterWithPanel="True"
+                                    RelativePanel.AlignLeftWithPanel="True"
+                                    Click="StoreBackButton_Click" />
+
                                 <TextBlock
                                     Name="TitleTextBlock"
                                     Style="{StaticResource TitleTextBlockStyle}"
                                     RelativePanel.AlignVerticalCenterWithPanel="True"
-                                    RelativePanel.AlignLeftWithPanel="True"
+                                    RelativePanel.RightOf="StoreBackButton"
                                     Text="{Binding Title}"
                                     Margin="0,0,10,0">
                                     
