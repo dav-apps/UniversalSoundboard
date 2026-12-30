@@ -135,6 +135,12 @@
                 </Setter>
             </Style>
 
+            <Style x:Key="TagItemContainerStyle" TargetType="GridViewItem" BasedOn="{StaticResource CardItemContainerStyle}">
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="CornerRadius" Value="4" />
+            </Style>
+
             <Style x:Key="CustomPivotStyle" TargetType="Pivot">
                 <Setter Property="Margin" Value="0"/>
                 <Setter Property="Padding" Value="0"/>

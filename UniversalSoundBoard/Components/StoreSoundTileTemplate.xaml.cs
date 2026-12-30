@@ -7,7 +7,6 @@ using UniversalSoundboard.DataAccess;
 using UniversalSoundboard.Dialogs;
 using UniversalSoundboard.Models;
 using Windows.Media.Playback;
-using Windows.UI.ViewManagement;
 using Windows.UI.Xaml.Automation;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -53,7 +52,7 @@ namespace UniversalSoundboard.Components
                 DurationText.ClearValue(TextBlock.FontWeightProperty);
                 DurationText.Style = (Style)Resources["CardDurationStyle"];
                 HoverVeil.Visibility = Visibility.Visible;
-                PointerEntered += (_, _) => SetHover(true);
+                PointerEntered += (_, _) => Common.HoverVeil.Show(HoverVeil, true);
                 PointerExited += Card_PointerLeft;
                 PointerCanceled += Card_PointerLeft;
             }
@@ -78,15 +77,7 @@ namespace UniversalSoundboard.Components
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
             => CatalogLibrary.Changed -= OnLibraryChanged;
 
-        private void Card_PointerLeft(object sender, PointerRoutedEventArgs e) => SetHover(false);
-
-        private void SetHover(bool hover)
-        {
-            // Follows the animation setting of Windows.
-            HoverVeil.OpacityTransition = new UISettings().AnimationsEnabled
-                ? new ScalarTransition { Duration = TimeSpan.FromMilliseconds(200) } : null;
-            HoverVeil.Opacity = hover ? 1 : 0;
-        }
+        private void Card_PointerLeft(object sender, PointerRoutedEventArgs e) => Common.HoverVeil.Show(HoverVeil, false);
 
         public void ShowProgress(MediaPlaybackSession session)
         {

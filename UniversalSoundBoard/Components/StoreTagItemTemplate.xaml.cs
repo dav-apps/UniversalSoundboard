@@ -1,5 +1,6 @@
 ﻿using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
 
 namespace UniversalSoundboard.Components
 {
@@ -19,5 +20,11 @@ namespace UniversalSoundboard.Components
             Tag = DataContext as string;
             Bindings.Update();
         }
+
+        private void Tag_PointerEntered(object sender, PointerRoutedEventArgs e) =>
+            Common.HoverVeil.Show(HoverVeil, true);
+
+        private void Tag_PointerLeft(object sender, PointerRoutedEventArgs e) =>
+            Common.HoverVeil.Show(HoverVeil, false);
     }
 }

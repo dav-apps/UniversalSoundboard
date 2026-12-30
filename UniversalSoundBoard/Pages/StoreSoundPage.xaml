@@ -278,6 +278,7 @@
                 <GridView
                     Name="TagsGridView"
                     ItemTemplate="{StaticResource StoreTagItemTemplate}"
+                    ItemContainerStyle="{StaticResource TagItemContainerStyle}"
                     ItemsSource="{x:Bind soundItem.Tags}"
                     SelectionMode="None"
                     IsItemClickEnabled="True"

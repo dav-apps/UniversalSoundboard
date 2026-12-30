@@ -228,6 +228,7 @@
       <DependentUpon>SoundTileTemplate.xaml</DependentUpon>
     </Compile>
     <Compile Include="Common\ItemViewHolder.cs" />
+    <Compile Include="Common\HoverVeil.cs" />
     <Compile Include="Components\VolumeControl.xaml.cs">
       <DependentUpon>VolumeControl.xaml</DependentUpon>
     </Compile>

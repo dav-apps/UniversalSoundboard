@@ -151,22 +151,25 @@
                         IsActive="True" />
                 </RelativePanel>
 
+                <!-- Shows three rows of tags. -->
                 <GridView
                     Name="TagsGridView"
+                    Margin="0,0,-8,0"
+                    Padding="0"
                     ItemTemplate="{StaticResource StoreTagItemTemplate}"
+                    ItemContainerStyle="{StaticResource TagItemContainerStyle}"
                     ItemsSource="{x:Bind tags}"
                     Visibility="{x:Bind tagsLoading, Converter={StaticResource BooleanToInvertedVisibilityConverter}}"
                     SelectionMode="None"
-                    Height="150"
+                    MaxHeight="112"
                     ScrollViewer.VerticalScrollBarVisibility="Disabled"
                     animations:ItemsReorderAnimation.Duration="0:0:0.15"
                     IsItemClickEnabled="True"
-                    HorizontalAlignment="Left"
                     ItemClick="TagsGridView_ItemClick">
 
                     <GridView.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <controls:WrapPanel Name="TagsWrapPanel" MaxWidth="800" />
+                            <controls:WrapPanel Name="TagsWrapPanel" />
                         </ItemsPanelTemplate>
                     </GridView.ItemsPanel>
                 </GridView>

@@ -9,7 +9,12 @@
     d:DesignWidth="400"
     DataContextChanged="UserControl_DataContextChanged">
 
-    <Grid Padding="8,0,8,0">
-        <TextBlock Text="{x:Bind Tag}" />
+    <Grid Height="32" CornerRadius="4" BorderThickness="1"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        PointerEntered="Tag_PointerEntered" PointerExited="Tag_PointerLeft" PointerCanceled="Tag_PointerLeft">
+        <TextBlock Text="{x:Bind Tag}" Margin="12,0" VerticalAlignment="Center" />
+        <Border Name="HoverVeil" CornerRadius="4" Opacity="0" IsHitTestVisible="False"
+            Background="{ThemeResource SubtleFillColorSecondaryBrush}" />
     </Grid>
 </UserControl>
