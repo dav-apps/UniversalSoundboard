@@ -180,7 +180,6 @@ namespace UniversalSoundboard.Components
             {
                 Play?.Invoke(this, EventArgs.Empty);
 
-                CatalogLibrary.RecordPreview(SoundItem.Uuid);
                 SentrySdk.CaptureMessage("StoreSoundTileTemplate-Play");
             }
 

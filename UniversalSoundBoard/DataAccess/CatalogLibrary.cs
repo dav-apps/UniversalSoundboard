@@ -13,34 +13,12 @@ namespace UniversalSoundboard.DataAccess
 {
     internal static class CatalogLibrary
     {
-        private static readonly ApplicationDataContainer History =
-            ApplicationData.Current.LocalSettings.CreateContainer("CatalogHistory", ApplicationDataCreateDisposition.Always);
         private static readonly HashSet<string> Pending = new();
         public static event EventHandler Changed;
 
         public static bool IsPending(SoundResponse item) => Pending.Contains(item.Source ?? item.Uuid);
         public static bool Contains(SoundResponse item) =>
             FileManager.itemViewHolder.AllSounds.Any(s => s.Source == (item.Source ?? item.Uuid));
-
-        public static void RecordPreview(string id)
-        {
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            History.Values.TryGetValue(id, out object previous);
-            History.Values[id] = string.Join(",", Catalog.Starts(previous as string, now).Prepend(now));
-        }
-
-        public static string[] PreviewIds(bool byFrequency)
-        {
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            var history = History.Values.Select(pair =>
-                (Id: pair.Key, Times: Catalog.Starts(pair.Value as string, now))).ToList();
-            foreach (var entry in history.Where(entry => entry.Times.Length == 0))
-                History.Values.Remove(entry.Id);
-            return history.Where(entry => entry.Times.Length > 0)
-                .OrderByDescending(entry => byFrequency ? entry.Times.Length : 0)
-                .ThenByDescending(entry => entry.Times[0])
-                .Take(10).Select(entry => entry.Id).ToArray();
-        }
 
         public static async Task UndoAsync(Sound sound)
         {

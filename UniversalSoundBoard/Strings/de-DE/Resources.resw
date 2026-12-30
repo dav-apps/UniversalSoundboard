@@ -1348,12 +1348,6 @@ Dies kann einige Zeit dauern, je nachdem wie groß das zu importierende Soundboa
   <data name="PreviewSeamless" xml:space="preserve">
     <value>Nahtlos</value>
   </data>
-  <data name="CatalogRecent.Content" xml:space="preserve">
-    <value>Zuletzt angehört</value>
-  </data>
-  <data name="CatalogWeek.Content" xml:space="preserve">
-    <value>Meine Top 10 der letzten 7 Tage</value>
-  </data>
   <data name="CatalogAdded" xml:space="preserve">
     <value>Im Soundboard</value>
   </data>

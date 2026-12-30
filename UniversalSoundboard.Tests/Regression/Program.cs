@@ -18,8 +18,6 @@ Check(Catalog.Suggestions("  appla ", new[] { "crowd applause", "Applause", "app
     .SequenceEqual(new[] { "Applaus", "Applause", "crowd applause" }),
     "catalog suggestions prefer prefixes and ignore duplicate casing");
 Check(Catalog.Suggestions(" ", Array.Empty<string>()).Length == 0, "blank catalog query");
-Check(Catalog.Starts("1000001,1000000,invalid,395201,395200", 1000000)
-    .SequenceEqual(new long[] { 1000000, 395201 }), "catalog ignores expired, invalid and future starts");
 
 using (var wav = new MemoryStream())
 {

@@ -48,11 +48,5 @@ namespace UniversalSoundboard.Common
                 .OrderByDescending(tag => tag.StartsWith(query, StringComparison.OrdinalIgnoreCase))
                 .ThenBy(tag => tag.Length).Take(8).ToArray();
         }
-
-        // Keep only starts in the rolling seven-day window, newest first.
-        public static long[] Starts(string value, long now) =>
-            (value ?? "").Split(',').Select(s => long.TryParse(s, out long time) ? time : 0)
-                .Where(time => time > now - 7 * 86400 && time <= now && time > 0)
-                .Take(256).ToArray();
     }
 }

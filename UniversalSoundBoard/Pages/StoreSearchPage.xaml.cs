@@ -19,8 +19,6 @@ using Windows.UI.Xaml.Navigation;
 
 namespace UniversalSoundboard.Pages
 {
-    internal enum CatalogView { Recent, Week }
-
     public sealed partial class StoreSearchPage : Page
     {
         const int itemsPerPage = 15;
@@ -35,8 +33,6 @@ namespace UniversalSoundboard.Pages
         bool loadFailed;
         string retryQuery;
         string activeQuery;
-        CatalogView? personalView;
-        string[] personalIds;
         bool retryNextPage;
 
         public StoreSearchPage()
@@ -56,7 +52,7 @@ namespace UniversalSoundboard.Pages
         {
             SetThemeColors();
 
-            if (personalView == null && SearchAutoSuggestBox.Text.Length == 0)
+            if (SearchAutoSuggestBox.Text.Length == 0)
             {
                 // Focus on the search input
                 SearchAutoSuggestBox.Focus(FocusState.Programmatic);
@@ -66,16 +62,6 @@ namespace UniversalSoundboard.Pages
         protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
-
-            if (e.Parameter is CatalogView view)
-            {
-                personalView = view;
-                ResultHeading.Text = FileManager.loader.GetString("Catalog" + view + "/Content");
-                personalIds = CatalogLibrary.PreviewIds(view == CatalogView.Week);
-                SentrySdk.CaptureMessage("Catalog-View-" + view);
-                await LoadSounds("");
-                return;
-            }
 
             string searchText = e.Parameter as string;
 
@@ -111,7 +97,7 @@ namespace UniversalSoundboard.Pages
         {
             if (args.Reason != AutoSuggestionBoxTextChangeReason.UserInput) return;
             sender.ItemsSource = Catalog.Suggestions(sender.Text, FileManager.itemViewHolder.Tags);
-            if (string.IsNullOrWhiteSpace(sender.Text) && personalView == null)
+            if (string.IsNullOrWhiteSpace(sender.Text))
             {
                 requestVersion++;
                 sounds.Clear();
@@ -125,7 +111,6 @@ namespace UniversalSoundboard.Pages
         {
             string query = (args.ChosenSuggestion as string ?? args.QueryText).Trim();
             if (query.Length == 0) return;
-            personalView = null;
             ResultHeading.Text = "";
             await LoadSounds(query);
         }
@@ -195,8 +180,7 @@ namespace UniversalSoundboard.Pages
                 sounds.Clear();
                 activeQuery = queryText;
             }
-            if (personalView == null)
-                SentrySdk.CaptureMessage(nextPage ? "StoreSearchPage-LoadMoreButton-Click" : "StoreSearchPage-Search");
+            SentrySdk.CaptureMessage(nextPage ? "StoreSearchPage-LoadMoreButton-Click" : "StoreSearchPage-Search");
 
             isLoading = true;
             loadMoreButtonVisible = false;
@@ -205,20 +189,6 @@ namespace UniversalSoundboard.Pages
 
             try
             {
-                if (personalView != null)
-                {
-                    int offset = page * itemsPerPage;
-                    var items = await Task.WhenAll(personalIds.Skip(offset).Take(itemsPerPage)
-                        .Select(id => ApiManager.RetrieveSound(id)));
-                    if (version != requestVersion) return;
-                    foreach (var item in items)
-                        if (item?.AudioFileUrl != null) sounds.Add(item);
-                    currentPage = page;
-                    loadMoreButtonVisible = offset + items.Length < personalIds.Length;
-                    noResultsTextVisible = sounds.Count == 0 && !loadMoreButtonVisible;
-                    return;
-                }
-
                 var response = await ApiManager.ListSounds(query: queryText,
                     limit: itemsPerPage, offset: page * itemsPerPage);
 

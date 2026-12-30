@@ -156,7 +156,6 @@ namespace UniversalSoundboard.Pages
             else
             {
                 mediaPlayer.Play();
-                CatalogLibrary.RecordPreview(soundItem.Uuid);
                 SentrySdk.CaptureMessage("Catalog-DetailPreview");
             }
 

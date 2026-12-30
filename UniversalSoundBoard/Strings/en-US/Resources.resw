@@ -1350,12 +1350,6 @@ This may take some time, depending on how large the import file is.</value>
   <data name="PreviewSeamless" xml:space="preserve">
     <value>Seamless</value>
   </data>
-  <data name="CatalogRecent.Content" xml:space="preserve">
-    <value>Recently played</value>
-  </data>
-  <data name="CatalogWeek.Content" xml:space="preserve">
-    <value>My top 10 over the last 7 days</value>
-  </data>
   <data name="CatalogAdded" xml:space="preserve">
     <value>Already in soundboard</value>
   </data>

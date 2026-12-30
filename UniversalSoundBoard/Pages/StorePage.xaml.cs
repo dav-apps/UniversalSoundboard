@@ -223,24 +223,6 @@ namespace UniversalSoundboard.Pages
             );
         }
 
-        private void CatalogSearch_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
-        {
-            if (args.Reason == AutoSuggestionBoxTextChangeReason.UserInput)
-                sender.ItemsSource = Catalog.Suggestions(sender.Text, FileManager.itemViewHolder.Tags);
-        }
-
-        private void CatalogSearch_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
-        {
-            string query = (args.ChosenSuggestion as string ?? args.QueryText).Trim();
-            if (query.Length > 0) MainPage.NavigateToPage(typeof(StoreSearchPage), query);
-        }
-
-        private void Recent_Click(object sender, RoutedEventArgs e)
-            => MainPage.NavigateToPage(typeof(StoreSearchPage), CatalogView.Recent);
-
-        private void Week_Click(object sender, RoutedEventArgs e)
-            => MainPage.NavigateToPage(typeof(StoreSearchPage), CatalogView.Week);
-
         private void TagsGridView_ItemClick(object sender, ItemClickEventArgs e)
         {
             SentrySdk.CaptureMessage("StorePage-TagsGridView-ItemClick", scope =>

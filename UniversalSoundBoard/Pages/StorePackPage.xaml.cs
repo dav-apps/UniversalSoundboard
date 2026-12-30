@@ -327,7 +327,6 @@ namespace UniversalSoundboard.Pages
                 activeProgress.Value = 0;
                 activeProgress.Visibility = Visibility.Visible;
                 progressTimer.Start();
-                if (track.LocalFileName == null) CatalogLibrary.RecordPreview(track.Id);
                 PackLibrary.Track(pack, "Preview");
             }
             catch (Exception ex)
