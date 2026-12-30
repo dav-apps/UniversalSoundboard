@@ -599,10 +599,23 @@ namespace UniversalSoundboard.Pages
 
         private void CatalogResults_TotalChanged(object sender, EventArgs e) => UpdateSearchSections();
 
+        private async void UpdateSkeleton()
+        {
+            bool IsLoading() => FileManager.itemViewHolder.AppState == AppState.Loading && searchText.Length == 0;
+
+            // Once the sounds are in memory, switching the category is usually too fast for a placeholder, which would only flash
+            if (IsLoading() && FileManager.itemViewHolder.AllSounds.Count > 0)
+                await Task.Delay(200);
+
+            SoundsSkeleton.IsLoading = IsLoading();
+        }
+
         private void UpdateMessagesVisibilities()
         {
             soundsVisibility = FileManager.itemViewHolder.AppState == AppState.Normal && searchText.Length == 0
                 ? Visibility.Visible : Visibility.Collapsed;
+
+            UpdateSkeleton();
 
             startMessageVisibility = (
                     searchText.Length == 0
@@ -827,14 +840,21 @@ namespace UniversalSoundboard.Pages
             soundsPivotSelected = pivot.SelectedIndex == 0;
         }
 
+        /// <summary>The width of a sound tile, so that the tiles fill the row of a list with the given width.</summary>
+        internal static double GetSoundTileWidth(double listWidth)
+        {
+            double desiredWidth = 200;
+            double innerWidth = listWidth - 10;  // Left margin = 10, right margin = (innerWidth - (columns * [sound tile margin])) / columns
+            int columns = Math.Max(1, Convert.ToInt32(innerWidth / desiredWidth));
+
+            return (innerWidth - (columns * 10)) / columns;
+        }
+
         private void SoundGridView_SizeChanged(object sender, SizeChangedEventArgs e)
         {
             GridView gridView = (GridView)sender;
-            double desiredWidth = 200;
-            double innerWidth = gridView.ActualWidth - 10;  // Left margin = 10, right margin = (innerWidth - (columns * [sound tile margin])) / columns
-            int columns = Convert.ToInt32(innerWidth / desiredWidth);
 
-            FileManager.itemViewHolder.SoundTileWidth = (innerWidth - (columns * 10)) / columns;
+            FileManager.itemViewHolder.SoundTileWidth = GetSoundTileWidth(gridView.ActualWidth);
             FileManager.itemViewHolder.TriggerSoundTileSizeChangedEvent(gridView, e);
         }
 

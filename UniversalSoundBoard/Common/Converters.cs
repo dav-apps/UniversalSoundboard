@@ -273,19 +273,6 @@ namespace UniversalSoundboard.Converters
         }
     }
 
-    public partial class AppStateLoadingConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, string language)
-        {
-            return FileManager.itemViewHolder.AppState == AppState.Loading;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, string language)
-        {
-            return null;
-        }
-    }
-
     public partial class MediaElementSliderTooltipConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, string language)

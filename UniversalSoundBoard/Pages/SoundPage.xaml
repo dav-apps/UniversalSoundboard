@@ -6,7 +6,6 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:animations="using:CommunityToolkit.WinUI.Animations"
     xmlns:controls="using:Microsoft.Toolkit.Uwp.UI.Controls"
-    xmlns:winui="using:Microsoft.UI.Xaml.Controls"
     xmlns:davClassLibrary="using:davClassLibrary"
     xmlns:converters="using:UniversalSoundboard.Converters"
     xmlns:components="using:UniversalSoundboard.Components"
@@ -21,7 +20,6 @@
         <converters:BooleanToInvertedVisibilityConverter x:Name="BooleanToInvertedVisibilityConverter" />
         <converters:BooleanToSelectionMode x:Name="BooleanToSelectionMode" />
         <converters:LogoImageSourceConverter x:Name="LogoImageSourceConverter" />
-        <converters:AppStateLoadingConverter x:Name="AppStateLoadingConverter" />
 
         <!-- DataTemplates -->
         <DataTemplate x:Key="SoundGridViewItemTemplate" x:DataType="models:Sound">
@@ -276,18 +274,7 @@
                 <ColumnDefinition Width="*" x:Name="PlayingSoundsBarColDef" />
             </Grid.ColumnDefinitions>
 
-            <RelativePanel
-                Grid.Row="0"
-                Grid.Column="0"
-                Visibility="{Binding AppState, Converter={StaticResource AppStateLoadingConverter}}">
-
-                <winui:ProgressRing
-                    RelativePanel.AlignHorizontalCenterWithPanel="True"
-                    RelativePanel.AlignVerticalCenterWithPanel="True"
-                    Height="40"
-                    Width="40"
-                    IsActive="True" />
-            </RelativePanel>
+            <components:SkeletonSounds x:Name="SoundsSkeleton" Grid.Row="0" Grid.Column="0" />
 
             <ScrollViewer
                 Name="StartMessageScrollViewer"

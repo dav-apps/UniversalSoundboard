@@ -62,6 +62,9 @@
     <Compile Include="Components\SkeletonCards.xaml.cs">
       <DependentUpon>SkeletonCards.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Components\SkeletonSounds.xaml.cs">
+      <DependentUpon>SkeletonSounds.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Components\SkeletonTags.xaml.cs">
       <DependentUpon>SkeletonTags.xaml</DependentUpon>
     </Compile>
@@ -427,6 +430,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Components\SkeletonCards.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Components\SkeletonSounds.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

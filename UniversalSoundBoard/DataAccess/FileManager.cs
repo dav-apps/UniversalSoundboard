@@ -785,7 +785,7 @@ namespace UniversalSoundboard.DataAccess
             itemViewHolder.Sounds.Clear();
             itemViewHolder.FavouriteSounds.Clear();
 
-            // Hide the progress ring
+            // Hide the skeletons
             if (itemViewHolder.AppState == AppState.Loading)
                 itemViewHolder.AppState = itemViewHolder.AllSounds.Count == 0 ? AppState.Empty : AppState.Normal;
 
