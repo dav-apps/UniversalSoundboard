@@ -19,6 +19,7 @@ namespace UniversalSoundboard.Components
         private const double MinCardWidth = 170;
         private const float CardHoverScale = 1.02f;
         private const float IconHoverScale = 1.08f;
+        private static readonly TimeSpan HoverDuration = TimeSpan.FromMilliseconds(200);
 
         private readonly UISettings uiSettings = new();
 
@@ -68,23 +69,30 @@ namespace UniversalSoundboard.Components
             panel.ItemWidth = Math.Floor(width / columns);
         }
 
-        private void Card_PointerEntered(object sender, PointerRoutedEventArgs e)
-        {
-            // Follows the animation setting of Windows.
-            if (uiSettings.AnimationsEnabled) SetHover((FrameworkElement)sender, true);
-        }
+        private void Card_PointerEntered(object sender, PointerRoutedEventArgs e) =>
+            SetHover((FrameworkElement)sender, true);
 
         private void Card_PointerExited(object sender, PointerRoutedEventArgs e) =>
             SetHover((FrameworkElement)sender, false);
 
         private void SetHover(FrameworkElement card, bool hover)
         {
-            // Scale the item container, so that its own hover background grows with the card.
-            if (PackList.ContainerFromItem(card.DataContext) is not GridViewItem item) return;
-            item.ScaleTransition ??= new Vector3Transition { Duration = TimeSpan.FromMilliseconds(200) };
-            item.CenterPoint = new Vector3((float)item.ActualWidth / 2, (float)item.ActualHeight / 2, 0);
-            item.Scale = new Vector3(hover ? CardHoverScale : 1);
-            ((UIElement)card.FindName("CoverIcon")).Scale = new Vector3(hover ? IconHoverScale : 1);
+            // Without animations in Windows, only the veil appears, and it does so at once.
+            bool animate = uiSettings.AnimationsEnabled;
+            var veil = (UIElement)card.FindName("HoverVeil");
+            veil.OpacityTransition = animate ? new ScalarTransition { Duration = HoverDuration } : null;
+            veil.Opacity = hover ? 1 : 0;
+
+            bool grow = hover && animate;
+            card.CenterPoint = new Vector3((float)card.ActualWidth / 2, (float)card.ActualHeight / 2, 0);
+            SetScale(card, grow ? CardHoverScale : 1, animate);
+            SetScale((UIElement)card.FindName("CoverIcon"), grow ? IconHoverScale : 1, animate);
+        }
+
+        private static void SetScale(UIElement element, float scale, bool animate)
+        {
+            element.ScaleTransition = animate ? new Vector3Transition { Duration = HoverDuration } : null;
+            element.Scale = new Vector3(scale);
         }
 
         private void PackList_ItemClick(object sender, ItemClickEventArgs e) =>

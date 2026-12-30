@@ -7,33 +7,33 @@
 
     <UserControl.Resources>
         <DataTemplate x:Key="PackCard" x:DataType="models:StarterPack">
-            <Border Padding="8" CornerRadius="8" BorderThickness="1"
-                PointerEntered="Card_PointerEntered" PointerExited="Card_PointerExited"
-                PointerCanceled="Card_PointerExited"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
-                <StackPanel Spacing="8">
-                    <Border Height="64" CornerRadius="4" Background="{x:Bind components:PackGrid.CoverBrush(Id)}">
-                        <Viewbox x:Name="CoverIcon" Width="32" Height="32" CenterPoint="16,16,0"
-                            HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <Viewbox.ScaleTransition>
-                                <Vector3Transition Duration="0:0:0.2" />
-                            </Viewbox.ScaleTransition>
-                            <ContentPresenter Content="{x:Bind Icon, Converter={StaticResource CategoryIconConverter}}" />
-                        </Viewbox>
-                    </Border>
-                    <StackPanel Margin="4,0,4,2">
-                        <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                            ToolTipService.ToolTip="{x:Bind Title}" />
-                        <TextBlock Text="{x:Bind Subtitle}" FontSize="12" TextTrimming="CharacterEllipsis"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Text="{x:Bind components:PackGrid.Samples(Tracks)}" Margin="0,8,0,0"
-                            FontSize="12" TextTrimming="CharacterEllipsis"
-                            ToolTipService.ToolTip="{x:Bind components:PackGrid.Samples(Tracks)}"
-                            Visibility="{x:Bind IsPremium}" />
+            <Grid PointerEntered="Card_PointerEntered" PointerExited="Card_PointerExited"
+                PointerCanceled="Card_PointerExited">
+                <Border Padding="8" CornerRadius="8" BorderThickness="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                    <StackPanel Spacing="8">
+                        <Border Height="80" CornerRadius="4" Background="{x:Bind components:PackGrid.CoverBrush(Id)}">
+                            <Viewbox x:Name="CoverIcon" Width="32" Height="32" CenterPoint="16,16,0"
+                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter Content="{x:Bind Icon, Converter={StaticResource CategoryIconConverter}}" />
+                            </Viewbox>
+                        </Border>
+                        <StackPanel Margin="4,0,4,2">
+                            <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                ToolTipService.ToolTip="{x:Bind Title}" />
+                            <TextBlock Text="{x:Bind Subtitle}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Text="{x:Bind components:PackGrid.Samples(Tracks)}" Margin="0,8,0,0"
+                                FontSize="12" TextTrimming="CharacterEllipsis"
+                                ToolTipService.ToolTip="{x:Bind components:PackGrid.Samples(Tracks)}"
+                                Visibility="{x:Bind IsPremium}" />
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
-            </Border>
+                </Border>
+                <Border x:Name="HoverVeil" CornerRadius="8" Opacity="0" IsHitTestVisible="False"
+                    Background="{ThemeResource SubtleFillColorSecondaryBrush}" />
+            </Grid>
         </DataTemplate>
     </UserControl.Resources>
 
@@ -48,6 +48,16 @@
                 <Setter Property="CornerRadius" Value="8" />
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                 <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <!-- The default template switches its hover colors without a transition. -->
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GridViewItem">
+                            <ContentPresenter
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
             </Style>
         </GridView.ItemContainerStyle>
         <GridView.ItemsPanel>
