@@ -606,6 +606,12 @@ Bu işlem dosyanın boyutuna göre biraz sürebilir.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Dosyalar indiriliyor…</value>
   </data>
+  <data name="Account-PlusActive" xml:space="preserve">
+    <value>{0} etkin</value>
+  </data>
+  <data name="Account-PlusActiveTextBlock.Text" xml:space="preserve">
+    <value>Uygulamanın geliştirilmesini desteklediğiniz için teşekkür ederiz.</value>
+  </data>
   <data name="Account-PlusPurchased" xml:space="preserve">
     <value>Plus özellikleri satın alındı</value>
   </data>
@@ -929,9 +935,6 @@ Bu işlem dosyanın boyutuna göre biraz sürebilir.</value>
   </data>
   <data name="UpgradeErrorDialog-Title" xml:space="preserve">
     <value>Bir hata oluştu</value>
-  </data>
-  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
-    <value>Aboneliği yönet</value>
   </data>
   <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
     <value>Ses çalmak için bir ses cihazı bağlayın.</value>

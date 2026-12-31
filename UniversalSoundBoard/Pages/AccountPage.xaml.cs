@@ -97,15 +97,20 @@ namespace UniversalSoundboard.Pages
             // Set the visibilities for the content elements
             LoggedInContent.Visibility = Dav.IsLoggedIn ? Visibility.Visible : Visibility.Collapsed;
             LoggedOutContent.Visibility = Dav.IsLoggedIn ? Visibility.Collapsed : Visibility.Visible;
-            ManageSubscriptionButton.Visibility = Dav.IsLoggedIn && Dav.User.Plan > 0 ? Visibility.Visible : Visibility.Collapsed;
+            PlusActiveCard.Visibility = Dav.IsLoggedIn && Dav.User.Plan > 0 ? Visibility.Visible : Visibility.Collapsed;
 
             // The one-time purchase does not contain the storage, so the subscription is still offered after it
             PurchaseOffer.Visibility = FileManager.itemViewHolder.PlusPurchased ? Visibility.Collapsed : Visibility.Visible;
             PurchasePriceTextBlock.Text = FileManager.itemViewHolder.UpgradePlusPrice;
 
             outputDevicesFeatureVisible = !FileManager.itemViewHolder.PlusPurchased;
-            davPlusHotkeyFeatureVisible = ApiInformation.IsApiContractPresent("Windows.ApplicationModel.FullTrustAppContract", 1, 0) && !FileManager.itemViewHolder.PlusPurchased;
+            bool hotkeysSupported = ApiInformation.IsApiContractPresent("Windows.ApplicationModel.FullTrustAppContract", 1, 0);
+            davPlusHotkeyFeatureVisible = hotkeysSupported && !FileManager.itemViewHolder.PlusPurchased;
             premiumPacksFeatureVisible = PackAccess.TestsEnabled && !FileManager.itemViewHolder.PlusPurchased;
+
+            PlusActiveHotkeys.Visibility = hotkeysSupported ? Visibility.Visible : Visibility.Collapsed;
+            PlusActivePremiumPacks.Visibility = PackAccess.TestsEnabled ? Visibility.Visible : Visibility.Collapsed;
+
             Bindings.Update();
             UpdatePlusTexts();
             ArrangePlusCard();
@@ -123,6 +128,7 @@ namespace UniversalSoundboard.Pages
             PlusCardTitleTextBlock.Text = purchased
                 ? FileManager.loader.GetString("Account-PlusSubscription")
                 : "UniversalSoundboard Plus";
+            PlusActiveTitleTextBlock.Text = string.Format(FileManager.loader.GetString("Account-PlusActive"), $"UniversalSoundboard {plan}");
         }
 
         private void LoggedInContent_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -142,6 +148,7 @@ namespace UniversalSoundboard.Pages
             int columns = LoggedInContent.ActualWidth >= MinWideWidth ? 2 : 1;
             ArrangeInColumns(PlusOffers, columns);
             ArrangeInColumns(PlusFeatures, columns);
+            ArrangeInColumns(PlusActiveFeatures, columns);
         }
 
         private static void ArrangeInColumns(Grid grid, int columns)
@@ -220,11 +227,6 @@ namespace UniversalSoundboard.Pages
             await FileManager.RemoveNotLocallySavedSoundsAsync();
 
             SentrySdk.CaptureMessage("AccountPage-Logout");
-        }
-
-        private async void ManageSubscriptionButton_Click(object sender, RoutedEventArgs e)
-        {
-            await Launcher.LaunchUriAsync(new Uri($"{Constants.WebsiteBaseUrl}/user#plans"));
         }
 
         private async void DavLogoImage_Tapped(object sender, TappedRoutedEventArgs e)

@@ -606,6 +606,12 @@ Puede tardar un poco según el tamaño del archivo.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Descargando archivos…</value>
   </data>
+  <data name="Account-PlusActive" xml:space="preserve">
+    <value>{0} está activo</value>
+  </data>
+  <data name="Account-PlusActiveTextBlock.Text" xml:space="preserve">
+    <value>Gracias por apoyar el desarrollo de la aplicación.</value>
+  </data>
   <data name="Account-PlusPurchased" xml:space="preserve">
     <value>Funciones Plus compradas</value>
   </data>
@@ -929,9 +935,6 @@ Puede tardar un poco según el tamaño del archivo.</value>
   </data>
   <data name="UpgradeErrorDialog-Title" xml:space="preserve">
     <value>Se ha producido un error</value>
-  </data>
-  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
-    <value>Gestionar suscripción</value>
   </data>
   <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
     <value>Conecta un dispositivo de audio para reproducir sonidos.</value>

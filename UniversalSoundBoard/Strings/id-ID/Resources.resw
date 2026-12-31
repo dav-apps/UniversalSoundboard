@@ -606,6 +606,12 @@ Proses ini mungkin perlu waktu, tergantung ukuran berkas.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Mengunduh berkas…</value>
   </data>
+  <data name="Account-PlusActive" xml:space="preserve">
+    <value>{0} aktif</value>
+  </data>
+  <data name="Account-PlusActiveTextBlock.Text" xml:space="preserve">
+    <value>Terima kasih telah mendukung pengembangan aplikasi ini.</value>
+  </data>
   <data name="Account-PlusPurchased" xml:space="preserve">
     <value>Fitur Plus telah dibeli</value>
   </data>
@@ -929,9 +935,6 @@ Proses ini mungkin perlu waktu, tergantung ukuran berkas.</value>
   </data>
   <data name="UpgradeErrorDialog-Title" xml:space="preserve">
     <value>Terjadi kesalahan</value>
-  </data>
-  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
-    <value>Kelola langganan</value>
   </data>
   <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
     <value>Hubungkan perangkat audio untuk memutar suara.</value>

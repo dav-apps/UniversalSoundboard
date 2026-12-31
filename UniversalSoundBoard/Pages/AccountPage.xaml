@@ -124,13 +124,6 @@
 
                                     <!-- The gaps are margins, because WrapPanel also adds its spacing for collapsed items. -->
                                     <controls:WrapPanel Name="AccountButtons" VerticalAlignment="Center">
-                                        <Button
-                                            Name="ManageSubscriptionButton"
-                                            x:Uid="Account-ManageSubscriptionButton"
-                                            Margin="0,0,8,8"
-                                            Visibility="Collapsed"
-                                            Click="ManageSubscriptionButton_Click" />
-
                                         <Button Name="ManageAccountButton" Margin="0,0,8,8" Click="ManageAccountButton_Click">
                                             <StackPanel Orientation="Horizontal" Spacing="8">
                                                 <TextBlock x:Uid="Account-ManageAccountTextBlock" />
@@ -162,6 +155,59 @@
                                 <TextBlock Name="StorageFullTextBlock" x:Uid="Account-StorageFullTextBlock" Margin="0,8,0,0"
                                     Visibility="Collapsed" TextWrapping="Wrap"
                                     Foreground="{ThemeResource StorageFullBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Name="PlusActiveCard" Margin="0,12,0,0" Padding="16" CornerRadius="8" BorderThickness="1"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock Name="PlusActiveTitleTextBlock" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                <TextBlock x:Uid="Account-PlusActiveTextBlock" Style="{StaticResource PlusFeatureTextStyle}" />
+
+                                <Grid Name="PlusActiveFeatures" Margin="0,20,0,0" ColumnSpacing="32" RowSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="&#xE73E;" Style="{StaticResource PlusFeatureIconStyle}" FontSize="16" />
+                                        <TextBlock Grid.Column="1" x:Uid="Account-PlusCardFeature-OutputDeviceTextBlock" TextWrapping="Wrap" />
+                                    </Grid>
+
+                                    <Grid ColumnSpacing="12" Name="PlusActiveHotkeys">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="&#xE73E;" Style="{StaticResource PlusFeatureIconStyle}" FontSize="16" />
+                                        <TextBlock Grid.Column="1" x:Uid="Account-PlusCardFeature-HotkeysTextBlock" TextWrapping="Wrap" />
+                                    </Grid>
+
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="&#xE73E;" Style="{StaticResource PlusFeatureIconStyle}" FontSize="16" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind loopTitle}" TextWrapping="Wrap" />
+                                    </Grid>
+
+                                    <Grid ColumnSpacing="12" Name="PlusActivePremiumPacks">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="&#xE73E;" Style="{StaticResource PlusFeatureIconStyle}" FontSize="16" />
+                                        <TextBlock Grid.Column="1" x:Uid="Account-PlusCardFeature-PremiumPacksTextBlock" TextWrapping="Wrap" />
+                                    </Grid>
+                                </Grid>
                             </StackPanel>
                         </Border>
 

@@ -606,6 +606,12 @@ Tempoh proses bergantung pada saiz fail.</value>
   <data name="DownloadFilesDialog-Title" xml:space="preserve">
     <value>Memuat turun fail…</value>
   </data>
+  <data name="Account-PlusActive" xml:space="preserve">
+    <value>{0} aktif</value>
+  </data>
+  <data name="Account-PlusActiveTextBlock.Text" xml:space="preserve">
+    <value>Terima kasih kerana menyokong pembangunan aplikasi ini.</value>
+  </data>
   <data name="Account-PlusPurchased" xml:space="preserve">
     <value>Ciri Plus telah dibeli</value>
   </data>
@@ -929,9 +935,6 @@ Tempoh proses bergantung pada saiz fail.</value>
   </data>
   <data name="UpgradeErrorDialog-Title" xml:space="preserve">
     <value>Ralat berlaku</value>
-  </data>
-  <data name="Account-ManageSubscriptionButton.Content" xml:space="preserve">
-    <value>Urus langganan</value>
   </data>
   <data name="NoAudioDeviceDialog-Message" xml:space="preserve">
     <value>Sambungkan peranti audio untuk memainkan bunyi.</value>
