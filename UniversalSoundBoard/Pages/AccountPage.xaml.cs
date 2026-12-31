@@ -26,7 +26,6 @@ namespace UniversalSoundboard.Pages
         private const double MinWideWidth = 640;
         private const double AlmostFullPercentage = 90;
 
-        bool outputDevicesFeatureVisible = false;
         readonly string loopTitle = FileManager.loader.GetString("SeamlessLoops");
         readonly string loopDescription = FileManager.loader.GetString("SeamlessLoopsDescription");
         bool davPlusHotkeyFeatureVisible = false;
@@ -99,14 +98,19 @@ namespace UniversalSoundboard.Pages
             LoggedOutContent.Visibility = Dav.IsLoggedIn ? Visibility.Collapsed : Visibility.Visible;
             PlusActiveCard.Visibility = Dav.IsLoggedIn && Dav.User.Plan > 0 ? Visibility.Visible : Visibility.Collapsed;
 
-            // The one-time purchase does not contain the storage, so the subscription is still offered after it
-            PurchaseOffer.Visibility = FileManager.itemViewHolder.PlusPurchased ? Visibility.Collapsed : Visibility.Visible;
+            // The one-time purchase does not contain the storage, so the subscription is still offered after it.
+            // The card then only consists of that offer.
+            bool purchased = FileManager.itemViewHolder.PlusPurchased;
+            PlusCardTitleTextBlock.Visibility = PurchaseOffer.Visibility = PlusFeatures.Visibility =
+                purchased ? Visibility.Collapsed : Visibility.Visible;
+            PlusOffers.Margin = new Thickness(0, purchased ? 0 : 16, 0, 0);
+            SubscriptionOffer.Padding = purchased ? new Thickness(0) : new Thickness(16, 12, 16, 12);
+            SubscriptionOffer.BorderThickness = new Thickness(purchased ? 0 : 1);
             PurchasePriceTextBlock.Text = FileManager.itemViewHolder.UpgradePlusPrice;
 
-            outputDevicesFeatureVisible = !FileManager.itemViewHolder.PlusPurchased;
             bool hotkeysSupported = ApiInformation.IsApiContractPresent("Windows.ApplicationModel.FullTrustAppContract", 1, 0);
-            davPlusHotkeyFeatureVisible = hotkeysSupported && !FileManager.itemViewHolder.PlusPurchased;
-            premiumPacksFeatureVisible = PackAccess.TestsEnabled && !FileManager.itemViewHolder.PlusPurchased;
+            davPlusHotkeyFeatureVisible = hotkeysSupported;
+            premiumPacksFeatureVisible = PackAccess.TestsEnabled;
 
             PlusActiveHotkeys.Visibility = hotkeysSupported ? Visibility.Visible : Visibility.Collapsed;
             PlusActivePremiumPacks.Visibility = PackAccess.TestsEnabled ? Visibility.Visible : Visibility.Collapsed;
@@ -125,9 +129,11 @@ namespace UniversalSoundboard.Pages
             PlanTextBlock.Text = purchased && Dav.User.Plan == 0
                 ? $"{plan} · {FileManager.loader.GetString("Account-PlusPurchased")}"
                 : plan;
-            PlusCardTitleTextBlock.Text = purchased
-                ? FileManager.loader.GetString("Account-PlusSubscription")
-                : "UniversalSoundboard Plus";
+
+            string subscriptionPrice = FileManager.loader.GetString("Account-PlusCard-PriceTextBlock/Text");
+            SubscriptionPriceTextBlock.Text = purchased
+                ? $"{FileManager.loader.GetString("Account-PlusSubscription")} · {subscriptionPrice}"
+                : subscriptionPrice;
             PlusActiveTitleTextBlock.Text = string.Format(FileManager.loader.GetString("Account-PlusActive"), $"UniversalSoundboard {plan}");
         }
 
@@ -239,22 +245,22 @@ namespace UniversalSoundboard.Pages
             await Launcher.LaunchUriAsync(new Uri($"{Constants.WebsiteBaseUrl}/user"));
         }
 
-        private void SetPlusCardBusy(bool busy)
+        private void SetPlusCardBusy(FrameworkElement progressRing, bool busy)
         {
             PurchaseButton.IsEnabled = SubscribeButton.IsEnabled = !busy;
-            PlusCardProgressRing.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+            progressRing.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private async void PurchaseButton_Click(object sender, RoutedEventArgs e)
         {
             if (!PurchaseButton.IsEnabled) return;
-            SetPlusCardBusy(true);
+            SetPlusCardBusy(PurchaseProgressRing, true);
 
             string attemptId = Guid.NewGuid().ToString();
             PurchaseTelemetry.Track("Plus-PurchaseClicked", "account_page", "one_time", attemptId);
             var status = await PurchaseTelemetry.StartOneTimePurchaseAsync("account_page", attemptId);
 
-            SetPlusCardBusy(false);
+            SetPlusCardBusy(PurchaseProgressRing, false);
 
             if (status == StorePurchaseStatus.Succeeded || status == StorePurchaseStatus.AlreadyPurchased)
                 FileManager.itemViewHolder.PlusPurchased = true;
@@ -265,7 +271,7 @@ namespace UniversalSoundboard.Pages
         private async void SubscribeButton_Click(object sender, RoutedEventArgs e)
         {
             if (!SubscribeButton.IsEnabled) return;
-            SetPlusCardBusy(true);
+            SetPlusCardBusy(SubscribeProgressRing, true);
 
             SentrySdk.CaptureMessage("AccountPage-PlusCardSelectButtonClick");
 
@@ -273,7 +279,7 @@ namespace UniversalSoundboard.Pages
             PurchaseTelemetry.Track("Plus-PurchaseClicked", "account_page", "subscription", attemptId);
             bool checkoutStarted = await PurchaseTelemetry.StartSubscriptionCheckoutAsync("account_page", attemptId);
 
-            SetPlusCardBusy(false);
+            SetPlusCardBusy(SubscribeProgressRing, false);
 
             if (!checkoutStarted)
             {

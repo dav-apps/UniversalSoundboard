@@ -216,15 +216,7 @@
                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                             Visibility="{x:Bind davClassLibrary:Dav.User.Plan, Converter={StaticResource DavPlanFreeVisibilityConverter}}">
                             <StackPanel>
-                                <Grid>
-                                    <TextBlock Name="PlusCardTitleTextBlock" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                    <winui:ProgressRing
-                                        Name="PlusCardProgressRing"
-                                        Height="18"
-                                        Width="18"
-                                        HorizontalAlignment="Right"
-                                        Visibility="Collapsed" />
-                                </Grid>
+                                <TextBlock Name="PlusCardTitleTextBlock" Text="UniversalSoundboard Plus" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
 
                                 <Grid Name="PlusOffers" Margin="0,16,0,0" ColumnSpacing="12" RowSpacing="12">
                                     <Grid.ColumnDefinitions>
@@ -242,13 +234,19 @@
                                             <TextBlock Name="PurchasePriceTextBlock" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
                                             <TextBlock x:Uid="Account-PlusCard-PurchaseTextBlock" Style="{StaticResource PlusFeatureTextStyle}" />
                                         </StackPanel>
-                                        <Button
-                                            Name="PurchaseButton"
-                                            x:Uid="Account-PlusCard-PurchaseButton"
-                                            Grid.Column="1"
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource AccentButtonStyle}"
-                                            Click="PurchaseButton_Click" />
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <winui:ProgressRing
+                                                Name="PurchaseProgressRing"
+                                                Height="18"
+                                                Width="18"
+                                                Margin="0,0,12,0"
+                                                Visibility="Collapsed" />
+                                            <Button
+                                                Name="PurchaseButton"
+                                                x:Uid="Account-PlusCard-PurchaseButton"
+                                                Style="{StaticResource AccentButtonStyle}"
+                                                Click="PurchaseButton_Click" />
+                                        </StackPanel>
                                     </Grid>
 
                                     <Grid Name="SubscriptionOffer" Padding="16,12" ColumnSpacing="16" CornerRadius="8" BorderThickness="1"
@@ -258,15 +256,21 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <StackPanel VerticalAlignment="Center">
-                                            <TextBlock x:Uid="Account-PlusCard-PriceTextBlock" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Name="SubscriptionPriceTextBlock" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
                                             <TextBlock x:Uid="Account-PlusCard-SubscriptionTextBlock" Style="{StaticResource PlusFeatureTextStyle}" />
                                         </StackPanel>
-                                        <Button
-                                            Name="SubscribeButton"
-                                            x:Uid="Account-PlusCard-SubscribeButton"
-                                            Grid.Column="1"
-                                            VerticalAlignment="Center"
-                                            Click="SubscribeButton_Click" />
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <winui:ProgressRing
+                                                Name="SubscribeProgressRing"
+                                                Height="18"
+                                                Width="18"
+                                                Margin="0,0,12,0"
+                                                Visibility="Collapsed" />
+                                            <Button
+                                                Name="SubscribeButton"
+                                                x:Uid="Account-PlusCard-SubscribeButton"
+                                                Click="SubscribeButton_Click" />
+                                        </StackPanel>
                                     </Grid>
                                 </Grid>
 
@@ -289,7 +293,7 @@
                                         </StackPanel>
                                     </Grid>
 
-                                    <Grid ColumnSpacing="12" Visibility="{x:Bind outputDevicesFeatureVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Grid ColumnSpacing="12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
@@ -313,7 +317,7 @@
                                         </StackPanel>
                                     </Grid>
 
-                                    <Grid ColumnSpacing="12" Visibility="{x:Bind outputDevicesFeatureVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Grid ColumnSpacing="12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
