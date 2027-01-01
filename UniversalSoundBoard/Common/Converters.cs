@@ -111,19 +111,6 @@ namespace UniversalSoundboard.Converters
         }
     }
 
-    public partial class OptionsOnSoundPageVisibleConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, string language)
-        {
-            return value as Type == typeof(SoundPage) ? Visibility.Visible : Visibility.Collapsed;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, string language)
-        {
-            return null;
-        }
-    }
-
     public partial class StoreRightHeaderOnSoundPageVisibleConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, string language)

@@ -20,7 +20,6 @@
         <converters:BooleanToVisibilityConverter x:Name="BooleanToVisibilityConverter" />
         <converters:BooleanToInvertedVisibilityConverter x:Name="BooleanToInvertedVisibilityConverter" />
         <converters:FileToBitmapImageConverter x:Name="FileToBitmapImageConverter" />
-        <converters:OptionsOnSoundPageVisibleConverter x:Name="OptionsOnSoundPageVisibleConverter" />
         <converters:StoreRightHeaderOnSoundPageVisibleConverter x:Name="StoreRightHeaderOnSoundPageVisibleConverter" />
         <converters:TopButtonWidthConverter x:Name="TopButtonWidthConverter" />
         <converters:TopButtonPaddingConverter x:Name="TopButtonPaddingConverter" />
@@ -143,7 +142,6 @@
                     <RelativePanel
                         Name="NavigationViewHeader"
                         Canvas.ZIndex="1"
-                        Visibility="Collapsed"
                         Background="Transparent">
 
                         <RelativePanel
@@ -235,7 +233,7 @@
                             <RelativePanel
                                 Name="OptionsRelativePanel"
                                 Margin="0,0,10,0"
-                                Visibility="{Binding Page, Converter={StaticResource OptionsOnSoundPageVisibleConverter}}"
+                                Visibility="Collapsed"
                                 RelativePanel.AlignVerticalCenterWithPanel="True"
                                 RelativePanel.AlignRightWithPanel="True">
 

@@ -102,6 +102,7 @@ namespace UniversalSoundboard.Pages
             contentFrame = ContentFrame;
             current = this;
             NavigateToPage(FileManager.itemViewHolder.Page);
+            UpdateHeaderVisibility();
             AdjustLayout();
 
             // Load the Categories
@@ -183,19 +184,7 @@ namespace UniversalSoundboard.Pages
             {
                 case ItemViewHolder.PageKey:
                 case ItemViewHolder.AppStateKey:
-                    // Set the visibility of the NavigationViewHeader
-                    var visibility = Visibility.Collapsed;
-
-                    if (
-                        FileManager.itemViewHolder.AppState == AppState.InitialSync
-                        || FileManager.itemViewHolder.AppState == AppState.Empty
-                    ) visibility = FileManager.itemViewHolder.Page == typeof(SoundPage) ? Visibility.Collapsed : Visibility.Visible;
-                    else if (FileManager.itemViewHolder.AppState == AppState.Normal)
-                        visibility = Visibility.Visible;
-                    else if(FileManager.itemViewHolder.AppState == AppState.Loading)
-                        visibility = playingSoundsLoaded ? Visibility.Visible : Visibility.Collapsed;
-
-                    NavigationViewHeader.Visibility = visibility;
+                    UpdateHeaderVisibility();
                     break;
                 case ItemViewHolder.CurrentThemeKey:
                     SetThemeColors();
@@ -536,6 +525,20 @@ namespace UniversalSoundboard.Pages
             }
 
             Bindings.Update();
+        }
+
+        private void UpdateHeaderVisibility()
+        {
+            AppState appState = FileManager.itemViewHolder.AppState;
+            bool isSoundPage = FileManager.itemViewHolder.Page == typeof(SoundPage);
+
+            // The start message on the SoundPage has no header
+            bool showsStartMessage = isSoundPage && (appState == AppState.InitialSync || appState == AppState.Empty);
+            NavigationViewHeader.Visibility = showsStartMessage ? Visibility.Collapsed : Visibility.Visible;
+
+            // While the app is starting, only the title is visible, as the options need the loaded sounds
+            bool isStarting = appState == AppState.Loading && !playingSoundsLoaded;
+            OptionsRelativePanel.Visibility = isSoundPage && !isStarting ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void UpdateTitleWidth()
