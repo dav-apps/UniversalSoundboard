@@ -99,7 +99,7 @@ namespace UniversalSoundboard.Components
                 currentPage = page;
                 foreach (var sound in response.Items) sounds.Add(sound);
                 SetTotal(response.Total);
-                ShowState(more: response.Items.Count == ItemsPerPage);
+                ShowState(more: response.Items.Count == ItemsPerPage && sounds.Count < response.Total);
             }
             catch (Exception exception)
             {
