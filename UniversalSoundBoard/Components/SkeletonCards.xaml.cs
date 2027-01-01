@@ -16,7 +16,7 @@ namespace UniversalSoundboard.Components
             {
                 if (value == Count) return;
                 CardsGridView.Items.Clear();
-                for (int i = 0; i < value; i++) CardsGridView.Items.Add(titleWidths[i % titleWidths.Length]);
+                for (int i = 0; i < value; i++) CardsGridView.Items.Add(new SkeletonItem(titleWidths[i % titleWidths.Length]));
             }
         }
 

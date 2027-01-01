@@ -5,7 +5,7 @@
     xmlns:components="using:UniversalSoundboard.Components">
 
     <components:Skeleton x:Name="Placeholder">
-        <!-- Each item is the width of its title. It carries its gap on the right, so the list extends past the edge by the same amount. -->
+        <!-- Each item carries its gap on the right, so the list extends past the edge by the same amount. -->
         <GridView
             Name="CardsGridView"
             Margin="0,0,-8,0"
@@ -16,7 +16,7 @@
             SizeChanged="CardsGridView_SizeChanged">
 
             <GridView.ItemTemplate>
-                <DataTemplate x:DataType="x:Double">
+                <DataTemplate x:DataType="components:SkeletonItem">
                     <Grid
                         Padding="8"
                         ColumnSpacing="6"
@@ -33,7 +33,7 @@
                         <Border Style="{StaticResource SkeletonBarStyle}" Width="24" Height="24" Margin="8" CornerRadius="12" />
 
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
-                            <Border Style="{StaticResource SkeletonBarStyle}" Width="{x:Bind}" Height="12" />
+                            <Border Style="{StaticResource SkeletonBarStyle}" Width="{x:Bind TitleWidth}" Height="12" />
                             <Border Style="{StaticResource SkeletonBarStyle}" Width="32" Height="8" />
                         </StackPanel>
                     </Grid>

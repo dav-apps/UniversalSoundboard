@@ -49,10 +49,10 @@
                     </GridView.ItemContainerStyle>
 
                     <GridView.ItemTemplate>
-                        <DataTemplate x:DataType="x:Double">
+                        <DataTemplate x:DataType="components:SkeletonItem">
                             <Grid Height="200">
                                 <Border Style="{StaticResource SkeletonBarStyle}" Width="86" Height="46" HorizontalAlignment="Center" />
-                                <Border Style="{StaticResource SkeletonBarStyle}" Width="{x:Bind}" Height="16" Margin="0,0,0,6"
+                                <Border Style="{StaticResource SkeletonBarStyle}" Width="{x:Bind TitleWidth}" Height="16" Margin="0,0,0,6"
                                     VerticalAlignment="Bottom" />
                             </Grid>
                         </DataTemplate>

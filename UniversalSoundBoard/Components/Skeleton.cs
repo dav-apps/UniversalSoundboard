@@ -8,6 +8,20 @@ using Windows.UI.Xaml.Media.Animation;
 
 namespace UniversalSoundboard.Components
 {
+    /// <summary>
+    /// A placeholder in a GridView. Each one has to be an object of its own: With equal values as items,
+    /// UI Automation, e.g. a screen reader, goes around in circles and blocks the app.
+    /// </summary>
+    public sealed class SkeletonItem
+    {
+        public double TitleWidth { get; }
+
+        public SkeletonItem(double titleWidth)
+        {
+            TitleWidth = titleWidth;
+        }
+    }
+
     /// <summary>Shows its content as a pulsing placeholder while the real content is loading.</summary>
     public sealed partial class Skeleton : ContentControl
     {

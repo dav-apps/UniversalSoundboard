@@ -35,7 +35,7 @@ namespace UniversalSoundboard.Components
             for (int i = 0; i < SoundCount; i++)
             {
                 SoundsItemsControl.Items.Add(nameWidths[i % nameWidths.Length]);
-                SoundsGridView.Items.Add(nameWidths[i % nameWidths.Length]);
+                SoundsGridView.Items.Add(new SkeletonItem(nameWidths[i % nameWidths.Length]));
             }
         }
 
