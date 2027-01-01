@@ -41,7 +41,7 @@
         <TextBlock Name="NoResultsText" x:Uid="CatalogNoResults" Visibility="Collapsed"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
-        <components:SkeletonCards x:Name="Skeletons" Count="6" />
+        <components:SkeletonCards x:Name="Skeletons" />
 
         <StackPanel Name="ErrorPanel" Visibility="Collapsed">
             <TextBlock x:Uid="SearchCatalogError" TextWrapping="Wrap"

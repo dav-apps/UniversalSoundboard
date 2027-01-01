@@ -14,6 +14,7 @@ namespace UniversalSoundboard.Components
             get => CardsGridView.Items.Count;
             set
             {
+                if (value == Count) return;
                 CardsGridView.Items.Clear();
                 for (int i = 0; i < value; i++) CardsGridView.Items.Add(titleWidths[i % titleWidths.Length]);
             }

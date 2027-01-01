@@ -117,6 +117,11 @@ namespace UniversalSoundboard.Components
         private void ShowState(bool loading = false, bool failed = false, bool more = false)
         {
             static Visibility When(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
+
+            // As many placeholders as sounds will be added, which can be fewer on the last page
+            if (loading)
+                Skeletons.Count = Total > sounds.Count ? Math.Min(ItemsPerPage, Total.Value - sounds.Count) : ItemsPerPage;
+
             Skeletons.IsLoading = loading;
             ErrorPanel.Visibility = When(failed);
             LoadMoreButton.Visibility = When(more);
