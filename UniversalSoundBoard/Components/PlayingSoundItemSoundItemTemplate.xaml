@@ -8,7 +8,7 @@
     d:DesignHeight="300"
     d:DesignWidth="400">
 
-    <SwipeControl RightTapped="SwipeControl_RightTapped">
+    <SwipeControl x:Name="ContentRoot">
         <SwipeControl.RightItems>
             <SwipeItems Mode="Execute">
                 <SwipeItem
@@ -16,8 +16,7 @@
                     x:Uid="RemoveButton"
                     Text="Remove"
                     Foreground="White"
-                    Background="Red"
-                    Invoked="SoundsListViewRemoveSwipeItem_Invoked">
+                    Background="Red">
 
                     <SwipeItem.IconSource>
                         <FontIconSource Glyph="&#xE106;" />

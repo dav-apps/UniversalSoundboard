@@ -18,6 +18,28 @@ namespace UniversalSoundboard.Components
         {
             InitializeComponent();
             DataContextChanged += PlayingSoundItemSoundItemTemplate_DataContextChanged;
+            Loaded += PlayingSoundItemSoundItemTemplate_Loaded;
+            Unloaded += PlayingSoundItemSoundItemTemplate_Unloaded;
+        }
+
+        private void PlayingSoundItemSoundItemTemplate_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Loaded can be raised more than once in a row
+            Unsubscribe();
+            ContentRoot.RightTapped += SwipeControl_RightTapped;
+            SoundsListViewRemoveSwipeItem.Invoked += SoundsListViewRemoveSwipeItem_Invoked;
+        }
+
+        private void PlayingSoundItemSoundItemTemplate_Unloaded(object sender, RoutedEventArgs e)
+        {
+            Unsubscribe();
+        }
+
+        /// <summary>The SwipeControl is never released, so its handlers would keep the whole page in memory.</summary>
+        private void Unsubscribe()
+        {
+            ContentRoot.RightTapped -= SwipeControl_RightTapped;
+            SoundsListViewRemoveSwipeItem.Invoked -= SoundsListViewRemoveSwipeItem_Invoked;
         }
 
         private void PlayingSoundItemSoundItemTemplate_DataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
