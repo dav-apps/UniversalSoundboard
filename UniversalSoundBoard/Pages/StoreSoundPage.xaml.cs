@@ -120,6 +120,10 @@ namespace UniversalSoundboard.Pages
             progressTimer.Stop();
             mediaPlayer.Pause();
             similarPlayer.Pause();
+            // The players would keep the page in memory
+            mediaPlayer.MediaEnded -= MediaPlayer_MediaEnded;
+            mediaPlayer.MediaFailed -= MediaPlayer_MediaFailed;
+            similarPlayer.MediaEnded -= SimilarPlayer_MediaEnded;
         }
 
         private void Content_SizeChanged(object sender, SizeChangedEventArgs e) => ArrangeSections();

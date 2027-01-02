@@ -42,6 +42,12 @@ namespace UniversalSoundboard.Pages
 
         public static bool PlayingSoundsLoaded { get => playingSoundsLoaded; }
 
+        static SoundPage()
+        {
+            // Applies to all instances, as the sounds can finish loading after the page was left. The handler must not keep an instance alive.
+            FileManager.itemViewHolder.PlayingSoundsLoaded += ItemViewHolder_PlayingSoundsLoaded;
+        }
+
         public SoundPage()
         {
             InitializeComponent();
@@ -51,7 +57,6 @@ namespace UniversalSoundboard.Pages
             FileManager.itemViewHolder.PropertyChanged += ItemViewHolder_PropertyChanged;
             FileManager.itemViewHolder.Sounds.CollectionChanged += ItemViewHolder_Sounds_CollectionChanged;
             FileManager.itemViewHolder.FavouriteSounds.CollectionChanged += ItemViewHolder_FavouriteSounds_CollectionChanged;
-            FileManager.itemViewHolder.PlayingSoundsLoaded += ItemViewHolder_PlayingSoundsLoaded;
             FileManager.itemViewHolder.SelectAllSounds += ItemViewHolder_SelectAllSounds;
             FileManager.itemViewHolder.ShowInAppNotification += ItemViewHolder_ShowInAppNotification;
             FileManager.itemViewHolder.PlaySound += ItemViewHolder_PlaySound;
@@ -133,7 +138,13 @@ namespace UniversalSoundboard.Pages
             FileManager.itemViewHolder.PlaySoundAfterPlayingSoundsLoaded -= ItemViewHolder_PlaySoundAfterPlayingSoundsLoaded;
             FileManager.itemViewHolder.PlayLocalSoundAfterPlayingSoundsLoaded -= ItemViewHolder_PlayLocalSoundAfterPlayingSoundsLoaded;
 
-            CatalogResults.Stop();
+            PlayingSoundsAnimationController.Detach();
+            CatalogResults.Detach();
+
+            // The bindings stay subscribed to the ItemViewHolder as long as it is the DataContext, which would keep the page in memory.
+            // Emptying the lists must not change the selected sounds.
+            skipSoundListSelectionChangedEvent = true;
+            ContentRoot.DataContext = null;
 
             // Remove all InAppNotifications from the ContentGrid
             foreach (var ianItem in FileManager.InAppNotificationItems)
@@ -172,7 +183,7 @@ namespace UniversalSoundboard.Pages
             await HandleSoundsCollectionChanged(e, true);
         }
 
-        private void ItemViewHolder_PlayingSoundsLoaded(object sender, EventArgs e)
+        private static void ItemViewHolder_PlayingSoundsLoaded(object sender, EventArgs e)
         {
             playingSoundsLoaded = true;
         }

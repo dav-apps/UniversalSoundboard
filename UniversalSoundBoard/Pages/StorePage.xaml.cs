@@ -67,6 +67,8 @@ namespace UniversalSoundboard.Pages
             base.OnNavigatedFrom(e);
             progressTimer.Stop();
             mediaPlayer.Pause();
+            // The player would keep the page in memory
+            mediaPlayer.MediaEnded -= MediaPlayer_MediaEnded;
         }
 
         private async void MediaPlayer_MediaEnded(MediaPlayer sender, object args)

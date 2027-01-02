@@ -20,6 +20,7 @@ namespace UniversalSoundboard.Components
 
             Loaded += (sender, args) =>
             {
+                ContentRoot.DataContext = FileManager.itemViewHolder;
                 FileManager.itemViewHolder.PropertyChanged += ItemViewHolder_PropertyChanged;
                 RequestedTheme = FileManager.GetRequestedTheme();
                 UpdateSound();
@@ -27,6 +28,8 @@ namespace UniversalSoundboard.Components
             Unloaded += (sender, args) =>
             {
                 FileManager.itemViewHolder.PropertyChanged -= ItemViewHolder_PropertyChanged;
+                // Ends the subscriptions of the bindings
+                ContentRoot.DataContext = null;
                 preview.SetSound(null);
             };
             DataContextChanged += (sender, args) =>

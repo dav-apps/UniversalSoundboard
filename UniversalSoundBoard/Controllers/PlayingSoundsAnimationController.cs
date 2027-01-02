@@ -135,6 +135,23 @@ namespace UniversalSoundboard.Controllers
             FileManager.itemViewHolder.PlayingSounds.CollectionChanged += ItemViewHolder_PlayingSounds_CollectionChanged;
         }
 
+        /// <summary>Ends all subscriptions that would keep the page with all its sounds in memory.</summary>
+        public void Detach()
+        {
+            FileManager.itemViewHolder.PlayingSoundsLoaded -= ItemViewHolder_PlayingSoundsLoaded;
+            FileManager.itemViewHolder.HidePlayingSoundItem -= ItemViewHolder_HidePlayingSoundItem;
+            FileManager.itemViewHolder.PlayingSounds.CollectionChanged -= ItemViewHolder_PlayingSounds_CollectionChanged;
+
+            if (playingSoundItemOfBottomSoundsBar != null)
+                playingSoundItemOfBottomSoundsBar.CurrentSoundChanged -= PlayingSoundItem_CurrentSoundChanged;
+
+            foreach (var item in PlayingSoundItemContainers)
+                item.Detach();
+
+            foreach (var item in ReversedPlayingSoundItemContainers)
+                item.Detach();
+        }
+
         #region Event handlers
         private async void ContentRoot_SizeChanged(object sender, SizeChangedEventArgs e)
         {

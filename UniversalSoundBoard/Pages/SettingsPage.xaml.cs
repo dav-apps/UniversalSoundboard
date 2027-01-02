@@ -57,6 +57,8 @@ namespace UniversalSoundboard.Pages
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             FileManager.itemViewHolder.PropertyChanged -= ItemViewHolder_PropertyChanged;
+            // Ends the subscriptions of the bindings, which would keep the page in memory
+            ContentRoot.DataContext = null;
 
             base.OnNavigatedFrom(e);
         }

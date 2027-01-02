@@ -1211,8 +1211,15 @@ namespace UniversalSoundboard.Models
                 PlayingSound.AudioPlayer.Pause();
             }
 
+            if (HidePlayingSound == null)
+            {
+                // No page shows this item, so there is no animation that removes it at its end
+                await Remove();
+                return;
+            }
+
             // Start the remove animation
-            HidePlayingSound?.Invoke(this, new EventArgs());
+            HidePlayingSound.Invoke(this, new EventArgs());
         }
 
         public async Task Remove()

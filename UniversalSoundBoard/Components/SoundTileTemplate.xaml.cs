@@ -33,12 +33,15 @@ namespace UniversalSoundboard.Components
             {
                 FileManager.itemViewHolder.PropertyChanged -= ItemViewHolder_PropertyChanged;
                 FileManager.itemViewHolder.SoundTileSizeChanged -= ItemViewHolder_SoundTileSizeChanged;
+                // Ends the subscriptions of the bindings
+                ContentRoot.DataContext = null;
                 preview.SetSound(null);
             };
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
+            ContentRoot.DataContext = FileManager.itemViewHolder;
             FileManager.itemViewHolder.PropertyChanged += ItemViewHolder_PropertyChanged;
             FileManager.itemViewHolder.SoundTileSizeChanged += ItemViewHolder_SoundTileSizeChanged;
             UpdateSizes();

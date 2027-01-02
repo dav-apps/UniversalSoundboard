@@ -123,6 +123,35 @@ namespace UniversalSoundboard.Components
             UpdateExpandButton();
         }
 
+        /// <summary>Ends all subscriptions, as the PlayingSoundItem lives longer than the page that shows it.</summary>
+        public void Detach()
+        {
+            FileManager.itemViewHolder.HidePlayingSoundItem -= ItemViewHolder_HidePlayingSoundItem;
+            FileManager.itemViewHolder.UserPlanChanged -= ItemViewHolder_UserPlanChanged;
+
+            // The list is subscribed to the sounds of the PlayingSound. Emptying it must not change the current sound.
+            skipSoundsListViewSelectionChanged = true;
+            SoundsListView.ItemsSource = null;
+
+            if (PlayingSoundItem == null) return;
+
+            PlayingSoundItem.PlaybackStateChanged -= PlayingSoundItem_PlaybackStateChanged;
+            PlayingSoundItem.PositionChanged -= PlayingSoundItem_PositionChanged;
+            PlayingSoundItem.DurationChanged -= PlayingSoundItem_DurationChanged;
+            PlayingSoundItem.CurrentSoundChanged -= PlayingSoundItem_CurrentSoundChanged;
+            PlayingSoundItem.ButtonVisibilityChanged -= PlayingSoundItem_ButtonVisibilityChanged;
+            PlayingSoundItem.LocalFileButtonVisibilityChanged -= PlayingSoundItem_LocalFileButtonVisibilityChanged;
+            PlayingSoundItem.OutputDeviceButtonVisibilityChanged -= PlayingSoundItem_OutputDeviceButtonVisibilityChanged;
+            PlayingSoundItem.RepetitionsChanged -= PlayingSoundItem_RepetitionsChanged;
+            PlayingSoundItem.FavouriteChanged -= PlayingSoundItem_FavouriteChanged;
+            PlayingSoundItem.VolumeChanged -= PlayingSoundItem_VolumeChanged;
+            PlayingSoundItem.MutedChanged -= PlayingSoundItem_MutedChanged;
+            PlayingSoundItem.PlaybackSpeedChanged -= PlayingSoundItem_PlaybackSpeedChanged;
+            PlayingSoundItem.HidePlayingSound -= PlayingSoundItem_HidePlayingSound;
+            PlayingSoundItem.DownloadStatusChanged -= PlayingSoundItem_DownloadStatusChanged;
+            PlayingSoundItem.CollapseSoundsList -= PlayingSoundItem_CollapseSoundsList;
+        }
+
         #region UserControl event handlers
         private void PlayingSoundItemTemplateUserControl_Loaded(object sender, RoutedEventArgs eventArgs)
         {

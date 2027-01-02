@@ -64,6 +64,13 @@ namespace UniversalSoundboard.Components
             StopPreview();
         }
 
+        /// <summary>Stops everything when the page is left, as the player would keep the page in memory.</summary>
+        public void Detach()
+        {
+            Stop();
+            mediaPlayer.MediaEnded -= MediaPlayer_MediaEnded;
+        }
+
         private async Task Load(bool nextPage)
         {
             int version = ++requestVersion;
