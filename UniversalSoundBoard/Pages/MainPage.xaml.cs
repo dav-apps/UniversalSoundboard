@@ -2125,8 +2125,8 @@ namespace UniversalSoundboard.Pages
         #endregion
 
         #region Search
-        /** Shows the sounds of the soundboard and the catalog that match the text */
-        public static async void Search(string text) => await current.ShowSearchResultsAsync(text);
+        /** Shows the search results for the text, with the tab of the catalog selected */
+        public static async void SearchCatalog(string text) => await current.ShowSearchResultsAsync(text, true);
 
         private async void SearchAutoSuggestBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
         {
@@ -2144,7 +2144,7 @@ namespace UniversalSoundboard.Pages
             args.Handled = SearchAutoSuggestBox.Focus(FocusState.Keyboard);
         }
 
-        private async Task ShowSearchResultsAsync(string text)
+        private async Task ShowSearchResultsAsync(string text, bool showCatalog = false)
         {
             text = text.Trim();
             var itemViewHolder = FileManager.itemViewHolder;
@@ -2174,6 +2174,10 @@ namespace UniversalSoundboard.Pages
                 titleBeforeSearch = itemViewHolder.Title;
                 menuItemBeforeSearch = SideBar.SelectedItem;
             }
+
+            // While the results are visible, the selected tab stays as it is
+            if (!searching || !onSoundPage)
+                SoundPage.showCatalogOnSearch = showCatalog;
 
             itemViewHolder.SearchQuery = text;
 

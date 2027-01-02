@@ -26,6 +26,8 @@ namespace UniversalSoundboard.Pages
     public sealed partial class SoundPage : Page
     {
         public static bool soundsPivotSelected = true;
+        /** Whether a search starts with the tab of the catalog instead of the tab with all results */
+        public static bool showCatalogOnSearch = false;
         private bool skipSoundListSelectionChangedEvent = false;
         Guid reorderedItem = Guid.Empty;
         private static bool playingSoundsLoaded = false;
@@ -576,7 +578,7 @@ namespace UniversalSoundboard.Pages
             }
             else
             {
-                if (started) AllScopeButton.IsChecked = true;
+                if (started) (showCatalogOnSearch ? CatalogScopeButton : AllScopeButton).IsChecked = true;
                 CatalogResults.Search(text);
             }
 

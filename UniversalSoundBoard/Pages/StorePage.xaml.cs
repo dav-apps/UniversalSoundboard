@@ -234,7 +234,7 @@ namespace UniversalSoundboard.Pages
                 scope.SetTag("Tag", (string)e.ClickedItem);
             });
 
-            MainPage.Search((string)e.ClickedItem);
+            MainPage.SearchCatalog((string)e.ClickedItem);
         }
     }
 }

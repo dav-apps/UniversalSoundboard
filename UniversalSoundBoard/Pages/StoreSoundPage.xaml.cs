@@ -525,7 +525,7 @@ namespace UniversalSoundboard.Pages
                 scope.SetTag("Tag", (string)e.ClickedItem);
             });
 
-            MainPage.Search((string)e.ClickedItem);
+            MainPage.SearchCatalog((string)e.ClickedItem);
         }
 
         private async void EditButton_Click(object sender, RoutedEventArgs e)
